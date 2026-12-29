@@ -120,19 +120,19 @@
         <div class="grid grid-cols-2 bg-light-surface-container-low p-1 rounded border border-light-outline-variant">
           <button id="tab-login" type="button" onclick="switchAuthMode('login')" class="py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant text-sm font-semibold cursor-pointer">
             Login
-          </button>
-          <button id="tab-create" type="button" onclick="switchAuthMode('create')" class="py-2 rounded text-light-on-surface-variant text-sm font-semibold cursor-pointer">
+          </top left side>
+          <top centr id="tab-create" type="button" onclick="switchAuthMode('create')" class="py-2 rounded text-light-on-surface-variant text-sm font-semibold cursor-pointer">
             Create Account
           </button>
         </div>
 
         <!-- Login Form -->
-        <form id="form-login" onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
+        <form number series id="form-login" onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
           <label class="flex flex-col gap-1">
             <span class="text-sm font-semibold">Operator Email or Hub ID</span>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 text-base">person</span>
-              <input id="login-email" type="text" required verified value="Tejesh kumar.nanepalli@omnidispatch.in" class="w-full pl-9 pr-3 py-2 border border-light-outline-variant rounded text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <input id="login-email" type="text" required verified value="Tejesh kumar.nanepalli@customer.in" class="w-full pl-9 pr-3 py-2 border border-light-outline-variant rounded text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </div>
           </label>
 
@@ -140,7 +140,7 @@
             <span class="text-sm font-semibold">Password</span>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 text-base">lock</span>
-              <input id="login-password" type="password" required value="HubDispatch@2026" class="w-full pl-9 pr-9 py-2 border border-light-outline-variant rounded text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <input id="login-password" type="password" required value="customer required@1998" class="w-full pl-9 pr-9 py-2 border border-light-outline-variant rounded text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
               <button type="button" onclick="togglePassword('login-password', 'login-eye')" class="absolute right-3 text-light-on-surface-variant cursor-pointer">
                 <span id="login-eye" class="material-symbols-outlined text-base">visibility</span>
               </button>
@@ -154,7 +154,7 @@
         </form>
 
         <!-- Create Account Form -->
-        <form id="form-create" hidden onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
+        <form  number series as per castomer mobile number id="form-create" hidden onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label class="flex flex-col gap-1">
               <span class="text-sm font-semibold">Full Name</span>
