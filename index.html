@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NVMURALI KRISHNA Dispatch Hub — Login &amp; Items History</title>
+  <title>OmniDispatch Hub — Customer, Admin &amp; Food Operations</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     globalThis.tailwind = globalThis.tailwind || {};
@@ -13,7 +13,6 @@
         extend: {
           colors: {
             'success': '#15803D',
-            'on-success': '#FFFFFF',
             'success-container': '#DCFCE7',
             'on-success-container': '#14532D',
             'light-primary': '#420093',
@@ -35,7 +34,6 @@
           fontFamily: {
             'headline': ['"Bodoni Moda"', 'serif'],
             'body': ['"Plus Jakarta Sans"', 'sans-serif'],
-            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
             'mono': ['"Source Code Pro"', 'monospace'],
           }
         }
@@ -56,377 +54,381 @@
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
 
-  <!-- Top Header -->
-  <header class="bg-light-surface-container-low border-b border-light-outline-variant px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+  <!-- ================= TOP HEADER ================= -->
+  <header class="bg-light-surface-container-low border-b border-light-outline-variant px-6 py-3 flex items-center justify-between flex-wrap gap-3 sticky top-0 z-30">
     <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
-        <span class="material-symbols-outlined">local_shipping</span>
+      <!-- Editable Owner/Top Photo -->
+      <div class="relative group cursor-pointer" title="Click to update your photo" onclick="document.getElementById('header-photo-input').click()">
+        <img id="header-photo-preview" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80" alt="Profile" class="w-11 h-11 rounded-full object-cover border-2 border-light-primary">
+        <div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <span class="material-symbols-outlined text-white text-sm">photo_camera</span>
+        </div>
+        <input id="header-photo-input" type="file" accept="image/*" class="hidden" onchange="updateHeaderPhoto(event)">
       </div>
       <div class="flex flex-col">
         <span class="font-headline text-lg font-bold text-light-on-surface">OmniDispatch Hub</span>
-        <span class="text-xs text-light-on-surface-variant">Flipkart · Amazon · Swiggy Operations</span>
+        <span class="text-[11px] text-light-on-surface-variant">Click photo to update · 1-Hr Auto-Reset Data</span>
       </div>
     </div>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-3 flex-wrap">
+      <!-- 1-Hour Expiry Countdown -->
+      <div class="flex items-center gap-1.5 bg-red-50 border border-red-200 text-red-700 rounded px-3 py-1.5 text-xs font-semibold">
+        <span class="material-symbols-outlined text-sm">timer</span>
+        <span>Auto-Delete in:</span>
+        <span id="session-timer" class="font-mono font-bold">60:00</span>
+      </div>
+
+      <!-- Help Line -->
       <div class="flex items-center gap-2 bg-light-surface-container-lowest border border-light-outline-variant rounded px-3 py-1.5">
         <span class="material-symbols-outlined text-light-primary text-base">support_agent</span>
         <span class="text-xs font-semibold text-light-on-surface-variant">Help Line:</span>
         <span class="font-mono text-xs font-medium text-light-on-surface">1800-419-7722</span>
       </div>
-      <button id="btn-logout" hidden onclick="showView('auth')" class="px-3 py-1.5 text-xs font-semibold bg-light-surface-container-lowest border border-light-outline-variant rounded hover:bg-light-secondary-container cursor-pointer">
-        Logout
+
+      <button id="btn-logout" hidden onclick="logout()" class="px-3 py-1.5 text-xs font-semibold bg-light-surface-container-lowest border border-light-outline-variant rounded hover:bg-light-secondary-container cursor-pointer flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">logout</span> Logout
       </button>
     </div>
   </header>
 
-  <!-- ================= VIEW 1: LOGIN & CREATE ACCOUNT ================= -->
-  <main id="view-auth" class="flex-1 flex items-center justify-center px-4 py-8">
-    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
-      
-      <!-- Left Brand Section -->
-      <section class="lg:col-span-5 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-8 flex flex-col justify-between gap-6">
-        <div class="flex flex-col gap-4">
-          <div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 bg-light-secondary-container text-light-on-secondary-container rounded text-xs font-semibold uppercase">
-            <span class="material-symbols-outlined text-sm">verified_user</span>
-            Hub Access Portal
+  <!-- ================= VIEW 1: CENTERED LOGIN & CREATE ACCOUNT ================= -->
+  <main id="view-auth" class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+      <!-- LEFT/CENTER: LOGIN BLOCKS (CUSTOMER + ADMIN) -->
+      <div class="flex flex-col gap-5">
+        <!-- Customer Login Block -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-4 pb-2 border-b border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-primary">person</span>
+            <h2 class="text-lg font-bold text-light-on-surface">Customer Login Block</h2>
           </div>
-          <h1 class="font-headline text-3xl font-bold text-light-on-surface">
-            Unified Delivery &amp; Food Dispatch
-          </h1>
-          <p class="text-sm text-light-on-surface-variant">
-            Sign in or create your hub operator account to view Items History, Good Items list with photos &amp; plates count, and manage daily dispatches.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-2 pt-4 border-t border-light-outline-variant">
-          <span class="text-xs font-semibold uppercase text-light-on-surface-variant">Connected Channels</span>
-          <div class="flex flex-wrap gap-2">
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-light-surface-container-lowest border border-light-outline-variant rounded text-xs font-semibold">
-              <span class="material-symbols-outlined text-sm text-light-primary">shopping_bag</span> Flipkart
-            </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-light-surface-container-lowest border border-light-outline-variant rounded text-xs font-semibold">
-              <span class="material-symbols-outlined text-sm text-light-primary">inventory_2</span> Amazon
-            </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-light-tertiary-container border border-light-outline-variant rounded text-xs font-semibold text-light-on-tertiary-container">
-              <span class="material-symbols-outlined text-sm text-light-tertiary">restaurant</span> Swiggy
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Right Auth Form Section -->
-      <section class="lg:col-span-7 p-8 flex flex-col gap-6">
-        <div class="grid grid-cols-2 bg-light-surface-container-low p-1 rounded border border-light-outline-variant">
-          <button id="tab-login" type="button" onclick="switchAuthMode('login')" class="py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant text-sm font-semibold cursor-pointer">
-            Login
-          </top left side>
-          <top centr id="tab-create" type="button" onclick="switchAuthMode('create')" class="py-2 rounded text-light-on-surface-variant text-sm font-semibold cursor-pointer">
-            Create Account
-          </button>
-        </div>
-
-        <!-- Login Form -->
-        <form number series id="form-login" onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
-          <label class="flex flex-col gap-1">
-            <span class="text-sm font-semibold">Operator Email or Hub ID</span>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 text-base">person</span>
-              <input id="login-email" type="text" required verified value="Tejesh kumar.nanepalli@customer.in" class="w-full pl-9 pr-3 py-2 border border-light-outline-variant rounded text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-          </label>
-
-          <label class="flex flex-col gap-1">
-            <span class="text-sm font-semibold">Password</span>
-            <div class="relative flex items-center">
-              <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 text-base">lock</span>
-              <input id="login-password" type="password" required value="customer required@1998" class="w-full pl-9 pr-9 py-2 border border-light-outline-variant rounded text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              <button type="button" onclick="togglePassword('login-password', 'login-eye')" class="absolute right-3 text-light-on-surface-variant cursor-pointer">
-                <span id="login-eye" class="material-symbols-outlined text-base">visibility</span>
-              </button>
-            </div>
-          </label>
-
-          <button type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-light-primary text-light-on-primary rounded font-semibold text-sm hover:bg-light-primary-container cursor-pointer">
-            <span class="material-symbols-outlined text-base">login</span>
-            Sign In &amp; Open Items History
-          </button>
-        </form>
-
-        <!-- Create Account Form -->
-        <form  number series as per castomer mobile number id="form-create" hidden onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form onsubmit="handleCustomerLogin(event)" class="flex flex-col gap-3">
             <label class="flex flex-col gap-1">
-              <span class="text-sm font-semibold">Full Name</span>
-              <input type="text" required placeholder="e.g. Arjun Mehta" class="w-full px-3 py-2 border border-light-outline-variant rounded text-sm">
+              <span class="text-xs font-semibold text-light-on-surface-variant">Name of the Customer ID</span>
+              <input id="cust-login-id" type="text" required placeholder="e.g. CUST-1001" class="px-3 py-2 border border-light-outline-variant rounded text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </label>
             <label class="flex flex-col gap-1">
-              <span class="text-sm font-semibold">Hub Phone</span>
-              <input type="tel" required placeholder="+91 98765 43210" class="w-full px-3 py-2 border border-light-outline-variant rounded text-sm">
+              <span class="text-xs font-semibold text-light-on-surface-variant">Customer Password</span>
+              <input id="cust-login-pass" type="password" required placeholder="Enter customer password" class="px-3 py-2 border border-light-outline-variant rounded text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </label>
+            <button type="submit" class="mt-1 w-full py-2.5 bg-light-primary text-light-on-primary rounded font-semibold text-sm hover:bg-light-primary-container cursor-pointer flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-base">login</span> Customer Login
+            </button>
+            <p id="cust-login-err" class="text-xs text-red-600 hidden"></p>
+          </form>
+        </section>
+
+        <!-- Admin Login Block -->
+        <section class="bg-light-surface-container-low border-2 border-light-primary/30 rounded-lg p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-4 pb-2 border-b border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-tertiary">admin_panel_settings</span>
+            <h2 class="text-lg font-bold text-light-on-surface">Admin Login Block</h2>
           </div>
+          <form onsubmit="handleAdminLogin(event)" class="flex flex-col gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold text-light-on-surface-variant">Admin ID</span>
+              <input id="admin-login-id" type="text" required value="ADMIN-01" class="px-3 py-2 border border-light-outline-variant rounded text-sm bg-white">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold text-light-on-surface-variant">Admin Password</span>
+              <input id="admin-login-pass" type="password" required value="admin123" class="px-3 py-2 border border-light-outline-variant rounded text-sm bg-white">
+            </label>
+            <button type="submit" class="mt-1 w-full py-2.5 bg-light-tertiary text-white rounded font-semibold text-sm hover:opacity-90 cursor-pointer flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-base">shield_person</span> Login as Admin
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT: CREATE ACCOUNT BLOCK -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm">
+        <div class="flex items-center gap-2 mb-4 pb-2 border-b border-light-outline-variant">
+          <span class="material-symbols-outlined text-success">person_add</span>
+          <h2 class="text-lg font-bold text-light-on-surface">Create Account</h2>
+        </div>
+        <p class="text-xs text-light-on-surface-variant mb-4">
+          క్రియేట్ చేసిన వెంటనే మీకు ఒక Customer ID వస్తుంది. అది ఆటోమేటిక్‌గా Admin లోని Customer List లో యాడ్ అవుతుంది.
+        </p>
+        <form onsubmit="handleCreateAccount(event)" class="flex flex-col gap-3">
           <label class="flex flex-col gap-1">
-            <span class="text-sm font-semibold">Work Email</span>
-            <input type="email" required placeholder="operator@omnidispatch.in" class="w-full px-3 py-2 border border-light-outline-variant rounded text-sm">
+            <span class="text-xs font-semibold">Name of the Customer</span>
+            <input id="reg-name" type="text" required placeholder="e.g. Ramesh Kumar" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
           </label>
           <label class="flex flex-col gap-1">
-            <span class="text-sm font-semibold">Create Password</span>
-            <div class="relative flex items-center">
-              <input id="create-password" type="password" required placeholder="Minimum 8 characters" class="w-full pr-9 px-3 py-2 border border-light-outline-variant rounded text-sm">
-              <button type="button" onclick="togglePassword('create-password', 'create-eye')" class="absolute right-3 text-light-on-surface-variant cursor-pointer">
-                <span id="create-eye" class="material-symbols-outlined text-base">visibility</span>
-              </button>
-            </div>
+            <span class="text-xs font-semibold">Customer Gmail Address</span>
+            <input id="reg-email" type="email" required placeholder="ramesh@gmail.com" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
           </label>
-          <button type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-light-primary text-light-on-primary rounded font-semibold text-sm hover:bg-light-primary-container cursor-pointer">
-            <span class="material-symbols-outlined text-base">person_add</span>
-            Create Account &amp; Enter Hub
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-semibold">Mobile Number</span>
+            <input id="reg-phone" type="tel" required placeholder="+91 98765 43210" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-semibold">Password</span>
+            <input id="reg-pass" type="password" required placeholder="Create password" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+          </label>
+          <button type="submit" class="mt-2 w-full py-2.5 bg-success text-white rounded font-semibold text-sm hover:opacity-90 cursor-pointer flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-base">how_to_reg</span> Create Account &amp; Get ID
           </button>
         </form>
+        <div id="reg-success" class="hidden mt-4 p-3 bg-success-container text-on-success-container rounded text-xs font-semibold"></div>
       </section>
+
     </div>
   </main>
 
-  <!-- ================= VIEW 2: ITEMS HISTORY & GOOD ITEMS LIST ================= -->
-  <main id="view-dashboard" hidden class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 flex flex-col gap-6">
-    
-    <!-- Top Tabs: Items History vs Good Items List vs Add Item -->
-    <div class="flex flex-wrap items-center justify-between gap-4 bg-light-surface-container-low p-4 rounded-md border border-light-outline-variant">
+  <!-- ================= VIEW 2: DASHBOARD (SIDEBAR + CONTENT) ================= -->
+  <div id="view-dashboard" hidden class="flex-1 flex flex-col md:flex-row">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-full md:w-64 bg-light-surface-container-low border-b md:border-b-0 md:border-r border-light-outline-variant p-4 flex flex-col gap-2 shrink-0">
+      <div class="text-xs font-bold uppercase text-light-on-surface-variant px-2 mb-1">
+        Logged in: <span id="active-role-badge" class="text-light-primary"></span>
+      </div>
+
+      <!-- HOME (with expandable sub-division) -->
       <div>
-        <h2 class="font-headline text-2xl font-bold text-light-on-surface">Items History &amp; Good Items</h2>
-        <p class="text-xs text-light-on-surface-variant">Click chesi items photo, name, plates count chudandi &amp; kotha items add cheyandi.</p>
-      </div>
-      <div class="flex gap-2">
-        <button id="btn-tab-good" onclick="switchDashTab('good')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary text-sm font-semibold cursor-pointer">
-          <span class="material-symbols-outlined text-base">verified</span> Good Items List
+        <button onclick="toggleHomeSub()" class="w-full flex items-center justify-between px-3 py-2.5 rounded bg-light-primary text-light-on-primary text-sm font-semibold cursor-pointer">
+          <span class="flex items-center gap-2"><span class="material-symbols-outlined text-base">home</span> Home</span>
+          <span id="home-arrow" class="material-symbols-outlined text-base">expand_more</span>
         </button>
-        <button id="btn-tab-history" onclick="switchDashTab('history')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-sm font-semibold cursor-pointer">
-          <span class="material-symbols-outlined text-base">history</span> Items History
-        </button>
-        <button id="btn-tab-add" onclick="switchDashTab('add')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-tertiary-container text-light-on-tertiary-container border border-light-outline-variant text-sm font-semibold cursor-pointer">
-          <span class="material-symbols-outlined text-base">add_circle</span> Add Item
-        </button>
-      </div>
-    </div>
-
-    <!-- Section A: Good Items List (with Photo, Name, Plates) -->
-    <section id="dash-good" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- Dynamic Cards rendered by JS -->
-    </section>
-
-    <!-- Section B: Items History Table -->
-    <section id="dash-history" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
-      <table class="w-full text-left border-collapse text-sm">
-        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
-          <tr>
-            <th class="p-3 font-semibold">Photo</th>
-            <th class="p-3 font-semibold">Item Name</th>
-            <th class="p-3 font-semibold">Plates Count</th>
-            <th class="p-3 font-semibold">Quality Status</th>
-            <th class="p-3 font-semibold">Channel</th>
-            <th class="p-3 font-semibold">Added Time</th>
-          </tr>
-        </thead>
-        <tbody id="history-tbody" class="divide-y divide-light-outline-variant">
-          <!-- Dynamic Rows rendered by JS -->
-        </tbody>
-      </table>
-    </section>
-
-    <!-- Section C: Add New Item Form -->
-    <section id="dash-add" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 max-w-xl">
-      <h3 class="text-lg font-bold mb-4">Add New Item to History &amp; Good List</h3>
-      <form onsubmit="handleAddItem(event)" class="flex flex-col gap-4">
-        <label class="flex flex-col gap-1">
-          <span class="text-sm font-semibold">Item Name</span>
-          <input id="item-name" type="text" required placeholder="e.g. Chicken Dum Biryani" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
-        </label>
-        <div class="grid grid-cols-2 gap-4">
-          <label class="flex flex-col gap-1">
-            <span class="text-sm font-semibold">Number of Plates</span>
-            <input id="item-plates" type="number" min="1" required placeholder="e.g. 25" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
-          </label>
-          <label class="flex flex-col gap-1">
-            <span class="text-sm font-semibold">Channel</span>
-            <select id="item-channel" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
-              <option value="Swiggy">Swiggy</option>
-              <option value="Flipkart">Flipkart</option>
-              <option value="Amazon">Amazon</option>
-            </select>
-          </label>
+        <div id="home-subdivision" class="mt-1 ml-2 pl-3 border-l-2 border-light-primary/40 flex flex-col gap-1">
+          <button onclick="switchDashSection('home')" class="text-left px-2 py-1.5 text-xs font-semibold rounded hover:bg-light-secondary-container cursor-pointer">
+            Customer ID &amp; Summary
+          </button>
+          <div class="px-2 py-1 text-[11px] text-light-on-surface-variant bg-white rounded border border-light-outline-variant">
+            <div>ID: <b id="side-cust-id" class="font-mono text-light-primary">ADMIN-01</b></div>
+            <div>Deliveries: <b id="side-cust-del">0</b></div>
+            <div>Amount: <b id="side-cust-amt">₹0</b></div>
+          </div>
         </div>
-        <label class="flex flex-col gap-1">
-          <span class="text-sm font-semibold">Item Photo (Upload or URL)</span>
-          <input id="item-photo-url" type="url" placeholder="https://... (Optional)" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
-          <input id="item-photo-file" type="file" accept="image/*" class="text-xs mt-1">
-        </label>
-        <button type="submit" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-light-primary text-light-on-primary rounded font-semibold text-sm hover:bg-light-primary-container cursor-pointer">
-          <span class="material-symbols-outlined text-base">save</span>
-          Save Item to List &amp; History
-        </button>
-      </form>
-    </section>
+      </div>
 
-  </main>
+      <!-- LIST -->
+      <button onclick="switchDashSection('customers')" class="w-full flex items-center gap-2 px-3 py-2.5 rounded hover:bg-light-secondary-container text-sm font-semibold text-light-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-base text-light-primary">list_alt</span> List (Customer Details)
+      </button>
+
+      <!-- FOOD ITEMS -->
+      <button onclick="switchDashSection('food')" class="w-full flex items-center gap-2 px-3 py-2.5 rounded hover:bg-light-secondary-container text-sm font-semibold text-light-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-base text-light-tertiary">restaurant</span> Food Items (Add/Edit)
+      </button>
+
+      <!-- CUSTOMER HELP LINE -->
+      <button onclick="switchDashSection('helpline')" class="w-full flex items-center gap-2 px-3 py-2.5 rounded hover:bg-light-secondary-container text-sm font-semibold text-light-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-base text-success">support_agent</span> Customer Help Line
+      </button>
+
+      <!-- DELETE OF THE DELIVERY BOY -->
+      <button onclick="switchDashSection('deliveryboys')" class="w-full flex items-center gap-2 px-3 py-2.5 rounded hover:bg-red-100 text-sm font-semibold text-red-700 cursor-pointer">
+        <span class="material-symbols-outlined text-base">person_remove</span> Delete Delivery Boy
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 p-6 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+      <!-- SECTION 1: HOME SUMMARY -->
+      <section id="sec-home" class="flex flex-col gap-4">
+        <h2 class="font-headline text-2xl font-bold">Home — Customer Overview</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white border border-light-outline-variant rounded-lg p-5">
+            <span class="text-xs font-semibold text-light-on-surface-variant">Active ID</span>
+            <div id="home-id" class="text-2xl font-mono font-bold text-light-primary mt-1">ADMIN-01</div>
+          </div>
+          <div class="bg-white border border-light-outline-variant rounded-lg p-5">
+            <span class="text-xs font-semibold text-light-on-surface-variant">Total Deliveries Given</span>
+            <div id="home-deliveries" class="text-2xl font-bold text-light-on-surface mt-1">0</div>
+          </div>
+          <div class="bg-white border border-light-outline-variant rounded-lg p-5">
+            <span class="text-xs font-semibold text-light-on-surface-variant">Total Amount</span>
+            <div id="home-amount" class="text-2xl font-bold text-success mt-1">₹0</div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-light-outline-variant rounded-lg p-5">
+          <h3 class="text-base font-bold mb-3">Quick Summary Table</h3>
+          <p class="text-xs text-light-on-surface-variant mb-2">మీ డేటా అంతా సరిగ్గా 1 గంటలో ఆటోమేటిక్‌గా డిలీట్ అవుతుంది. అవసరమైతే కింది బటన్ నొక్కి ఇప్పుడే రీసెట్ చేయవచ్చు.</p>
+          <button onclick="wipeAllData(true)" class="px-3 py-1.5 bg-red-600 text-white rounded text-xs font-semibold hover:bg-red-700 cursor-pointer">
+            Delete All Data Now
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CUSTOMER LIST / DETAILS -->
+      <section id="sec-customers" hidden class="flex flex-col gap-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="font-headline text-2xl font-bold">Customer List &amp; Details</h2>
+        </div>
+        <div class="bg-white border border-light-outline-variant rounded-lg overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="p-3 font-semibold">Customer ID</th>
+                <th class="p-3 font-semibold">Name</th>
+                <th class="p-3 font-semibold">Gmail</th>
+                <th class="p-3 font-semibold">Mobile</th>
+                <th class="p-3 font-semibold">Deliveries</th>
+                <th class="p-3 font-semibold">Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="customer-list-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FOOD ITEMS (ADD, EDIT, DELETE) -->
+      <section id="sec-food" hidden class="flex flex-col gap-6">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="font-headline text-2xl font-bold">Food Items Management</h2>
+        </div>
+
+        <!-- Add / Edit Form -->
+        <div class="bg-white border border-light-outline-variant rounded-lg p-5">
+          <h3 id="food-form-title" class="text-base font-bold mb-3">Add New Food Item</h3>
+          <form onsubmit="saveFoodItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <input type="hidden" id="edit-food-index" value="-1">
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold">Food Name</span>
+              <input id="food-name" type="text" required placeholder="e.g. Chicken Biryani" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold">Quantity</span>
+              <input id="food-qty" type="number" min="1" required value="10" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold">Quality</span>
+              <select id="food-quality" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+                <option value="Good">Good</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Fresh">Fresh</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold">Customer Rating (1-5)</span>
+              <input id="food-rating" type="number" min="1" max="5" step="0.1" value="4.5" required class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold">Packing Option</span>
+              <select id="food-packing" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+                <option value="1 Piece">1 Piece</option>
+                <option value="2 Pieces">2 Pieces</option>
+                <option value="1 Item">1 Item</option>
+                <option value="2 Items">2 Items</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-semibold">Photo (Upload File or URL)</span>
+              <input id="food-photo-file" type="file" accept="image/*" class="text-xs">
+              <input id="food-photo-url" type="url" placeholder="https://... (optional)" class="px-2 py-1 border border-light-outline-variant rounded text-xs mt-1">
+            </label>
+            <div class="sm:col-span-2 lg:col-span-3 flex gap-2">
+              <button type="submit" class="px-5 py-2 bg-light-primary text-white rounded text-sm font-semibold hover:bg-light-primary-container cursor-pointer">
+                Save Food Item
+              </button>
+              <button type="button" id="btn-cancel-edit" hidden onclick="resetFoodForm()" class="px-4 py-2 bg-gray-200 rounded text-sm font-semibold cursor-pointer">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Food Items Grid -->
+        <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- SECTION 4: CUSTOMER HELP LINE -->
+      <section id="sec-helpline" hidden class="flex flex-col gap-4">
+        <h2 class="font-headline text-2xl font-bold">Customer Help Line</h2>
+        <div class="bg-white border border-light-outline-variant rounded-lg p-6 max-w-xl">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-light-secondary-container flex items-center justify-center text-light-primary">
+              <span class="material-symbols-outlined text-2xl">support_agent</span>
+            </div>
+            <div>
+              <div class="text-lg font-bold">24/7 Dispatch Support</div>
+              <div class="font-mono text-xl font-bold text-light-primary">1800-419-7722</div>
+            </div>
+          </div>
+          <p class="text-sm text-light-on-surface-variant">Email: support@omnidispatch.in · ఏదైనా ఆర్డర్ లేదా డెలివరీ సమస్య ఉన్నా ఈ నంబర్‌కు కాల్ చేయండి.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 5: DELETE OF THE DELIVERY BOY -->
+      <section id="sec-deliveryboys" hidden class="flex flex-col gap-4">
+        <h2 class="font-headline text-2xl font-bold text-red-700">Delete of the Delivery Boy</h2>
+        <div class="bg-white border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4">
+          <form onsubmit="addDeliveryBoy(event)" class="flex flex-wrap gap-2">
+            <input id="db-name" type="text" required placeholder="Delivery Boy Name" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+            <input id="db-phone" type="tel" required placeholder="Mobile Number" class="px-3 py-2 border border-light-outline-variant rounded text-sm">
+            <button type="submit" class="px-4 py-2 bg-light-primary text-white rounded text-sm font-semibold cursor-pointer">Add Boy</button>
+          </form>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="p-3 font-semibold">ID</th>
+                  <th class="p-3 font-semibold">Name</th>
+                  <th class="p-3 font-semibold">Mobile</th>
+                  <th class="p-3 font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody id="delivery-boys-tbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
 
   <script>
-    // Default Good Items Data
-    const itemsData = [
-      {
-        name: "Hyderabadi Chicken Dum Biryani",
-        plates: 42,
-        quality: "Good",
-        channel: "Swiggy",
-        time: "Today, 12:30 PM",
-        photo: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        name: "Paneer Butter Masala & Naan",
-        plates: 28,
-        quality: "Good",
-        channel: "Swiggy",
-        time: "Today, 01:15 PM",
-        photo: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        name: "Masala Dosa Combo",
-        plates: 35,
-        quality: "Good",
-        channel: "Swiggy",
-        time: "Today, 02:05 PM",
-        photo: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=600&q=80"
+    const STORAGE_KEY = 'omni_dispatch_data_v1';
+    const EXPIRY_MS = 60 * 60 * 1000; // 1 Hour in milliseconds
+
+    const defaultState = {
+      createdAt: Date.now(),
+      headerPhoto: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80',
+      customers: [
+        { id: 'CUST-1001', name: 'Ramesh Kumar', email: 'ramesh@gmail.com', phone: '9876543210', pass: '1234', deliveries: 12, amount: 3450 }
+      ],
+      foodItems: [
+        {
+          name: 'Hyderabadi Chicken Dum Biryani',
+          qty: 25,
+          quality: 'Excellent',
+          rating: 4.8,
+          packing: '2 Pieces',
+          photo: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+          name: 'Paneer Butter Masala',
+          qty: 15,
+          quality: 'Good',
+          rating: 4.5,
+          packing: '1 Item',
+          photo: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80'
+        }
+      ],
+      deliveryBoys: [
+        { id: 'DB-101', name: 'Suresh Reddy', phone: '9988776655' },
+        { id: 'DB-102', name: 'Vikram Rao', phone: '9123456789' }
+      ]
+    };
+
+    let state = loadState();
+    let currentUser = null;
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        const fresh = JSON.parse(JSON.stringify(defaultState));
+        fresh.createdAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+        return fresh;
       }
-    ];
-
-    function switchAuthMode(mode) {
-      const loginForm = document.getElementById('form-login');
-      const createForm = document.getElementById('form-create');
-      const tabLogin = document.getElementById('tab-login');
-      const tabCreate = document.getElementById('tab-create');
-
-      if (mode === 'login') {
-        loginForm.hidden = false;
-        createForm.hidden = true;
-        tabLogin.className = "py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant text-sm font-semibold cursor-pointer";
-        tabCreate.className = "py-2 rounded text-light-on-surface-variant text-sm font-semibold cursor-pointer";
-      } else {
-        loginForm.hidden = true;
-        createForm.hidden = false;
-        tabCreate.className = "py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant text-sm font-semibold cursor-pointer";
-        tabLogin.className = "py-2 rounded text-light-on-surface-variant text-sm font-semibold cursor-pointer";
-      }
-    }
-
-    function togglePassword(inputId, iconId) {
-      const input = document.getElementById(inputId);
-      const icon = document.getElementById(iconId);
-      if (input.type === 'password') {
-        input.type = 'text';
-        icon.textContent = 'visibility_off';
-      } else {
-        input.type = 'password';
-        icon.textContent = 'visibility';
-      }
-    }
-
-    function handleAuthSubmit(e) {
-      e.preventDefault();
-      showView('dashboard');
-      renderItems();
-    }
-
-    function showView(view) {
-      document.getElementById('view-auth').hidden = (view !== 'auth');
-      document.getElementById('view-dashboard').hidden = (view !== 'dashboard');
-      document.getElementById('btn-logout').hidden = (view !== 'dashboard');
-    }
-
-    function switchDashTab(tab) {
-      document.getElementById('dash-good').hidden = (tab !== 'good');
-      document.getElementById('dash-history').hidden = (tab !== 'history');
-      document.getElementById('dash-add').hidden = (tab !== 'add');
-
-      const btnGood = document.getElementById('btn-tab-good');
-      const btnHistory = document.getElementById('btn-tab-history');
-      const btnAdd = document.getElementById('btn-tab-add');
-
-      const activeClass = "inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary text-sm font-semibold cursor-pointer";
-      const inactiveClass = "inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-sm font-semibold cursor-pointer";
-
-      btnGood.className = (tab === 'good') ? activeClass : inactiveClass;
-      btnHistory.className = (tab === 'history') ? activeClass : inactiveClass;
-      btnAdd.className = (tab === 'add') ? activeClass : "inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-tertiary-container text-light-on-tertiary-container border border-light-outline-variant text-sm font-semibold cursor-pointer";
-    }
-
-    function renderItems() {
-      const goodContainer = document.getElementById('dash-good');
-      const historyBody = document.getElementById('history-tbody');
-      
-      goodContainer.innerHTML = '';
-      historyBody.innerHTML = '';
-
-      itemsData.forEach(item => {
-        // Render Good Items Card
-        goodContainer.innerHTML += `
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
-            <img src="${item.photo}" alt="${item.name}" class="w-full h-44 object-cover bg-gray-100">
-            <div class="p-4 flex flex-col gap-2">
-              <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 bg-success-container text-on-success-container rounded text-xs font-semibold">${item.quality}</span>
-                <span class="text-xs text-light-on-surface-variant font-mono">${item.channel}</span>
-              </div>
-              <h3 class="text-base font-bold text-light-on-surface">${item.name}</h3>
-              <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant text-sm">
-                <span class="font-semibold text-light-primary flex items-center gap-1">
-                  <span class="material-symbols-outlined text-base">restaurant</span>
-                  Plates: ${item.plates}
-                </span>
-                <span class="text-xs text-light-on-surface-variant">${item.time}</span>
-              </div>
-            </div>
-          </div>
-        `;
-
-        // Render History Row
-        historyBody.innerHTML += `
-          <tr>
-            <td class="p-3"><img src="${item.photo}" alt="${item.name}" class="w-12 h-12 rounded object-cover"></td>
-            <td class="p-3 font-semibold">${item.name}</td>
-            <td class="p-3 font-mono font-bold text-light-primary">${item.plates} Plates</td>
-            <td class="p-3"><span class="px-2 py-0.5 bg-success-container text-on-success-container rounded text-xs font-semibold">${item.quality}</span></td>
-            <td class="p-3">${item.channel}</td>
-            <td class="p-3 text-light-on-surface-variant">${item.time}</td>
-          </tr>
-        `;
-      });
-    }
-
-    function handleAddItem(e) {
-      e.preventDefault();
-      const name = document.getElementById('item-name').value;
-      const plates = document.getElementById('item-plates').value;
-      const channel = document.getElementById('item-channel').value;
-      const photoUrl = document.getElementById('item-photo-url').value;
-      const photoFile = document.getElementById('item-photo-file').files[0];
-
-      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const finalPhoto = (photoFile) 
-        ? URL.createObjectURL(photoFile) 
-        : (photoUrl || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80");
-
-      itemsData.unshift({
-        name,
-        plates,
-        quality: "Good",
-        channel,
-        time: "Today, " + now,
-        photo: finalPhoto
-      });
-
-      e.target.reset();
-      renderItems();
-      switchDashTab('good');
-    }
-  </script>
-</body>
-</html>
+      const parsed = JSON.parse(raw);
+      if (Date.now() - parsed.createdAt >= EXPIRY_MS) {
+        localStorage.removeItem(STORAGE_KEY);
+        const fresh = JSON.parse
