@@ -272,4 +272,853 @@
 
                         <!-- Enter TN OTP Number Box (revealed after Verify) -->
                         <div id="tn-otp-container" class="hidden p-3.5 rounded-xl bg-blue-50 border border-blue-200">
-       
+                            <label class="block text-xs font-bold uppercase tracking-wider text-blue-900 mb-1.5">
+                                Enter TN OTP Number
+                            </label>
+                            <div class="flex gap-2">
+                                <input id="reg-tn-otp" type="text" placeholder="e.g. TN-9441-1234" class="flex-1 px-3.5 py-2 border border-blue-300 rounded-lg bg-white font-mono text-sm focus:ring-2 focus:ring-blue-600 outline-none">
+                                <button type="button" onclick="fillDemoOtp()" class="px-3 py-2 text-xs font-semibold bg-blue-100 hover:bg-blue-200 text-blue-900 rounded-lg">
+                                    Use Sent OTP
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Gmail Address</label>
+                            <input id="reg-email" type="email" required placeholder="nanepalliat@gmail.com" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
+                            <input id="reg-password" type="text" required placeholder="Tejesh123@" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                Rule: 1 Capital letter, lowercase, numbers, and <strong>@</strong> (e.g. <code class="bg-slate-100 px-1 rounded">Tejesh123@</code>).
+                            </p>
+                        </div>
+
+                        <!-- Final Submit Option -->
+                        <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-lg shadow-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Account
+                        </button>
+                    </form>
+
+                    <!-- Summary Card of ALL filled details after Submit -->
+                    <div id="reg-details-summary" class="hidden mt-5 p-4 rounded-xl bg-slate-900 text-white text-xs space-y-1.5 border border-amber-400/50">
+                        <div class="font-bold text-amber-400 uppercase tracking-wider mb-1">Account Created • All Filled Details</div>
+                        <div id="reg-summary-rows" class="space-y-1 font-mono"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAME-LOGIN SWITCHER (Visible for SP Admin & Admin Office) -->
+        <div id="admin-role-switcher" class="hidden mb-5 bg-white p-2 rounded-xl shadow border border-slate-200 flex flex-wrap items-center justify-between gap-2 fade-in">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 px-3">
+                <i class="fa-solid fa-repeat mr-1.5 text-blue-700"></i>Command Hierarchy Switch
+            </span>
+            <div class="flex flex-wrap gap-2">
+                <button id="switch-to-admin-btn" onclick="switchAdminWorkspace('admin')" class="bg-blue-900 text-white px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 shadow transition">
+                    <i class="fa-solid fa-user-shield"></i> Command Dashboard
+                </button>
+                <button id="switch-to-delivery-btn" onclick="switchAdminWorkspace('delivery')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-motorcycle"></i> Delivery Boy Portal
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 2. SP ADMIN & ADMIN OFFICE DASHBOARD           -->
+        <!--    (No left-side Home title option on entry)    -->
+        <!-- ============================================== -->
+        <section id="admin-view" class="hidden space-y-6 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-xl shadow border border-slate-200">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="scrollToSection('admin-tnd-section')" class="bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-id-card"></i> Create Delivery Boy ID (TND)
+                    </button>
+                    <button onclick="scrollToSection('admin-eligibility-section')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-user-check"></i> Eligibility &amp; Permissions
+                    </button>
+                    <button onclick="scrollToSection('admin-help-section')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-headset"></i> Customer Help Numbers
+                    </button>
+                    <button onclick="scrollToSection('admin-complaints-section')" class="bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Complaints &amp; Emergency
+                    </button>
+                </div>
+                <span id="command-panel-badge" class="text-xs font-bold text-slate-500 uppercase tracking-wider px-2">SP Admin Control Panel</span>
+            </div>
+
+            <!-- Hierarchy Chain Banner -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 shadow border border-amber-400/40 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold">SP Admin</span>
+                    <i class="fa-solid fa-arrow-right text-amber-300"></i>
+                    <span class="px-2.5 py-1 rounded-full bg-blue-800 text-white font-bold">Admin Office</span>
+                    <i class="fa-solid fa-arrow-right text-amber-300"></i>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold">Customer</span>
+                </div>
+                <div class="text-xs text-amber-300 font-semibold">
+                    SP Admin also directly controls Delivery Boys &amp; Registrations
+                </div>
+            </div>
+
+            <!-- TND Generator -->
+            <div id="admin-tnd-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6">
+                <h2 class="text-lg font-bold text-slate-800 mb-3"><i class="fa-solid fa-id-card text-blue-900 mr-2"></i>Create Delivery Boy ID (TND)</h2>
+                <form onsubmit="createDeliveryBoy(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <input id="tnd-name" type="text" required placeholder="Delivery Boy Name" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
+                    <input id="tnd-phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit Phone" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
+                    <label class="flex items-center gap-2 px-3 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 bg-slate-50">
+                        <input id="tnd-eligible" type="checkbox" checked class="accent-emerald-600">
+                        <span>Delivery Creation Eligible</span>
+                    </label>
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg text-sm">Generate TND ID</button>
+                </form>
+                <div id="tnd-list" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Eligibility & Delivery Creation Permissions -->
+            <div id="admin-eligibility-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-user-check text-indigo-700 mr-2"></i>Delivery Boy Eligibility &amp; Creation Permissions</h2>
+                    <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">SP Admin &amp; Admin Office</span>
+                </div>
+                <div id="eligibility-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Customer Help Numbers (9441127084 + Admin Office additions) -->
+            <div id="admin-help-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6">
+                <h2 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-headset text-emerald-600 mr-2"></i>Customer Help Numbers</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-3">
+                    Primary Admin &amp; SP Admin Help Number: <strong class="font-mono text-slate-900">9441127084</strong>. Add additional Admin Office help numbers below.
+                </p>
+                <form onsubmit="addAdminOfficeHelpNumber(event)" class="flex flex-col sm:flex-row gap-3 mb-4">
+                    <input id="help-label-input" type="text" placeholder="Office Desk Label (e.g. Vijayawada Desk)" class="sm:w-1/3 px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
+                    <input id="help-phone-input" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Help Number" class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg text-sm">Add to Admin Office</button>
+                </form>
+                <div id="admin-help-numbers-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <!-- Delivery Boy Pick & Drop Registrations Assigned to Admin Person / SP Office -->
+            <div class="bg-white rounded-2xl shadow border border-slate-200 p-6">
+                <h2 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-clipboard-list text-orange-600 mr-2"></i>Pick &amp; Drop Registrations (Admin Person / SP Office)</h2>
+                <div id="registrations-list" class="space-y-2.5 text-sm"></div>
+            </div>
+
+            <!-- Complaints & Emergency Log -->
+            <div id="admin-complaints-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6">
+                <h2 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-triangle-exclamation text-red-600 mr-2"></i>Complaints &amp; Emergency Log</h2>
+                <p class="text-sm text-slate-500">All customer and rider complaints appear here.</p>
+                <div id="complaints-list" class="mt-3 space-y-2 text-sm text-slate-700"></div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. DELIVERY BOY PORTAL (Swiggy-style + Pick/Drop)-->
+        <!-- ============================================== -->
+        <section id="delivery-view" class="hidden space-y-6 fade-in">
+            <!-- Swiggy-style Rider Header -->
+            <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white rounded-2xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-black/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-bolt"></i> Swiggy Partner Mode • Under SP Admin
+                    </div>
+                    <h2 class="text-2xl font-extrabold">Live Delivery Console</h2>
+                    <p class="text-xs sm:text-sm text-orange-50">Surge Active • Batching Enabled • Previous records preserved</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/15 backdrop-blur px-4 py-2 rounded-xl text-right">
+                        <div class="text-[10px] uppercase text-orange-100">Today's Payout</div>
+                        <div id="swiggy-earnings" class="text-lg font-extrabold">₹640</div>
+                    </div>
+                    <button id="rider-duty-btn" onclick="toggleRiderDuty()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl shadow text-sm">
+                        ONLINE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Customer-Used Pick & Drop Option (Delivery Boy) -->
+            <div class="bg-white rounded-2xl shadow border border-orange-200 p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-box-open text-orange-600 mr-2"></i>Customer Pick &amp; Drop Registration</h3>
+                        <p class="text-xs text-slate-500">Select item type, Pick or Drop, write reason, and register directly with Admin Person / SP Office.</p>
+                    </div>
+                    <span id="delivery-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                        Creation Permission: Checking...
+                    </span>
+                </div>
+
+                <form onsubmit="submitPickDropRegistration(event, 'pickdrop-item-type', 'pickdrop-action', 'pickdrop-reason', 'pickdrop-location')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Item Type</label>
+                        <select id="pickdrop-item-type" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                            <option value="1) Non Veg">1) Non Veg</option>
+                            <option value="2) Vegetable">2) Vegetable</option>
+                            <option value="3) Food">3) Food</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pick / Drop Option</label>
+                        <select id="pickdrop-action" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                            <option value="Pick">Pick</option>
+                            <option value="Drop">Drop</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pickup / Drop Point</label>
+                        <input id="pickdrop-location" type="text" placeholder="e.g. MG Road / Benz Circle" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Reason Box</label>
+                        <textarea id="pickdrop-reason" rows="2" required placeholder="Write reason for Pick / Drop request..." class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                    </div>
+                    <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-slate-500">Assigned To: <strong>Admin Person / SP Office</strong></span>
+                        <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm shadow flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Register to Admin Person / SP Office
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Swiggy-style Order Cards -->
+            <div id="swiggy-orders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 4. CUSTOMER VIEW (Under Admin Office)          -->
+        <!-- ============================================== -->
+        <section id="customer-view" class="hidden space-y-6 fade-in">
+            <div class="bg-white rounded-2xl shadow border border-slate-200 p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Customer Portal</h2>
+                        <p class="text-xs text-slate-500">Under control of Admin Office &amp; Admin Person • Primary Help: <strong class="font-mono">9441127084</strong></p>
+                    </div>
+                    <button onclick="handleSignOut()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                    </button>
+                </div>
+
+                <div id="customer-help-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
+                <!-- Customer Pick & Drop Request -->
+                <div class="border-t border-slate-100 pt-4">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2">Request Pick / Drop via Admin Office</h3>
+                    <form onsubmit="submitPickDropRegistration(event, 'cust-pickdrop-item', 'cust-pickdrop-action', 'cust-pickdrop-reason', 'cust-pickdrop-location')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <select id="cust-pickdrop-item" class="px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                            <option value="1) Non Veg">1) Non Veg</option>
+                            <option value="2) Vegetable">2) Vegetable</option>
+                            <option value="3) Food">3) Food</option>
+                        </select>
+                        <select id="cust-pickdrop-action" class="px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                            <option value="Pick">Pick</option>
+                            <option value="Drop">Drop</option>
+                        </select>
+                        <input id="cust-pickdrop-location" type="text" placeholder="Location / Landmark" class="px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                        <textarea id="cust-pickdrop-reason" rows="2" required placeholder="Reason for Pick / Drop..." class="sm:col-span-3 px-3.5 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                        <div class="sm:col-span-3 flex justify-end">
+                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg text-sm">Submit Pick / Drop</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Customer Complaint / Note -->
+                <div class="border-t border-slate-100 pt-4">
+                    <p class="text-sm text-slate-600 mb-2">Submit a complaint or delivery note directly to Admin Office.</p>
+                    <form onsubmit="submitComplaint(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input id="complaint-input" type="text" required placeholder="Enter complaint or delivery note..." class="flex-1 px-4 py-2.5 border border-slate-300 rounded-lg text-sm">
+                        <button type="submit" class="bg-blue-900 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm">Send</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const ADMIN_WHATSAPP = '9441127084';
+        const STORAGE_KEY = 'ntk_portal_state_v1';
+
+        const defaultState = {
+            users: [],
+            deliveryBoys: [
+                { id: 'TND-9441-101', name: 'Ravi Kumar', phone: '9848011111', zone: 'Vijayawada Central', status: 'Active', eligibleForCreation: true }
+            ],
+            adminOfficeHelpNumbers: [
+                { label: 'Admin & SP Admin Primary Help', phone: '9441127084', scope: 'Admin & SP Admin' }
+            ],
+            pickDropRegistrations: [],
+            complaints: [
+                { id: 1, text: 'Sample: Express pickup requested near Benz Circle.', time: 'Today' }
+            ],
+            swiggyOrders: [
+                {
+                    id: 'SWG-8841',
+                    restaurant: 'Paradise Biryani • MG Road',
+                    customer: 'Ananya R.',
+                    drop: 'Governorpet, 3.2 km',
+                    payout: 85,
+                    surge: '+₹15 Surge',
+                    eta: '14 mins',
+                    stage: 'Accepting',
+                    items: '2x Chicken Dum Biryani, 1x Coke'
+                },
+                {
+                    id: 'SWG-8842',
+                    restaurant: 'Truffles Cafe • Labbipet',
+                    customer: 'Karthik M.',
+                    drop: 'Patamata, 4.8 km',
+                    payout: 112,
+                    surge: 'Batch Ready',
+                    eta: '21 mins',
+                    stage: 'Picked Up',
+                    items: '1x Peri Peri Burger, Fries'
+                }
+            ],
+            riderOnline: true,
+            riderEarnings: 640
+        };
+
+        let state = loadState();
+        let currentSession = null;
+        let selectedLoginRole = 'sp_admin';
+        let phoneVerified = false;
+        let generatedTnOtp = '';
+
+        // Safely load & migrate localStorage state without wiping previous records
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(defaultState);
+                const parsed = JSON.parse(raw);
+                const mergedHelp = Array.isArray(parsed.adminOfficeHelpNumbers) && parsed.adminOfficeHelpNumbers.length
+                    ? parsed.adminOfficeHelpNumbers
+                    : structuredClone(defaultState.adminOfficeHelpNumbers);
+                if (!mergedHelp.some(h => h.phone === ADMIN_WHATSAPP)) {
+                    mergedHelp.unshift({ label: 'Admin & SP Admin Primary Help', phone: ADMIN_WHATSAPP, scope: 'Admin & SP Admin' });
+                }
+                const boys = Array.isArray(parsed.deliveryBoys) && parsed.deliveryBoys.length
+                    ? parsed.deliveryBoys.map(b => ({ eligibleForCreation: true, ...b }))
+                    : structuredClone(defaultState.deliveryBoys);
+                return {
+                    ...structuredClone(defaultState),
+                    ...parsed,
+                    deliveryBoys: boys,
+                    adminOfficeHelpNumbers: mergedHelp,
+                    pickDropRegistrations: Array.isArray(parsed.pickDropRegistrations) ? parsed.pickDropRegistrations : [],
+                    swiggyOrders: Array.isArray(parsed.swiggyOrders) && parsed.swiggyOrders.length
+                        ? parsed.swiggyOrders
+                        : structuredClone(defaultState.swiggyOrders)
+                };
+            } catch {
+                return structuredClone(defaultState);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                console.error('Failed to save state:', err);
+            }
+        }
+
+        // Custom toast message box
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const color = type === 'error' ? 'bg-red-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-900';
+            const el = document.createElement('div');
+            el.className = `${color} text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-lg fade-in pointer-events-auto`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        // Uploadable photo preview with localStorage persistence
+        function previewImage(event, imgId, key) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                document.getElementById(imgId).src = reader.result;
+                try {
+                    localStorage.setItem(`ntk_${key}`, reader.result);
+                } catch (err) {
+                    console.warn('Image too large to persist in localStorage:', err);
+                }
+                showToast('Photo updated', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Switch between Login and Create Account tabs
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('login-form-container').classList.toggle('hidden', !isLogin);
+            document.getElementById('register-form-container').classList.toggle('hidden', isLogin);
+            document.getElementById('tab-login').className = isLogin
+                ? 'py-4 text-sm sm:text-base font-bold text-blue-900 bg-white border-b-2 border-blue-900 transition flex items-center justify-center gap-2'
+                : 'py-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-slate-800 transition flex items-center justify-center gap-2';
+            document.getElementById('tab-register').className = !isLogin
+                ? 'py-4 text-sm sm:text-base font-bold text-blue-900 bg-white border-b-2 border-blue-900 transition flex items-center justify-center gap-2'
+                : 'py-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-slate-800 transition flex items-center justify-center gap-2';
+        }
+
+        // Highlight selected Account Type radio card
+        function syncAccountTypeStyles() {
+            const radios = document.querySelectorAll('input[name="reg-account-type"]');
+            radios.forEach(r => {
+                const label = r.closest('label');
+                if (!label) return;
+                label.className = r.checked
+                    ? 'flex items-center gap-2 p-2.5 rounded-lg border-2 border-blue-900 bg-blue-50 text-blue-900 font-bold text-sm cursor-pointer'
+                    : 'flex items-center gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm cursor-pointer';
+            });
+        }
+
+        // 4-Role Hierarchy login selection
+        function selectLoginRole(role) {
+            selectedLoginRole = role;
+            ['admin_office', 'sp_admin', 'delivery', 'customer'].forEach(r => {
+                const btn = document.getElementById(`role-btn-${r}`);
+                if (!btn) return;
+                const isSelected = r === role;
+                btn.className = isSelected
+                    ? 'role-btn p-3 rounded-xl border-2 border-blue-900 bg-blue-50 text-blue-900 text-left transition'
+                    : 'role-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-left hover:border-slate-300 transition';
+            });
+        }
+
+        // Verify phone -> Green blinking indicator -> Generate TN OTP -> WhatsApp dispatch link -> Show OTP box
+        function verifyAndSendTnOtp() {
+            const phone = document.getElementById('reg-phone').value.trim();
+            if (!/^[0-9]{10}$/.test(phone)) {
+                showToast('Enter a valid 10-digit mobile number first.', 'error');
+                return;
+            }
+
+            phoneVerified = true;
+            const random4 = Math.floor(1000 + Math.random() * 9000);
+            generatedTnOtp = `TN-9441-${random4}`;
+
+            const statusEl = document.getElementById('verify-status');
+            document.getElementById('verify-status-text').textContent = `Verified! TN OTP (${generatedTnOtp}) sent via WhatsApp`;
+            statusEl.classList.remove('hidden');
+
+            document.getElementById('tn-otp-container').classList.remove('hidden');
+
+            const msg = encodeURIComponent(
+                `Admin (${ADMIN_WHATSAPP}) -> Customer WhatsApp (${phone}): Your TN OTP is ${generatedTnOtp}. Enter this OTP to complete account creation.`
+            );
+            const waUrl = `https://wa.me/91${phone}?text=${msg}`;
+            const box = document.getElementById('whatsapp-dispatch-box');
+            document.getElementById('whatsapp-dispatch-summary').textContent =
+                `Sent TN OTP ${generatedTnOtp} from Admin WhatsApp (${ADMIN_WHATSAPP}) to Customer WhatsApp (${phone}).`;
+            document.getElementById('whatsapp-open-link').href = waUrl;
+            box.classList.remove('hidden');
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast(`TN OTP ${generatedTnOtp} sent to WhatsApp`, 'success');
+        }
+
+        function fillDemoOtp() {
+            if (!generatedTnOtp) return;
+            document.getElementById('reg-tn-otp').value = generatedTnOtp;
+        }
+
+        // Final Submit Account validation & summary display
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const accountType = document.querySelector('input[name="reg-account-type"]:checked')?.value || 'Delivery Boy';
+            const phone = document.getElementById('reg-phone').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+            const enteredOtp = document.getElementById('reg-tn-otp').value.trim();
+
+            if (!phoneVerified || !generatedTnOtp) {
+                showToast('Please click Verify first to receive TN OTP.', 'error');
+                return;
+            }
+            if (enteredOtp !== generatedTnOtp) {
+                showToast('Invalid TN OTP. Enter the OTP sent to WhatsApp.', 'error');
+                return;
+            }
+
+            const newUser = {
+                name,
+                accountType,
+                phone,
+                email,
+                password,
+                tnOtp: enteredOtp,
+                adminWhatsApp: ADMIN_WHATSAPP,
+                createdAt: new Date().toLocaleString()
+            };
+            state.users.push(newUser);
+
+            if (accountType === 'Delivery Boy') {
+                const exists = state.deliveryBoys.some(d => d.phone === phone);
+                if (!exists) {
+                    state.deliveryBoys.push({
+                        id: `TND-9441-${Math.floor(100 + Math.random() * 900)}`,
+                        name,
+                        phone,
+                        zone: 'Registered via App',
+                        status: 'Active',
+                        eligibleForCreation: true
+                    });
+                }
+            }
+            saveState();
+
+            const summary = document.getElementById('reg-details-summary');
+            document.getElementById('reg-summary-rows').innerHTML = `
+                <div>Name: ${escapeHtml(name)}</div>
+                <div>Account Type: ${escapeHtml(accountType)}</div>
+                <div>Customer WhatsApp: ${escapeHtml(phone)}</div>
+                <div>Admin WhatsApp: ${ADMIN_WHATSAPP}</div>
+                <div>Gmail: ${escapeHtml(email)}</div>
+                <div>Password: ${escapeHtml(password)}</div>
+                <div>TN OTP Verified: ${escapeHtml(enteredOtp)}</div>
+            `;
+            summary.classList.remove('hidden');
+            showToast('Account submitted & verified!', 'success');
+        }
+
+        // Login handler supporting SP Admin, Admin Office, Delivery Boy, and Customer
+        function handleLogin(e) {
+            e.preventDefault();
+            const phone = document.getElementById('login-phone').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+
+            const isDefaultCommand = (selectedLoginRole === 'sp_admin' || selectedLoginRole === 'admin_office')
+                && phone === '9441127084' && password === '9441127084';
+
+            if (isDefaultCommand) {
+                currentSession = {
+                    role: selectedLoginRole,
+                    phone,
+                    tn: selectedLoginRole === 'sp_admin' ? 'TN-9441-SP01' : 'TN-9441-OFF1'
+                };
+            } else {
+                const found = state.users.find(u => u.phone === phone && u.password === password);
+                if (!found) {
+                    showToast('Invalid credentials. Check phone/password.', 'error');
+                    return;
+                }
+                currentSession = { role: selectedLoginRole, phone, tn: found.tnOtp || 'TN-9441-USER' };
+            }
+
+            document.getElementById('signout-banner').classList.add('hidden');
+            renderAfterLogin();
+        }
+
+        function renderAfterLogin() {
+            document.getElementById('auth-view').classList.add('hidden');
+            document.getElementById('header-guest-badge').classList.add('hidden');
+            document.getElementById('header-user-controls').classList.remove('hidden');
+            document.getElementById('header-user-controls').classList.add('flex');
+            document.getElementById('active-tn-display').textContent = currentSession.tn;
+
+            const roleLabels = {
+                sp_admin: 'SP Admin (Controls Office & Riders)',
+                admin_office: 'Admin Office (Under SP Admin)',
+                delivery: 'Delivery Boy (Under SP Admin)',
+                customer: 'Customer (Under Admin Office)'
+            };
+            document.getElementById('active-role-badge').textContent = `Role: ${roleLabels[currentSession.role] || currentSession.role}`;
+
+            const isCommandRole = currentSession.role === 'sp_admin' || currentSession.role === 'admin_office';
+            document.getElementById('admin-role-switcher').classList.toggle('hidden', !isCommandRole);
+            document.getElementById('command-panel-badge').textContent =
+                currentSession.role === 'sp_admin' ? 'SP Admin Control Panel' : 'Admin Office Panel (Under SP Admin)';
+
+            if (isCommandRole) {
+                switchAdminWorkspace('admin');
+            } else if (currentSession.role === 'delivery') {
+                hideAllWorkspaces();
+                document.getElementById('delivery-view').classList.remove('hidden');
+                renderDeliveryPermissionBadge();
+                renderSwiggyOrders();
+            } else {
+                hideAllWorkspaces();
+                document.getElementById('customer-view').classList.remove('hidden');
+                renderCustomerHelpCards();
+            }
+        }
+
+        function hideAllWorkspaces() {
+            ['admin-view', 'delivery-view', 'customer-view'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        function switchAdminWorkspace(mode) {
+            hideAllWorkspaces();
+            if (mode === 'delivery') {
+                document.getElementById('delivery-view').classList.remove('hidden');
+                renderDeliveryPermissionBadge();
+                renderSwiggyOrders();
+            } else {
+                document.getElementById('admin-view').classList.remove('hidden');
+                renderAdminLists();
+            }
+        }
+
+        function handleSignOut() {
+            currentSession = null;
+            document.getElementById('header-user-controls').classList.add('hidden');
+            document.getElementById('header-user-controls').classList.remove('flex');
+            document.getElementById('header-guest-badge').classList.remove('hidden');
+            document.getElementById('admin-role-switcher').classList.add('hidden');
+            hideAllWorkspaces();
+            document.getElementById('auth-view').classList.remove('hidden');
+            document.getElementById('signout-banner').classList.remove('hidden');
+            renderAuthHelpNumbers();
+        }
+
+        function createDeliveryBoy(e) {
+            e.preventDefault();
+            const name = document.getElementById('tnd-name').value.trim();
+            const phone = document.getElementById('tnd-phone').value.trim();
+            const eligibleForCreation = document.getElementById('tnd-eligible').checked;
+            const id = `TND-9441-${Math.floor(100 + Math.random() * 900)}`;
+            state.deliveryBoys.push({ id, name, phone, zone: 'Swiggy Zone', status: 'Active', eligibleForCreation });
+            saveState();
+            e.target.reset();
+            document.getElementById('tnd-eligible').checked = true;
+            renderAdminLists();
+            showToast(`Created ${id}`, 'success');
+        }
+
+        function toggleDeliveryEligibility(id) {
+            const boy = state.deliveryBoys.find(b => b.id === id);
+            if (!boy) return;
+            boy.eligibleForCreation = !boy.eligibleForCreation;
+            saveState();
+            renderAdminLists();
+            showToast(`${boy.id} permission: ${boy.eligibleForCreation ? 'Eligible' : 'Restricted'}`, 'info');
+        }
+
+        function addAdminOfficeHelpNumber(e) {
+            e.preventDefault();
+            const label = document.getElementById('help-label-input').value.trim() || 'Admin Office Desk';
+            const phone = document.getElementById('help-phone-input').value.trim();
+            state.adminOfficeHelpNumbers.push({ label, phone, scope: 'Admin Office' });
+            saveState();
+            e.target.reset();
+            renderAdminLists();
+            renderAuthHelpNumbers();
+            showToast('Added help number to Admin Office', 'success');
+        }
+
+        function submitPickDropRegistration(e, itemId, actionId, reasonId, locationId) {
+            e.preventDefault();
+            const boyRecord = state.deliveryBoys.find(b => b.phone === currentSession?.phone);
+            if (currentSession?.role === 'delivery' && boyRecord && boyRecord.eligibleForCreation === false) {
+                showToast('Delivery creation permission is currently disabled by SP Admin / Admin Office.', 'error');
+                return;
+            }
+            const itemType = document.getElementById(itemId).value;
+            const action = document.getElementById(actionId).value;
+            const location = document.getElementById(locationId)?.value.trim() || 'Not specified';
+            const reason = document.getElementById(reasonId).value.trim();
+
+            state.pickDropRegistrations.unshift({
+                id: `REG-${Math.floor(1000 + Math.random() * 9000)}`,
+                itemType,
+                action,
+                location,
+                reason,
+                assignedTo: 'Admin Person / SP Office',
+                submittedBy: `${currentSession?.role || 'guest'} (${currentSession?.phone || 'N/A'})`,
+                time: new Date().toLocaleTimeString()
+            });
+            saveState();
+            e.target.reset();
+            showToast(`${action} (${itemType}) registered to Admin Person / SP Office`, 'success');
+        }
+
+        function renderDeliveryPermissionBadge() {
+            const badge = document.getElementById('delivery-permission-badge');
+            if (!badge) return;
+            const boyRecord = state.deliveryBoys.find(b => b.phone === currentSession?.phone);
+            const allowed = !boyRecord || boyRecord.eligibleForCreation !== false;
+            badge.textContent = allowed ? 'Creation Permission: Eligible' : 'Creation Permission: Restricted';
+            badge.className = allowed
+                ? 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800'
+                : 'text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-800';
+        }
+
+        function renderAuthHelpNumbers() {
+            const box = document.getElementById('auth-help-numbers');
+            if (!box) return;
+            box.innerHTML = state.adminOfficeHelpNumbers.map(h => `
+                <span class="inline-flex items-center gap-1.5 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-1 rounded-full font-semibold">
+                    <i class="fa-solid fa-phone text-emerald-600"></i>
+                    ${escapeHtml(h.label)}: <strong class="font-mono">${escapeHtml(h.phone)}</strong>
+                </span>
+            `).join('');
+        }
+
+        function renderCustomerHelpCards() {
+            const box = document.getElementById('customer-help-cards');
+            if (!box) return;
+            box.innerHTML = state.adminOfficeHelpNumbers.map(h => `
+                <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/70">
+                    <div class="text-[11px] font-bold text-emerald-800">${escapeHtml(h.label)}</div>
+                    <div class="font-mono text-sm font-extrabold text-slate-900">${escapeHtml(h.phone)}</div>
+                    <div class="text-[10px] text-slate-500">${escapeHtml(h.scope)}</div>
+                </div>
+            `).join('');
+        }
+
+        function submitComplaint(e) {
+            e.preventDefault();
+            const input = document.getElementById('complaint-input');
+            state.complaints.unshift({ id: Date.now(), text: input.value.trim(), time: 'Just now' });
+            saveState();
+            input.value = '';
+            showToast('Sent to Admin Office', 'success');
+        }
+
+        function renderAdminLists() {
+            document.getElementById('tnd-list').innerHTML = state.deliveryBoys.map(d => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between">
+                    <div>
+                        <div class="font-mono text-xs font-bold text-orange-600">${escapeHtml(d.id)} • Swiggy Partner</div>
+                        <div class="font-bold text-slate-800 text-sm">${escapeHtml(d.name)}</div>
+                        <div class="text-xs text-slate-500">${escapeHtml(d.phone)} • ${escapeHtml(d.zone || 'Active')}</div>
+                    </div>
+                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">${escapeHtml(d.status)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('eligibility-list').innerHTML = state.deliveryBoys.map(d => `
+                <div class="p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="font-mono text-xs font-bold text-blue-900">${escapeHtml(d.id)}</span>
+                        <span class="font-bold text-sm text-slate-800 ml-2">${escapeHtml(d.name)}</span>
+                        <span class="text-xs text-slate-500 ml-2">(${escapeHtml(d.phone)})</span>
+                    </div>
+                    <button onclick="toggleDeliveryEligibility('${d.id}')" class="text-xs font-bold px-3 py-1.5 rounded-lg transition ${d.eligibleForCreation !== false ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                        ${d.eligibleForCreation !== false ? 'Eligible: Delivery Creation ON' : 'Eligible: Delivery Creation OFF'}
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-help-numbers-list').innerHTML = state.adminOfficeHelpNumbers.map(h => `
+                <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/60">
+                    <div class="text-xs font-bold text-emerald-900">${escapeHtml(h.label)}</div>
+                    <div class="font-mono text-sm font-extrabold text-slate-900">${escapeHtml(h.phone)}</div>
+                    <div class="text-[11px] text-slate-500">${escapeHtml(h.scope)}</div>
+                </div>
+            `).join('');
+
+            const regBox = document.getElementById('registrations-list');
+            regBox.innerHTML = state.pickDropRegistrations.length
+                ? state.pickDropRegistrations.map(r => `
+                    <div class="p-3 rounded-xl border border-orange-200 bg-orange-50/50 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-mono text-xs font-bold text-orange-700">${escapeHtml(r.id)} • ${escapeHtml(r.action)} • ${escapeHtml(r.itemType)}</div>
+                            <div class="text-slate-800 font-medium mt-0.5">Reason: ${escapeHtml(r.reason)}</div>
+                            <div class="text-xs text-slate-500">Point: ${escapeHtml(r.location || 'N/A')} • Assigned: ${escapeHtml(r.assignedTo)} • By: ${escapeHtml(r.submittedBy)}</div>
+                        </div>
+                        <span class="text-xs text-slate-400">${escapeHtml(r.time)}</span>
+                    </div>
+                `).join('')
+                : '<p class="text-xs text-slate-400">No Pick &amp; Drop registrations yet.</p>';
+
+            document.getElementById('complaints-list').innerHTML = state.complaints.map(c => `
+                <div class="p-3 rounded-lg bg-red-50/60 border border-red-100 flex justify-between gap-2">
+                    <span>${escapeHtml(c.text)}</span>
+                    <span class="text-xs text-slate-400 shrink-0">${escapeHtml(c.time)}</span>
+                </div>
+            `).join('');
+        }
+
+        function toggleRiderDuty() {
+            state.riderOnline = !state.riderOnline;
+            saveState();
+            renderSwiggyOrders();
+        }
+
+        function advanceSwiggyOrder(id) {
+            const order = state.swiggyOrders.find(o => o.id === id);
+            if (!order) return;
+            const flow = ['Accepting', 'Reached Restaurant', 'Picked Up', 'Delivered'];
+            const idx = flow.indexOf(order.stage);
+            if (idx < flow.length - 1) {
+                order.stage = flow[idx + 1];
+                if (order.stage === 'Delivered') {
+                    state.riderEarnings += order.payout;
+                }
+                saveState();
+                renderSwiggyOrders();
+                showToast(`${order.id} → ${order.stage}`, 'success');
+            }
+        }
+
+        function renderSwiggyOrders() {
+            const btn = document.getElementById('rider-duty-btn');
+            btn.textContent = state.riderOnline ? 'ONLINE' : 'OFFLINE';
+            btn.className = state.riderOnline
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl shadow text-sm'
+                : 'bg-slate-800 hover:bg-slate-900 text-white font-bold px-4 py-2.5 rounded-xl shadow text-sm';
+
+            document.getElementById('swiggy-earnings').textContent = `₹${state.riderEarnings}`;
+
+            document.getElementById('swiggy-orders-grid').innerHTML = state.swiggyOrders.map(o => `
+                <div class="bg-white rounded-2xl border-l-4 border-orange-500 shadow p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-extrabold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full">${escapeHtml(o.id)}</span>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${escapeHtml(o.surge)}</span>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-base">${escapeHtml(o.restaurant)}</h3>
+                        <p class="text-xs text-slate-500">${escapeHtml(o.items)}</p>
+                    </div>
+                    <div class="text-xs text-slate-700 flex flex-wrap gap-3">
+                        <span><i class="fa-solid fa-location-dot text-orange-500 mr-1"></i>${escapeHtml(o.drop)}</span>
+                        <span><i class="fa-solid fa-clock text-slate-400 mr-1"></i>${escapeHtml(o.eta)}</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <div class="font-extrabold text-slate-900">₹${o.payout} <span class="text-xs font-normal text-slate-500">(${escapeHtml(o.stage)})</span></div>
+                        <button onclick="advanceSwiggyOrder('${o.id}')" class="bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+                            ${o.stage === 'Delivered' ? 'Completed' : 'Next Step'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // Restore saved photos & help numbers on load
+        (() => {
+            try {
+                const adminPhoto = localStorage.getItem('ntk_adminPhoto');
+                const centerPhoto = localStorage.getItem('ntk_centerPhoto');
+                if (adminPhoto) document.getElementById('admin-photo-preview').src = adminPhoto;
+                if (centerPhoto) document.getElementById('center-photo-preview').src = centerPhoto;
+            } catch (err) {
+                console.warn('Could not restore saved photos:', err);
+            }
+            renderAuthHelpNumbers();
+        })();
+    </script>
+</body>
+</html>
