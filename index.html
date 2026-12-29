@@ -1,1 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Create Account — OmniDispatch Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="04a7facae27d0acb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#420093',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5B21B6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#68548F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBDDFF',
+        'light-on-secondary-container': '#230E47',
+        'light-tertiary': '#934B16',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE5',
+        'light-on-tertiary-container': '#522300',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A23',
+        'light-surface': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FD',
+        'light-surface-container': '#F3EBF8',
+        'light-surface-container-high': '#EDE5F2',
+        'light-surface-container-highest': '#E7E0EC',
+        'light-on-surface': '#1D1A23',
+        'light-on-surface-variant': '#4A4453',
+        'light-outline': '#7B7485',
+        'light-outline-variant': '#CCC3D6',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#5B21B6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#D3BBFE',
+        'dark-on-secondary': '#38255D',
+        'dark-secondary-container': '#503C76',
+        'dark-on-secondary-container': '#EBDDFF',
+        'dark-tertiary': '#FFB68B',
+        'dark-on-tertiary': '#522300',
+        'dark-tertiary-container': '#783600',
+        'dark-on-tertiary-container': '#FFEDE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121A',
+        'dark-on-background': '#E7E0EC',
+        'dark-surface': '#15121A',
+        'dark-surface-container-lowest': '#100D15',
+        'dark-surface-container-low': '#1D1A23',
+        'dark-surface-container': '#211E27',
+        'dark-surface-container-high': '#2C2831',
+        'dark-surface-container-highest': '#37333C',
+        'dark-on-surface': '#E7E0EC',
+        'dark-on-surface-variant': '#CCC3D6',
+        'dark-outline': '#958E9F',
+        'dark-outline-variant': '#4A4453',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
+  <!-- Top Pale Lilac Header Band -->
+  <header class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between">
+    <div class="flex items-center gap-gutter-sm">
+      <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">OmniDispatch Hub</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Flipkart · Amazon · Swiggy Operations</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-xs">
+      <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">support_agent</span>
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Help Line:</span>
+      <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">1800-419-7722</span>
+    </div>
+  </header>
+
+  <!-- Main Centered Auth Workspace -->
+  <main class="flex-1 flex items-center justify-center px-gutter-lg py-gutter-xl">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+
+      <!-- Left Brand & Channel Context Plate -->
+      <section class="lg:col-span-5 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs bg-light-secondary-container text-light-on-secondary-container rounded">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Hub Access Portal</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Unified Delivery &amp; Food Dispatch
+          </h1>
+
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Sign in or create your hub operator account to manage delivery boys, pickups, restaurant food quality, customer ratings, and helpline callbacks.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Connected Channels</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">shopping_bag</span>
+              Flipkart
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">inventory_2</span>
+              Amazon
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-tertiary-container border border-light-outline-variant rounded font-label text-label-sm text-light-on-tertiary-container" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md text-light-tertiary" aria-hidden="true">restaurant</span>
+              Swiggy
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Auth Form Plate -->
+      <section class="lg:col-span-7 p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Mode Switcher: Login vs Create Option -->
+        <div class="grid grid-cols-2 bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant" role="tablist" aria-label="Authentication mode">
+          <button id="tab-login" type="button" role="tab" aria-selected="true" onclick="switchAuthMode(&#39;login&#39;)" class="py-gutter-sm px-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Login</span>
+          </button>
+          <button id="tab-create" type="button" role="tab" aria-selected="false" onclick="switchAuthMode(&#39;create&#39;)" class="py-gutter-sm px-gutter-md rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Create Account</span>
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" onsubmit="handleAuthSubmit(event, &#39;login&#39;)" class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Operator Email or Hub ID</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">person</span>
+              <input id="login-email" type="text" required value="arjun.mehta@omnidispatch.in" placeholder="you@omnidispatch.in" class="w-full pl-10 pr-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" required value="HubDispatch@2026" placeholder="Enter your password" class="w-full pl-10 pr-10 py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" onclick="togglePassword(&#39;login-password&#39;, &#39;login-eye&#39;)" aria-label="Toggle password visibility" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                <span id="login-eye" class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Keep me signed in on this hub</span>
+            </label>
+            <button type="button" onclick="switchAuthMode(&#39;create&#39;)" class="font-label text-label-sm text-light-primary hover:underline cursor-pointer">
+              <span data-design-text-token="label-sm">New operator? Create account</span>
+            </button>
+          </div>
+
+          <a href="../home-operations/HomeOperations.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-sm w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In to Home Dashboard</span>
+          </a>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="form-create" hidden class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Full Name</span>
+              <input id="create-name" type="text" required placeholder="e.g. Arjun Mehta" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Hub Phone</span>
+              <input id="create-phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Work Email</span>
+            <input id="create-email" type="email" required placeholder="operator@omnidispatch.in" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Create Password</span>
+            <div class="relative flex items-center">
+              <input id="create-password" type="password" required placeholder="Minimum 8 characters" class="w-full pr-10 px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" onclick="togglePassword(&#39;create-password&#39;, &#39;create-eye&#39;)" aria-label="Toggle password visibility" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                <span id="create-eye" class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <a href="../home-operations/HomeOperations.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-sm w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Account &amp; Enter Hub</span>
+          </a>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function switchAuthMode(mode) {
+      const loginForm = document.getElementById('form-login');
+      const createForm = document.getElementById('form-create');
+      const tabLogin = document.getElementById('tab-login');
+      const tabCreate = document.getElementById('tab-create');
+
+      if (mode === 'login') {
+        loginForm.hidden = false;
+        createForm.hidden = true;
+        tabLogin.setAttribute('aria-selected', 'true');
+        tabCreate.setAttribute('aria-selected', 'false');
+        tabLogin.className = 'py-gutter-sm px-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change cursor-pointer';
+        tabCreate.className = 'py-gutter-sm px-gutter-md rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer';
+      } else {
+        loginForm.hidden = true;
+        createForm.hidden = false;
+        tabLogin.setAttribute('aria-selected', 'false');
+        tabCreate.setAttribute('aria-selected', 'true');
+        tabCreate.className = 'py-gutter-sm px-gutter-md rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change cursor-pointer';
+        tabLogin.className = 'py-gutter-sm px-gutter-md rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer';
+      }
+    }
+
+    function togglePassword(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>
