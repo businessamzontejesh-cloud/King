@@ -1,71 +1,340 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My duty is your responsibility | Nanepalli Tejesh Kumar</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-        }
-        .admin-photo-box {
-            width: 2cm;
-            height: 2cm;
-            max-width: 100%;
-        }
-        @keyframes blink-pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.35; transform: scale(0.98); }
-        }
-        .animate-blink {
-            animation: blink-pulse 1.1s infinite ease-in-out;
-        }
-        @keyframes blink-green {
-            0%, 100% { background-color: #16a34a; box-shadow: 0 0 12px rgba(22, 163, 74, 0.8); }
-            50% { background-color: #22c55e; box-shadow: 0 0 4px rgba(34, 197, 94, 0.3); }
-        }
-        .animate-blink-green {
-            animation: blink-green 0.9s infinite ease-in-out;
-        }
-        .fade-in {
-            animation: fadeIn 0.3s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My duty is your responsibility | HQ &amp; SP Office Portal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #f59e0b;
+      --ok: #16a34a;
+      --danger: #dc2626;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: var(--ink); }
+    header {
+      background: linear-gradient(90deg, var(--bg), #172554, var(--bg));
+      color: #fff;
+      padding: 14px 20px;
+      border-bottom: 4px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .admin-box {
+      width: 2cm; height: 2cm; min-width: 2cm; min-height: 2cm;
+      border: 2px solid var(--accent); border-radius: 8px;
+      overflow: hidden; background: var(--panel);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 11px; color: #fde68a;
+    }
+    .admin-box img { width: 100%; height: 100%; object-fit: cover; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+    }
+    .blink-ok { animation: blink 1s infinite; color: #4ade80; font-weight: 700; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    main { max-width: 1120px; margin: 20px auto; padding: 0 16px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    input, select, textarea, button {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px;
+    }
+    button { cursor: pointer; background: var(--bg); color: #fff; border: none; font-weight: 600; }
+    button.warn { background: var(--accent); color: #0f172a; }
+    button.danger { background: var(--danger); }
+    button.ok { background: var(--ok); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { background: #e2e8f0; }
+    .banner-out {
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+      padding: 10px 14px; border-radius: 8px; font-weight: 700; display: none;
+    }
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body>
+  <header>
+    <div class="row">
+      <div>
+        <div class="admin-box" title="Admin 2x2 cm">
+          <img id="adminPhoto" src="https://placehold.co/76x76/1e293b/fbbf24?text=Tejesh" alt="Nanepalli Tejesh Kumar" />
+        </div>
+        <div class="muted" style="color:#fde68a;margin-top:4px;">Admin: Tejesh</div>
+      </div>
+      <div>
+        <h1 style="margin:0;font-size:20px;color:#fbbf24;">My duty is your responsibility</h1>
+        <div class="muted" style="color:#cbd5e1;">Nanepalli Tejesh Kumar • HQ Control under SP Office (SP-OFF-9441, 24×7)</div>
+        <div class="row" style="margin-top:6px;">
+          <span class="pill" id="officeBadge">SP Office: Compulsory Gate</span>
+          <span class="pill" id="clockPill">IST: --:--:--</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="pill" id="sessionPill">Role: Signed Out</span>
+      <span class="pill" id="timerPill">Session: 30:00</span>
+      <button id="signOutBtn" class="danger hidden" onclick="signOut('Your account is sign out')">Sign Out</button>
+    </div>
+  </header>
 
-    <!-- GLOBAL TOAST -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+  <main>
+    <div id="signOutBanner" class="banner-out">Your account is sign out</div>
 
-    <!-- GLOBAL HEADER -->
-    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-xl border-b-4 border-amber-500">
-        <div class="max-w-7xl mx-auto px-4 py-4">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+    <!-- AUTH & HQ ROLE HIERARCHY -->
+    <section id="authCard" class="card">
+      <h2 style="margin-top:0;">Login — Headquarters Under SP Office Control</h2>
+      <div class="grid-2">
+        <div>
+          <label>Select Login Role (HQ first)</label><br />
+          <select id="roleSelect" style="width:100%;margin-top:4px;">
+            <option value="hq">1. Headquarters (SP Office Control)</option>
+            <option value="delivery">2. Delivery Boy (Under HQ/SP Control)</option>
+            <option value="customer">3. Customer (Under HQ/SP Control)</option>
+          </select>
+        </div>
+        <div>
+          <label>Phone / Account</label><br />
+          <input id="loginPhone" value="9441127084" style="width:100%;margin-top:4px;" />
+        </div>
+        <div>
+          <label>Password</label><br />
+          <input id="loginPass" type="password" value="9441127084" style="width:100%;margin-top:4px;" />
+        </div>
+        <div class="row" style="align-items:flex-end;">
+          <label class="pill" style="background:#f1f5f9;color:#0f172a;border-color:#94a3b8;">
+            <input type="checkbox" id="officeClearanceCheck" /> SP-OFF-9441 Verified
+          </label>
+          <button class="warn" onclick="handleLogin()">Login</button>
+          <button onclick="toggleSignup()">Create Account (TN)</button>
+        </div>
+      </div>
 
-                <!-- TOP LEFT: 2cm x 2cm Admin Photo Box -->
-                <div class="flex flex-col items-center shrink-0">
-                    <div class="admin-photo-box bg-slate-800 border-2 border-amber-400 rounded-lg overflow-hidden shadow-lg relative group flex flex-col items-center justify-center">
-                        <img id="admin-photo-preview" src="https://placehold.co/76x76/1e293b/fbbf24?text=Tejesh%0A2x2cm" alt="Admin Tejesh 2x2 cm" class="w-full h-full object-cover">
-                        <label for="admin-photo-upload" class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[10px] text-white cursor-pointer text-center p-0.5">
-                            <i class="fa-solid fa-camera text-xs mb-0.5 text-amber-400"></i>
-                            <span>Upload</span>
-                        </label>
-                        <input id="admin-photo-upload" type="file" accept="image/*" class="hidden" onchange="previewImage(event, 'admin-photo-preview', 'adminPhoto')">
-                    </div>
-                    <span class="mt-1.5 text-xs font-bold tracking-wide text-amber-300 bg-slate-800/80 px-2.5 py-0.5 rounded-full border border-amber-500/40">
-                        Admin: Tejesh (2×2 cm)
-                    </span>
-                </div>
+      <div id="signupBox" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);">
+        <h3>Create Account (TN Number Generator)</h3>
+        <div class="row">
+          <input id="regName" placeholder="Full Name (e.g. Nanepalli Tejesh Kumar)" />
+          <input id="regPhone" placeholder="Phone (e.g. 9441127084)" />
+          <input id="regEmail" placeholder="nanepalliat@gmail.com" />
+          <input id="regPass" placeholder="Tejesh123@" />
+          <button class="ok" onclick="verifyAndCreateTN()">Verify &amp; Issue TN</button>
+        </div>
+        <div id="tnResult" style="margin-top:8px;" class="blink-ok"></div>
+      </div>
+    </section>
 
-                <!-- TOP CENTER -->
-                <div class="flex flex-col items-center text-center flex-1 px-2">
-                    <div class="relative group mb-2">
-                        <img id="center-
+    <!-- HQ / ADMIN SP PORTAL -->
+    <section id="hqPortal" class="card hidden">
+      <div class="row" style="justify-content:space-between;">
+        <h2 style="margin:0;">HQ / SP Office Dashboard</h2>
+        <div class="row">
+          <button class="warn" onclick="switchView('delivery')">Open Delivery Boy View (HQ Lock)</button>
+          <button onclick="generateTndOtp()">Issue TND Pickup OTP</button>
+        </div>
+      </div>
+      <p class="muted">Active TND OTP: <strong id="activeOtp">4829</strong> • Admin Phone: 9441127084</p>
+      <table>
+        <thead>
+          <tr>
+            <th>TND ID</th><th>Boy</th><th>Pickup</th><th>Location</th><th>Item</th><th>Cost</th><th>Paid Restaurant</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="dispatchTable"></tbody>
+      </table>
+    </section>
+
+    <!-- DELIVERY BOY PORTAL -->
+    <section id="deliveryPortal" class="card hidden">
+      <div class="row" style="justify-content:space-between;">
+        <h2 style="margin:0;">Delivery Boy Portal (HQ Controlled)</h2>
+        <button id="backToHqBtn" class="hidden" onclick="switchView('hq')">Return to HQ</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <input id="tndInput" placeholder="Enter TND Code" value="TND-101" />
+        <input id="otpInput" placeholder="Enter OTP from Admin" />
+        <button class="ok" onclick="verifyPickupOtp()">Confirm Pickup &amp; Bike GPS</button>
+      </div>
+      <div id="pickupStatus" class="muted" style="margin-top:8px;"></div>
+    </section>
+
+    <!-- CUSTOMER PORTAL -->
+    <section id="customerPortal" class="card hidden">
+      <h2>Customer Portal (HQ Controlled)</h2>
+      <div class="row">
+        <button class="warn" onclick="showPickupDot()">Delivery Pick Up Dot (Google Location)</button>
+        <a href="tel:9441127084"><button class="danger">Police / Admin Call (9441127084)</button></a>
+        <a href="tel:100"><button>Dial 100</button></a>
+      </div>
+      <div id="dotBox" class="muted" style="margin-top:8px;"></div>
+      <h3>Delivery Boy Complaint (Max 250 Words)</h3>
+      <input id="complaintPerson" placeholder="Delivery Boy Name / TND" style="width:100%;margin-bottom:8px;" />
+      <textarea id="complaintText" rows="4" style="width:100%;" oninput="countWords()" placeholder="Write reason up to 250 words..."></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:6px;">
+        <span id="wordCount" class="muted">0 / 250 words</span>
+        <button class="ok" onclick="submitComplaint()">Submit Complaint</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const HQ_LOCK = { officeCode: "SP-OFF-9441", adminPhone: "9441127084", approvedRoles: new Set(["hq"]) };
+    let session = null;
+    let timerSeconds = 30 * 60;
+    let timerId = null;
+    let currentOtp = "4829";
+
+    const rows = [
+      { tnd: "TND-101", boy: "Ravi", pickup: "MG Road", loc: "16.5062, 80.6480", item: "Biryani", cost: "₹320", paid: "Yes" },
+      { tnd: "TND-102", boy: "Kiran", pickup: "Benz Circle", loc: "16.4981, 80.6552", item: "Meals", cost: "₹180", paid: "Pending" }
+    ];
+
+    function enforceHqRoleLock(sess, targetRole, officeVerified) {
+      if (!officeVerified) return { ok: false, msg: "Admin Office (SP-OFF-9441) clearance required." };
+      if (targetRole === "hq") return { ok: true };
+      if (sess && sess.role === "hq" && sess.phone === HQ_LOCK.adminPhone) return { ok: true };
+      if (sess && sess.role === targetRole && HQ_LOCK.approvedRoles.has(targetRole)) return { ok: true };
+      return { ok: false, msg: "Role locked under Headquarters SP Office control." };
+    }
+
+    function renderTable() {
+      const tb = document.getElementById("dispatchTable");
+      tb.innerHTML = rows.map((r, i) => `
+        <tr>
+          <td>${r.tnd}</td><td>${r.boy}</td><td>${r.pickup}</td><td>${r.loc}</td>
+          <td>${r.item}</td><td>${r.cost}</td><td>${r.paid}</td>
+          <td><button onclick="editRow(${i})">Edit</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function editRow(i) {
+      const paid = prompt("Paid Restaurant (Yes/Pending):", rows[i].paid);
+      if (paid !== null) { rows[i].paid = paid; renderTable(); }
+    }
+
+    function handleLogin() {
+      const role = document.getElementById("roleSelect").value;
+      const phone = document.getElementById("loginPhone").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
+      const verified = document.getElementById("officeClearanceCheck").checked;
+
+      if (!verified) return alert("SP-OFF-9441 Admin Office verification is compulsory.");
+      if (role === "hq" && !(phone === "9441127084" && pass === "9441127084")) {
+        return alert("HQ credentials: 9441127084 / 9441127084");
+      }
+      if (!phone || !pass) return alert("Enter phone and password.");
+
+      session = { role, phone, hqApproved: true };
+      HQ_LOCK.approvedRoles.add(role);
+      document.getElementById("signOutBanner").style.display = "none";
+      document.getElementById("authCard").classList.add("hidden");
+      document.getElementById("signOutBtn").classList.remove("hidden");
+      startTimer();
+      switchView(role);
+    }
+
+    function switchView(role) {
+      const verified = document.getElementById("officeClearanceCheck").checked;
+      const check = enforceHqRoleLock(session, role, verified);
+      if (!check.ok) return alert(check.msg);
+
+      ["hqPortal", "deliveryPortal", "customerPortal"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("backToHqBtn").classList.toggle("hidden", !(session?.role === "hq" && role === "delivery"));
+
+      if (role === "hq") document.getElementById("hqPortal").classList.remove("hidden");
+      if (role === "delivery") document.getElementById("deliveryPortal").classList.remove("hidden");
+      if (role === "customer") document.getElementById("customerPortal").classList.remove("hidden");
+      document.getElementById("sessionPill").textContent = `Role: ${role.toUpperCase()}`;
+    }
+
+    function toggleSignup() {
+      document.getElementById("signupBox").classList.toggle("hidden");
+    }
+
+    function verifyAndCreateTN() {
+      const phone = (document.getElementById("regPhone").value || "9441").replace(/\D/g, "");
+      const prefix = phone.slice(0, 4).padEnd(4, "0");
+      const tn = `TN-${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById("tnResult").textContent = `VERIFIED • Issued ${tn} (SMS/WhatsApp simulated)`;
+    }
+
+    function generateTndOtp() {
+      currentOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("activeOtp").textContent = currentOtp;
+    }
+
+    function verifyPickupOtp() {
+      const otp = document.getElementById("otpInput").value.trim();
+      const tnd = document.getElementById("tndInput").value.trim();
+      document.getElementById("pickupStatus").textContent = otp === currentOtp
+        ? `Pickup confirmed for ${tnd}. Bike GPS live: 16.5062° N, 80.6480° E.`
+        : `Invalid OTP. Ask HQ/Admin Tejesh (Current demo OTP: ${currentOtp}).`;
+    }
+
+    function showPickupDot() {
+      document.getElementById("dotBox").innerHTML =
+        `🟢 <strong>Delivery Pick Up Dot</strong>: <a href="https://maps.google.com/?q=16.5062,80.6480" target="_blank" rel="noopener">Open Google Location (16.5062, 80.6480)</a>`;
+    }
+
+    function countWords() {
+      const words = document.getElementById("complaintText").value.trim().split(/\s+/).filter(Boolean);
+      if (words.length > 250) {
+        document.getElementById("complaintText").value = words.slice(0, 250).join(" ");
+      }
+      document.getElementById("wordCount").textContent = `${Math.min(words.length, 250)} / 250 words`;
+    }
+
+    function submitComplaint() {
+      alert("Complaint submitted to HQ / SP Office (9441127084).");
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerSeconds = 30 * 60;
+      timerId = setInterval(() => {
+        timerSeconds--;
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+        const s = String(timerSeconds % 60).padStart(2, "0");
+        document.getElementById("timerPill").textContent = `Session: ${m}:${s}`;
+        if (timerSeconds <= 0) signOut("Your account is sign out");
+      }, 1000);
+    }
+
+    function signOut(msg) {
+      clearInterval(timerId);
+      session = null;
+      ["hqPortal", "deliveryPortal", "customerPortal"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("authCard").classList.remove("hidden");
+      document.getElementById("signOutBtn").classList.add("hidden");
+      document.getElementById("sessionPill").textContent = "Role: Signed Out";
+      document.getElementById("timerPill").textContent = "Session: 30:00";
+      const banner = document.getElementById("signOutBanner");
+      banner.textContent = msg || "Your account is sign out";
+      banner.style.display = "block";
+    }
+
+    setInterval(() => {
+      document.getElementById("clockPill").textContent =
+        "IST: " + new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" });
+    }, 1000);
+
+    renderTable();
+  </script>
+</body>
+</html>
