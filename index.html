@@ -1,3 +1,19 @@
+వెబ్ అప్లికేషన్ కోడ్ ఇక్కడ ఉంది. ఇందులో ఈ క్రింది ఫీచర్లు అన్నీ పొందుపరచబడ్డాయి:
+
+టాప్ సైడ్‌లో ఫోటో అప్‌లోడ్: వెబ్‌సైట్ హెడర్‌లో మీ ప్రొఫైల్/ఓనర్ ఫోటోను అప్‌లోడ్ చేసి మార్చుకునే ఆప్షన్.
+
+సెంటర్‌లో లాగిన్ & క్రియేట్ అకౌంట్: స్క్రీన్ మధ్యలో Customer Login Block, Admin Login Block, మరియు దాని పక్కనే Create Account (Name, Gmail, Mobile, Password).
+
+ఆటోమేటిక్ కస్టమర్ ఐడి & కస్టమర్ లిస్ట్: ఎవరైనా అకౌంట్ క్రియేట్ చేసిన వెంటనే వారికి ఒక Customer ID (CUST-XXXX) జెనరేట్ అవుతుంది మరియు అది అడ్మిన్ లోని Customer List / Details లో ఆటోమేటిక్‌గా యాడ్ అవుతుంది.
+
+లెఫ్ట్ సైడ్ హోమ్ మెనూ: లాగిన్ అయిన తర్వాత ఎడమవైపు టాప్‌లో Home (క్లిక్ చేస్తే సబ్-డివిజన్‌లో Customer ID, Deliveries Count, Total Amount కనిపిస్తాయి), దాని కిందే List, Customer Help Line, మరియు Delete Delivery Boy.
+
+ఫుడ్ ఐటమ్స్ పూర్తి కంట్రోల్ (Add / Edit / Delete): ఫుడ్ నేమ్, క్వాంటిటీ, క్వాలిటీ, కస్టమర్ రేటింగ్, ప్యాకింగ్ (1 Piece, 2 Pieces, 1 Item, 2 Items), ఫోటో అప్‌డేట్ మరియు డిలీట్ ఆప్షన్స్.
+
+1 గంట (1 Hour) ఆటో-డిలీట్ టైమర్: మీరు చేసిన పని మొత్తం localStorage లో సేవ్ అవుతుంది మరియు సరిగ్గా 1 గంట తర్వాత ఆటోమేటిక్‌గా డిలీట్ అవుతుంది (పైన లైవ్ కౌంట్‌డౌన్ టైమర్ కూడా కనిపిస్తుంది).
+
+పూర్తి HTML కోడ్
+HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -129,18 +145,14 @@
           <form onsubmit="handleAdminLogin(event)" class="flex flex-col gap-3">
             <label class="flex flex-col gap-1">
               <span class="text-xs font-semibold text-light-on-surface-variant">Admin ID</span>
-              <input id="admin-login-id" type="text" required value="9063266473" class="px-3 py-2 border border-light-outline-variant rounded text-sm bg-white">
+              <input id="admin-login-id" type="text" required value="ADMIN-01" class="px-3 py-2 border border-light-outline-variant rounded text-sm bg-white">
             </label>
             <label class="flex flex-col gap-1">
               <span class="text-xs font-semibold text-light-on-surface-variant">Admin Password</span>
-              <input id="admin-login-pass" type="password" required value="9063266473" class="px-3 py-2 border border-light-outline-variant rounded text-sm bg-white">
+              <input id="admin-login-pass" type="password" required value="admin123" class="px-3 py-2 border border-light-outline-variant rounded text-sm bg-white">
             </label>
             <button type="submit" class="mt-1 w-full py-2.5 bg-light-tertiary text-white rounded font-semibold text-sm hover:opacity-90 cursor-pointer flex items-center justify-center gap-1.5">
               <span class="material-symbols-outlined text-base">shield_person</span> Login as Admin
-            </button>
-            <p id="admin-login-err" class="text-xs text-red-600 hidden"></p>
-          </form>
-        </section>        <span class="material-symbols-outlined text-base">shield_person</span> Login as Admin
             </button>
           </form>
         </section>
@@ -435,4 +447,279 @@
       const parsed = JSON.parse(raw);
       if (Date.now() - parsed.createdAt >= EXPIRY_MS) {
         localStorage.removeItem(STORAGE_KEY);
-        const fresh = JSON.parse
+        const fresh = JSON.parse(JSON.stringify(defaultState));
+        fresh.createdAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+        return fresh;
+      }
+      return parsed;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function wipeAllData(manual = false) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      state.createdAt = Date.now();
+      saveState();
+      if (manual) alert('All data has been deleted and reset.');
+      renderAll();
+    }
+
+    // 1-Hour Countdown Timer
+    setInterval(() => {
+      const remaining = EXPIRY_MS - (Date.now() - state.createdAt);
+      if (remaining <= 0) {
+        wipeAllData(false);
+        return;
+      }
+      const mins = Math.floor(remaining / 60000);
+      const secs = Math.floor((remaining % 60000) / 1000);
+      document.getElementById('session-timer').textContent =
+        String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+    }, 1000);
+
+    // Top Header Photo Update
+    document.getElementById('header-photo-preview').src = state.headerPhoto;
+    function updateHeaderPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        state.headerPhoto = ev.target.result;
+        document.getElementById('header-photo-preview').src = state.headerPhoto;
+        saveState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Create Account
+    function handleCreateAccount(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+
+      const newId = 'CUST-' + (1001 + state.customers.length);
+      state.customers.push({ id: newId, name, email, phone, pass, deliveries: 0, amount: 0 });
+      saveState();
+
+      const msg = document.getElementById('reg-success');
+      msg.innerHTML = `Account Created! Your Customer ID is <b class="font-mono">${newId}</b>. Use it in the Customer Login Block.`;
+      msg.classList.remove('hidden');
+      document.getElementById('cust-login-id').value = newId;
+      e.target.reset();
+    }
+
+    // Customer Login
+    function handleCustomerLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('cust-login-id').value.trim();
+      const pass = document.getElementById('cust-login-pass').value;
+      const err = document.getElementById('cust-login-err');
+
+      const cust = state.customers.find(c => c.id === id && c.pass === pass);
+      if (!cust) {
+        err.textContent = 'Invalid Customer ID or Password. (Default: CUST-1001 / 1234)';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      currentUser = { role: 'Customer', ...cust };
+      enterDashboard();
+    }
+
+    // Admin Login
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const totalDel = state.customers.reduce((a, b) => a + b.deliveries, 0);
+      const totalAmt = state.customers.reduce((a, b) => a + b.amount, 0);
+      currentUser = { role: 'Admin', id: 'ADMIN-01', name: 'Hub Admin', deliveries: totalDel, amount: totalAmt };
+      enterDashboard();
+    }
+
+    function enterDashboard() {
+      document.getElementById('view-auth').hidden = true;
+      document.getElementById('view-dashboard').hidden = false;
+      document.getElementById('btn-logout').hidden = false;
+
+      document.getElementById('active-role-badge').textContent = currentUser.role;
+      renderAll();
+      switchDashSection('home');
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('view-dashboard').hidden = true;
+      document.getElementById('view-auth').hidden = false;
+      document.getElementById('btn-logout').hidden = true;
+    }
+
+    function toggleHomeSub() {
+      const sub = document.getElementById('home-subdivision');
+      const arrow = document.getElementById('home-arrow');
+      sub.hidden = !sub.hidden;
+      arrow.textContent = sub.hidden ? 'chevron_right' : 'expand_more';
+    }
+
+    function switchDashSection(sec) {
+      ['home', 'customers', 'food', 'helpline', 'deliveryboys'].forEach(id => {
+        document.getElementById('sec-' + id).hidden = (id !== sec);
+      });
+    }
+
+    function renderAll() {
+      if (currentUser) {
+        document.getElementById('side-cust-id').textContent = currentUser.id;
+        document.getElementById('side-cust-del').textContent = currentUser.deliveries;
+        document.getElementById('side-cust-amt').textContent = '₹' + currentUser.amount;
+        document.getElementById('home-id').textContent = currentUser.id;
+        document.getElementById('home-deliveries').textContent = currentUser.deliveries;
+        document.getElementById('home-amount').textContent = '₹' + currentUser.amount;
+      }
+
+      // Render Customer List
+      const cTbody = document.getElementById('customer-list-tbody');
+      cTbody.innerHTML = state.customers.map(c => `
+        <tr>
+          <td class="p-3 font-mono font-bold text-light-primary">${c.id}</td>
+          <td class="p-3 font-semibold">${c.name}</td>
+          <td class="p-3">${c.email}</td>
+          <td class="p-3 font-mono">${c.phone}</td>
+          <td class="p-3">${c.deliveries}</td>
+          <td class="p-3 font-semibold text-success">₹${c.amount}</td>
+        </tr>
+      `).join('');
+
+      // Render Food Items
+      const fGrid = document.getElementById('food-grid');
+      fGrid.innerHTML = state.foodItems.map((item, idx) => `
+        <div class="bg-white border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <img src="${item.photo}" alt="${item.name}" class="w-full h-44 object-cover bg-gray-100">
+          <div class="p-4 flex flex-col gap-2 flex-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2 py-0.5 bg-success-container text-on-success-container rounded font-semibold">${item.quality}</span>
+              <span class="font-semibold text-amber-600">★ ${item.rating}</span>
+            </div>
+            <h3 class="text-base font-bold text-light-on-surface">${item.name}</h3>
+            <div class="text-xs text-light-on-surface-variant flex justify-between pt-2 border-t border-light-outline-variant">
+              <span>Qty: <b>${item.qty}</b></span>
+              <span>Packing: <b>${item.packing}</b></span>
+            </div>
+            <div class="flex gap-2 mt-2">
+              <button onclick="editFoodItem(${idx})" class="flex-1 py-1.5 bg-light-secondary-container text-light-on-secondary-container rounded text-xs font-semibold cursor-pointer">
+                Edit
+              </button>
+              <button onclick="deleteFoodItem(${idx})" class="flex-1 py-1.5 bg-red-100 text-red-700 rounded text-xs font-semibold cursor-pointer">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Delivery Boys
+      const dbTbody = document.getElementById('delivery-boys-tbody');
+      dbTbody.innerHTML = state.deliveryBoys.map((db, idx) => `
+        <tr>
+          <td class="p-3 font-mono font-bold">${db.id}</td>
+          <td class="p-3 font-semibold">${db.name}</td>
+          <td class="p-3 font-mono">${db.phone}</td>
+          <td class="p-3">
+            <button onclick="deleteDeliveryBoy(${idx})" class="px-3 py-1 bg-red-600 text-white rounded text-xs font-semibold cursor-pointer">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Food Item Add / Edit / Delete
+    function saveFoodItem(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('edit-food-index').value, 10);
+      const name = document.getElementById('food-name').value.trim();
+      const qty = parseInt(document.getElementById('food-qty').value, 10);
+      const quality = document.getElementById('food-quality').value;
+      const rating = parseFloat(document.getElementById('food-rating').value);
+      const packing = document.getElementById('food-packing').value;
+      const photoUrl = document.getElementById('food-photo-url').value.trim();
+      const photoFile = document.getElementById('food-photo-file').files[0];
+
+      const commit = (photo) => {
+        const obj = {
+          name, qty, quality, rating, packing,
+          photo: photo || (idx >= 0 ? state.foodItems[idx].photo : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80')
+        };
+        if (idx >= 0) {
+          state.foodItems[idx] = obj;
+        } else {
+          state.foodItems.unshift(obj);
+        }
+        saveState();
+        resetFoodForm();
+        renderAll();
+      };
+
+      if (photoFile) {
+        const reader = new FileReader();
+        reader.onload = ev => commit(ev.target.result);
+        reader.readAsDataURL(photoFile);
+      } else {
+        commit(photoUrl);
+      }
+    }
+
+    function editFoodItem(idx) {
+      const item = state.foodItems[idx];
+      document.getElementById('edit-food-index').value = idx;
+      document.getElementById('food-name').value = item.name;
+      document.getElementById('food-qty').value = item.qty;
+      document.getElementById('food-quality').value = item.quality;
+      document.getElementById('food-rating').value = item.rating;
+      document.getElementById('food-packing').value = item.packing;
+      document.getElementById('food-photo-url').value = item.photo.startsWith('http') ? item.photo : '';
+      document.getElementById('food-form-title').textContent = 'Edit Food Item';
+      document.getElementById('btn-cancel-edit').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteFoodItem(idx) {
+      state.foodItems.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+
+    function resetFoodForm() {
+      document.getElementById('edit-food-index').value = -1;
+      document.getElementById('food-name').value = '';
+      document.getElementById('food-qty').value = 10;
+      document.getElementById('food-photo-url').value = '';
+      document.getElementById('food-photo-file').value = '';
+      document.getElementById('food-form-title').textContent = 'Add New Food Item';
+      document.getElementById('btn-cancel-edit').hidden = true;
+    }
+
+    // Delivery Boys Add / Delete
+    function addDeliveryBoy(e) {
+      e.preventDefault();
+      const name = document.getElementById('db-name').value.trim();
+      const phone = document.getElementById('db-phone').value.trim();
+      const id = 'DB-' + (101 + state.deliveryBoys.length);
+      state.deliveryBoys.push({ id, name, phone });
+      saveState();
+      e.target.reset();
+      renderAll();
+    }
+
+    function deleteDeliveryBoy(idx) {
+      state.deliveryBoys.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+  </script>
+</body>
+</html>
