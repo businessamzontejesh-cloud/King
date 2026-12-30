@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My duty is your responsibility |  old age Sweety </title>
+    <title>My duty is your responsibility | old age Sweety</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -81,7 +81,7 @@
                         Nanepalli Tejesh Kumar
                     </h1>
                     <p class="text-sm sm:text-base font-medium text-amber-400 mt-0.5 tracking-wide">
-                        <i class="fa-solid fa-shield-halved mr-1.5"></i>My duty is your responsibility
+                        <i class="fa-solid fa-shield-halved mr-1.5"></i>My duty is your responsibility • old age Sweety
                     </p>
                 </div>
 
@@ -156,7 +156,7 @@
                 <!-- LOGIN FORM (4 Distinct Hierarchy Roles — No prefilled Admin login/password or hint) -->
                 <div id="login-form-container" class="p-6 sm:p-8">
                     <h2 class="text-xl font-bold text-slate-800 mb-1">Portal Login</h2>
-                    <p class="text-sm text-slate-500 mb-5">Select one of the 4 hierarchy roles and enter your credentials.</p>
+                    <p class="text-sm text-slate-500 mb-5">Select one of the 4 hierarchy roles and enter your account credentials.</p>
 
                     <div class="mb-5">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">4-Role Hierarchy Login</label>
@@ -165,13 +165,13 @@
                                 <div class="flex items-center gap-2 font-bold text-sm">
                                     <i class="fa-solid fa-building-shield text-blue-800"></i> 1) Admin Office
                                 </div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">Controls SP Admin &amp; Office Help Desk</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Under control of SP Admin</div>
                             </button>
                             <button type="button" onclick="selectLoginRole('sp_admin')" id="role-btn-sp_admin" class="role-btn p-3 rounded-xl border-2 border-blue-900 bg-blue-50 text-blue-900 text-left transition">
                                 <div class="flex items-center gap-2 font-bold text-sm">
                                     <i class="fa-solid fa-user-shield text-blue-900"></i> 2) SP Admin
                                 </div>
-                                <div class="text-[11px] text-blue-700 mt-0.5">Controls Delivery Boys &amp; Registrations</div>
+                                <div class="text-[11px] text-blue-700 mt-0.5">Controls Admin Office &amp; Delivery Boys</div>
                             </button>
                             <button type="button" onclick="selectLoginRole('delivery')" id="role-btn-delivery" class="role-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-left hover:border-slate-300 transition">
                                 <div class="flex items-center gap-2 font-bold text-sm">
@@ -189,8 +189,16 @@
                     </div>
 
                     <form onsubmit="handleLogin(event)" class="space-y-4">
+                        <div id="admin-account-number-field">
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Account Number (Required for Admin Office / SP Admin)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-hashtag"></i></span>
+                                <input id="login-account-number" type="text" autocomplete="off" placeholder="e.g. TN-9441-OFF1 or TN-9441-SP01" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm font-mono">
+                            </div>
+                        </div>
+
                         <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">Mobile Number / Login ID</label>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Mobile Number / Login ID (or Last 3 TN Digits for Delivery Boy)</label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-phone"></i></span>
                                 <input id="login-phone" type="text" required autocomplete="off" placeholder="Enter Mobile Number / Login ID" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
@@ -354,7 +362,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-xl shadow border border-slate-200">
                 <div class="flex flex-wrap gap-2">
                     <button onclick="scrollToSection('admin-sp-control-section')" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow">
-                        <i class="fa-solid fa-user-gear"></i> SP Admin Control
+                        <i class="fa-solid fa-user-gear"></i> SP Admin Control &amp; App
                     </button>
                     <button onclick="scrollToSection('admin-tnd-section')" class="bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow">
                         <i class="fa-solid fa-id-card"></i> Create Delivery Boy ID (TND)
@@ -362,13 +370,16 @@
                     <button onclick="scrollToSection('admin-eligibility-section')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
                         <i class="fa-solid fa-user-check"></i> Eligibility &amp; Permissions
                     </button>
+                    <button onclick="scrollToSection('admin-rider-credentials-section')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-key"></i> Delivery Boy Logins
+                    </button>
                     <button onclick="scrollToSection('admin-deleted-riders-section')" class="bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
                         <i class="fa-solid fa-trash-can"></i> Deleted Riders
                     </button>
                     <button onclick="scrollToSection('admin-help-section')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
                         <i class="fa-solid fa-headset"></i> Customer Help Numbers
                     </button>
-                    <button onclick="scrollToSection('admin-complaints-section')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                    <button onclick="scrollToSection('admin-complaints-section')" class="bg-orange-50 hover:bg-orange-100 text-orange-900 border border-orange-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
                         <i class="fa-solid fa-triangle-exclamation"></i> Complaints &amp; Emergency
                     </button>
                 </div>
@@ -385,16 +396,34 @@
                     <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold">Delivery Boys &amp; Customers</span>
                 </div>
                 <div class="text-xs text-amber-300 font-semibold">
-                    Admin Office can Turn ON/OFF or Delete SP Admin accounts
+                    Strict Account Number + ID + Password check enabled for Admin logins
                 </div>
             </div>
 
-            <!-- SP Admin Account Control (Admin Office only can Turn ON/OFF or Delete) -->
-            <div id="admin-sp-control-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6 space-y-3">
+            <!-- SP Admin Account Creation Permission, Application Form & ON/OFF/Delete Control -->
+            <div id="admin-sp-control-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-user-gear text-slate-800 mr-2"></i>SP Admin Account Control</h2>
-                    <span class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">Admin Office Controls ON / OFF / Delete</span>
+                    <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-user-gear text-slate-800 mr-2"></i>SP Admin Account Control &amp; Application</h2>
+                    <label class="flex items-center gap-2 text-xs font-bold bg-amber-50 border border-amber-200 text-amber-900 px-3 py-1.5 rounded-full cursor-pointer">
+                        <input type="checkbox" id="perm-sp-admin-creation" onchange="updateSpAdminCreationPermission()" class="accent-amber-600">
+                        Admin Office: SP Admin Creation Permission
+                    </label>
                 </div>
+
+                <!-- Create SP Admin Application Form -->
+                <form onsubmit="createSpAdminApplication(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <input id="sp-app-name" type="text" required placeholder="SP Admin Name" class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+                    <input id="sp-app-account" type="text" required placeholder="Account No (e.g. TN-9441-SP02)" class="px-3 py-2 border border-slate-300 rounded-lg text-sm font-mono bg-white">
+                    <input id="sp-app-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Phone" class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+                    <input id="sp-app-email" type="email" required placeholder="Gmail Address" class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+                    <div class="flex gap-2">
+                        <input id="sp-app-password" type="password" required placeholder="Password" class="flex-1 min-w-0 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+                        <button type="submit" class="bg-blue-900 hover:bg-blue-800 text-white font-bold px-3.5 py-2 rounded-lg text-xs shrink-0">
+                            Create SP
+                        </button>
+                    </div>
+                </form>
+
                 <div id="sp-admin-accounts-list" class="space-y-2"></div>
             </div>
 
@@ -413,12 +442,13 @@
                         </label>
                     </div>
                 </div>
-                <form onsubmit="createDeliveryBoy(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <form onsubmit="createDeliveryBoy(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
                     <input id="tnd-name" type="text" required placeholder="Delivery Boy Name" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
                     <input id="tnd-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Phone" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
+                    <input id="tnd-password" type="password" required placeholder="Login Password" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
                     <label class="flex items-center gap-2 px-3 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 bg-slate-50">
                         <input id="tnd-eligible" type="checkbox" checked class="accent-emerald-600">
-                        <span>Delivery Creation Eligible</span>
+                        <span>Creation Eligible</span>
                     </label>
                     <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg text-sm">Generate TND ID</button>
                 </form>
@@ -432,6 +462,15 @@
                     <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">Delete removes TND &amp; moves to Deleted List</span>
                 </div>
                 <div id="eligibility-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Delivery Boy Dual Login & Password Credentials (SP Admin & Admin Office) -->
+            <div id="admin-rider-credentials-section" class="bg-white rounded-2xl shadow border border-amber-200 p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-key text-amber-600 mr-2"></i>Delivery Boy Login &amp; Password Credentials</h2>
+                    <span class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">TN Last 3 Digits ID + Previous Account Creation Login</span>
+                </div>
+                <div id="rider-credentials-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             </div>
 
             <!-- Deleted Delivery Boys List -->
@@ -593,12 +632,30 @@
         const defaultState = {
             users: [],
             voicePasscode: 'hello world',
-            permissions: { adminOfficeCreate: true, spAdminCreate: true },
+            permissions: {
+                adminOfficeCreate: true,
+                spAdminCreate: true,
+                spAdminAccountCreation: true
+            },
+            adminOfficeAccounts: [
+                { id: 'OFF-9441-01', name: 'Admin Office Desk', accountNumber: 'TN-9441-OFF1', phone: '9441127084', password: '9441127084', active: true }
+            ],
             spAdmins: [
-                { id: 'SP-9441-01', name: 'SP Admin Desk', phone: '9441127084', active: true }
+                { id: 'SP-9441-01', name: 'SP Admin Desk', accountNumber: 'TN-9441-SP01', phone: '9441127084', email: 'spadmin@ntk.local', password: '9441127084', active: true }
             ],
             deliveryBoys: [
-                { id: 'TND-9441-101', name: 'Ravi Kumar', phone: '9848011111', zone: 'Vijayawada Central', status: 'Active', active: true, eligibleForCreation: true }
+                {
+                    id: 'TND-9441-101',
+                    name: 'Ravi Kumar',
+                    phone: '9848011111',
+                    email: 'ravi@ntk.local',
+                    password: 'Rider123@',
+                    previousPassword: 'Rider123@',
+                    zone: 'Vijayawada Central',
+                    status: 'Active',
+                    active: true,
+                    eligibleForCreation: true
+                }
             ],
             deletedDeliveryBoys: [],
             adminOfficeHelpNumbers: [
@@ -656,14 +713,24 @@
                     mergedHelp.unshift({ label: 'Admin & SP Admin Primary Help', phone: ADMIN_WHATSAPP, scope: 'Admin & SP Admin' });
                 }
 
-                const spAdmins = Array.isArray(parsed.spAdmins) && parsed.spAdmins.length
+                const adminOfficeAccounts = Array.isArray(parsed.adminOfficeAccounts) && parsed.adminOfficeAccounts.length
+                    ? parsed.adminOfficeAccounts
+                    : structuredClone(defaultState.adminOfficeAccounts);
+
+                const spAdmins = (Array.isArray(parsed.spAdmins) && parsed.spAdmins.length
                     ? parsed.spAdmins
-                    : structuredClone(defaultState.spAdmins);
+                    : structuredClone(defaultState.spAdmins)).map(sp => ({
+                        accountNumber: 'TN-9441-SP01',
+                        password: '9441127084',
+                        ...sp
+                    }));
 
                 const deliveryBoys = (Array.isArray(parsed.deliveryBoys) && parsed.deliveryBoys.length
                     ? parsed.deliveryBoys
                     : structuredClone(defaultState.deliveryBoys)).map(d => ({
                         eligibleForCreation: true,
+                        password: d.password || 'Rider123@',
+                        previousPassword: d.previousPassword || d.password || 'Rider123@',
                         ...d,
                         active: d.active !== undefined ? d.active : d.status !== 'Deactivated',
                         status: d.status || (d.active === false ? 'Deactivated' : 'Active')
@@ -676,6 +743,7 @@
                         ? parsed.voicePasscode.trim()
                         : 'hello world',
                     permissions: { ...structuredClone(defaultState.permissions), ...(parsed.permissions || {}) },
+                    adminOfficeAccounts,
                     spAdmins,
                     deliveryBoys,
                     deletedDeliveryBoys: Array.isArray(parsed.deletedDeliveryBoys) ? parsed.deletedDeliveryBoys : [],
@@ -755,6 +823,11 @@
                     ? 'role-btn p-3 rounded-xl border-2 border-blue-900 bg-blue-50 text-blue-900 text-left transition'
                     : 'role-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-left hover:border-slate-300 transition';
             });
+            const accField = document.getElementById('admin-account-number-field');
+            if (accField) {
+                const needsAccount = role === 'admin_office' || role === 'sp_admin';
+                accField.classList.toggle('hidden', !needsAccount);
+            }
         }
 
         // Verify phone -> Green blinking indicator -> Generate TN OTP -> WhatsApp dispatch link -> Show OTP input
@@ -790,6 +863,11 @@
             document.getElementById('reg-tn-otp').value = generatedTnOtp;
         }
 
+        function getTnLast3(tnId) {
+            const digits = String(tnId || '').replace(/\D/g, '');
+            return digits.slice(-3).padStart(3, '0');
+        }
+
         function handleRegister(e) {
             e.preventDefault();
             const name = document.getElementById('reg-name').value.trim();
@@ -820,11 +898,18 @@
             };
             state.users.push(newUser);
 
-            if (accountType === 'Delivery Boy' && !state.deliveryBoys.some(d => d.phone === phone)) {
+            let generatedTn = '';
+            if (accountType === 'Delivery Boy') {
+                generatedTn = `TN-9441-${Math.floor(100 + Math.random() * 900)}`;
+                const last3 = getTnLast3(generatedTn);
                 state.deliveryBoys.push({
-                    id: `TND-9441-${Math.floor(100 + Math.random() * 900)}`,
+                    id: generatedTn,
+                    tnLast3UserId: last3,
                     name,
                     phone,
+                    email,
+                    password,
+                    previousPassword: password,
                     zone: 'Registered via App',
                     status: 'Active',
                     active: true,
@@ -841,18 +926,95 @@
                 <div>Gmail: ${escapeHtml(email)}</div>
                 <div>Password: ${escapeHtml(password)}</div>
                 <div>TN OTP Verified: ${escapeHtml(enteredOtp)}</div>
+                ${generatedTn ? `<div>Delivery Boy Login ID (Last 3 TN): ${escapeHtml(getTnLast3(generatedTn))}</div>` : ''}
             `;
             document.getElementById('reg-details-summary').classList.remove('hidden');
             showToast('Account submitted & verified!', 'success');
         }
 
-        // Block login if SP Admin is OFF or deleted
-        function canRoleLogin(role, phone, password) {
+        // Strict Admin access check: requires matching Account Number + Login ID/Phone + Password + Active status
+        function verifyAdminCredentials(role, accountNumber, loginId, password) {
+            const acc = String(accountNumber || '').trim().toUpperCase();
+            const id = String(loginId || '').trim();
+            const pass = String(password || '').trim();
+
+            if (!acc || !id || !pass) {
+                return { ok: false, reason: 'Account Number, Login ID, and Password are all required for Admin login.' };
+            }
+
+            if (role === 'admin_office') {
+                const match = state.adminOfficeAccounts.find(a =>
+                    a.active !== false &&
+                    String(a.accountNumber).toUpperCase() === acc &&
+                    (a.phone === id || String(a.id).toUpperCase() === id.toUpperCase()) &&
+                    a.password === pass
+                );
+                if (!match) {
+                    return { ok: false, reason: 'Admin Office access denied: check Account Number, Login ID, and Password.' };
+                }
+                return { ok: true, account: match };
+            }
+
             if (role === 'sp_admin') {
-                const sp = state.spAdmins.find(a => a.phone === phone);
-                if (!sp || !sp.active) return { ok: false, reason: 'SP Admin account is OFF or deleted.' };
+                const match = state.spAdmins.find(sp =>
+                    sp.active !== false &&
+                    String(sp.accountNumber).toUpperCase() === acc &&
+                    (sp.phone === id || String(sp.email || '').toLowerCase() === id.toLowerCase()) &&
+                    sp.password === pass
+                );
+                if (!match) {
+                    return { ok: false, reason: 'SP Admin access denied: account may be OFF, deleted, or credentials do not match.' };
+                }
+                return { ok: true, account: match };
+            }
+
+            return { ok: false, reason: 'Unsupported admin role.' };
+        }
+
+        function canRoleLogin(role, phone, password, accountNumber) {
+            if (role === 'admin_office' || role === 'sp_admin') {
+                return verifyAdminCredentials(role, accountNumber, phone, password);
             }
             return { ok: true };
+        }
+
+        // SP Admin Creation Permission Toggle (Admin Office)
+        function updateSpAdminCreationPermission() {
+            state.permissions.spAdminAccountCreation = document.getElementById('perm-sp-admin-creation').checked;
+            saveState();
+            showToast(`SP Admin creation permission ${state.permissions.spAdminAccountCreation ? 'ON' : 'OFF'}`, 'info');
+        }
+
+        // Create SP Admin Application Form
+        function createSpAdminApplication(e) {
+            e.preventDefault();
+            if (currentSession?.role !== 'admin_office') {
+                showToast('Only Admin Office can create SP Admin accounts.', 'error');
+                return;
+            }
+            if (!state.permissions.spAdminAccountCreation) {
+                showToast('SP Admin creation permission is currently OFF.', 'error');
+                return;
+            }
+            const name = document.getElementById('sp-app-name').value.trim();
+            const accountNumber = document.getElementById('sp-app-account').value.trim().toUpperCase();
+            const phone = document.getElementById('sp-app-phone').value.trim();
+            const email = document.getElementById('sp-app-email').value.trim();
+            const password = document.getElementById('sp-app-password').value.trim();
+
+            state.spAdmins.push({
+                id: `SP-9441-${Math.floor(10 + Math.random() * 89)}`,
+                name,
+                accountNumber,
+                phone,
+                email,
+                password,
+                active: true
+            });
+            saveState();
+            e.target.reset();
+            renderAdminLists();
+            showToast(`SP Admin ${accountNumber} created`, 'success');
         }
 
         // SP Admin ON / OFF / Delete (Admin Office only)
@@ -944,11 +1106,14 @@
                 ? selectedLoginRole
                 : 'sp_admin';
 
-            const check = canRoleLogin(targetRole, '9441127084', '9441127084');
-            if (!check.ok) {
+            const accountRef = targetRole === 'sp_admin'
+                ? state.spAdmins.find(a => a.active !== false)
+                : state.adminOfficeAccounts.find(a => a.active !== false);
+
+            if (!accountRef) {
                 statusBadge.textContent = 'Blocked';
                 statusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
-                showToast(check.reason, 'error');
+                showToast('No active Admin account available for voice unlock.', 'error');
                 return;
             }
 
@@ -956,8 +1121,8 @@
             statusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
             currentSession = {
                 role: targetRole,
-                phone: '9441127084',
-                tn: targetRole === 'sp_admin' ? 'TN-9441-SP01' : 'TN-9441-OFF1'
+                phone: accountRef.phone,
+                tn: accountRef.accountNumber || (targetRole === 'sp_admin' ? 'TN-9441-SP01' : 'TN-9441-OFF1')
             };
             document.getElementById('signout-banner').classList.add('hidden');
             document.getElementById('voice-fallback-input').value = '';
@@ -1042,31 +1207,39 @@
 
         function handleLogin(e) {
             e.preventDefault();
+            const accountNumber = document.getElementById('login-account-number').value.trim();
             const phone = document.getElementById('login-phone').value.trim();
             const password = document.getElementById('login-password').value.trim();
 
-            const check = canRoleLogin(selectedLoginRole, phone, password);
-            if (!check.ok) {
-                showToast(check.reason, 'error');
-                return;
-            }
-
-            const isDefaultCommand = (selectedLoginRole === 'sp_admin' || selectedLoginRole === 'admin_office')
-                && phone === '9441127084' && password === '9441127084';
-
-            if (isDefaultCommand) {
+            if (selectedLoginRole === 'admin_office' || selectedLoginRole === 'sp_admin') {
+                const check = canRoleLogin(selectedLoginRole, phone, password, accountNumber);
+                if (!check.ok) {
+                    showToast(check.reason, 'error');
+                    return;
+                }
                 currentSession = {
                     role: selectedLoginRole,
                     phone,
-                    tn: selectedLoginRole === 'sp_admin' ? 'TN-9441-SP01' : 'TN-9441-OFF1'
+                    tn: check.account.accountNumber
                 };
+            } else if (selectedLoginRole === 'delivery') {
+                const rider = state.deliveryBoys.find(d =>
+                    d.active !== false &&
+                    (d.phone === phone || getTnLast3(d.id) === phone || String(d.id).toUpperCase() === phone.toUpperCase()) &&
+                    (d.password === password || d.previousPassword === password)
+                );
+                if (!rider) {
+                    showToast('Delivery Boy login failed. Use last 3 TN digits or phone + password.', 'error');
+                    return;
+                }
+                currentSession = { role: 'delivery', phone: rider.phone, tn: rider.id };
             } else {
                 const found = state.users.find(u => u.phone === phone && u.password === password);
                 if (!found) {
-                    showToast('Invalid credentials. Check phone/password.', 'error');
+                    showToast('Customer credentials not found. Create an account first.', 'error');
                     return;
                 }
-                currentSession = { role: selectedLoginRole, phone, tn: found.tnOtp || 'TN-9441-USER' };
+                currentSession = { role: 'customer', phone: found.phone, tn: found.tnOtp || 'TN-9441-CUST' };
             }
 
             document.getElementById('signout-banner').classList.add('hidden');
@@ -1134,6 +1307,7 @@
             hideAllWorkspaces();
             document.getElementById('auth-view').classList.remove('hidden');
             document.getElementById('signout-banner').classList.remove('hidden');
+            document.getElementById('login-account-number').value = '';
             document.getElementById('login-phone').value = '';
             document.getElementById('login-password').value = '';
             renderAuthHelpNumbers();
@@ -1158,14 +1332,31 @@
             }
             const name = document.getElementById('tnd-name').value.trim();
             const phone = document.getElementById('tnd-phone').value.trim();
+            const password = document.getElementById('tnd-password').value.trim();
             const eligibleForCreation = document.getElementById('tnd-eligible').checked;
             const id = `TND-9441-${Math.floor(100 + Math.random() * 900)}`;
-            state.deliveryBoys.push({ id, name, phone, zone: 'Swiggy Zone', status: 'Active', active: true, eligibleForCreation });
+
+            const existingUser = state.users.find(u => u.phone === phone);
+            const previousPassword = existingUser ? existingUser.password : password;
+
+            state.deliveryBoys.push({
+                id,
+                tnLast3UserId: getTnLast3(id),
+                name,
+                phone,
+                email: existingUser?.email || '',
+                password,
+                previousPassword,
+                zone: 'Swiggy Zone',
+                status: 'Active',
+                active: true,
+                eligibleForCreation
+            });
             saveState();
             e.target.reset();
             document.getElementById('tnd-eligible').checked = true;
             renderAdminLists();
-            showToast(`Created ${id}`, 'success');
+            showToast(`Created ${id} (Login ID: ${getTnLast3(id)})`, 'success');
         }
 
         function addAdminOfficeHelpNumber(e) {
@@ -1253,6 +1444,7 @@
         function renderAdminLists() {
             document.getElementById('perm-admin-office').checked = !!state.permissions.adminOfficeCreate;
             document.getElementById('perm-sp-admin').checked = !!state.permissions.spAdminCreate;
+            document.getElementById('perm-sp-admin-creation').checked = !!state.permissions.spAdminAccountCreation;
             const voiceInput = document.getElementById('admin-voice-passcode-input');
             if (voiceInput) voiceInput.value = state.voicePasscode || 'hello world';
 
@@ -1262,8 +1454,8 @@
                 ? state.spAdmins.map(sp => `
                     <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <div class="font-bold text-sm text-slate-900">${escapeHtml(sp.name)} <span class="font-mono text-xs text-slate-500">(${escapeHtml(sp.phone)})</span></div>
-                            <div class="text-xs font-semibold ${sp.active ? 'text-emerald-700' : 'text-red-600'}">Status: ${sp.active ? 'ON' : 'OFF'}</div>
+                            <div class="font-bold text-sm text-slate-900">${escapeHtml(sp.name)} <span class="font-mono text-xs text-blue-900">(${escapeHtml(sp.accountNumber || 'TN-9441-SP01')})</span></div>
+                            <div class="text-xs text-slate-500">Phone: <span class="font-mono">${escapeHtml(sp.phone)}</span> • <span class="font-semibold ${sp.active ? 'text-emerald-700' : 'text-red-600'}">Status: ${sp.active ? 'ON' : 'OFF'}</span></div>
                         </div>
                         ${isAdminOffice ? `
                             <div class="flex gap-2">
@@ -1320,7 +1512,24 @@
                 </div>
             `).join('');
 
-            // 4) Deleted Delivery Boys List
+            // 4) Dual Login & Password Credentials for Delivery Boys (SP Admin & Admin Office)
+            document.getElementById('rider-credentials-list').innerHTML = state.deliveryBoys.map(d => {
+                const last3 = getTnLast3(d.id);
+                const prevAccount = state.users.find(u => u.phone === d.phone);
+                return `
+                    <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40 space-y-1.5 text-xs">
+                        <div class="font-extrabold text-slate-900">${escapeHtml(d.name)} <span class="font-mono text-orange-700">(${escapeHtml(d.id)})</span></div>
+                        <div class="p-2 rounded-lg bg-white border border-slate-200 font-mono">
+                            <div class="text-blue-900 font-bold">1) TN Last-3 Login: ID ${escapeHtml(last3)} / Pass ${escapeHtml(d.password || 'Rider123@')}</div>
+                        </div>
+                        <div class="p-2 rounded-lg bg-white border border-slate-200 font-mono">
+                            <div class="text-emerald-900 font-bold">2) Account Creation Login: ${escapeHtml(prevAccount?.phone || d.phone)} / Pass ${escapeHtml(prevAccount?.password || d.previousPassword || d.password || 'Rider123@')}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 5) Deleted Delivery Boys List
             document.getElementById('deleted-riders-list').innerHTML = state.deletedDeliveryBoys.length
                 ? state.deletedDeliveryBoys.map(d => `
                     <div class="p-3 rounded-xl border border-red-200 bg-red-50 flex flex-wrap items-center justify-between gap-2">
@@ -1339,7 +1548,7 @@
                 `).join('')
                 : `<div class="text-slate-400">No deleted delivery boys yet.</div>`;
 
-            // 5) Help numbers
+            // 6) Help numbers
             document.getElementById('admin-help-numbers-list').innerHTML = state.adminOfficeHelpNumbers.map(h => `
                 <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/60">
                     <div class="text-xs font-bold text-emerald-900">${escapeHtml(h.label)}</div>
@@ -1348,7 +1557,7 @@
                 </div>
             `).join('');
 
-            // 6) Pick & Drop Registrations
+            // 7) Pick & Drop Registrations
             const regBox = document.getElementById('registrations-list');
             regBox.innerHTML = state.pickDropRegistrations.length
                 ? state.pickDropRegistrations.map(r => `
@@ -1363,7 +1572,7 @@
                 `).join('')
                 : '<p class="text-xs text-slate-400">No Pick &amp; Drop registrations yet.</p>';
 
-            // 7) Complaints
+            // 8) Complaints
             document.getElementById('complaints-list').innerHTML = state.complaints.map(c => `
                 <div class="p-3 rounded-lg bg-red-50/60 border border-red-100 flex justify-between gap-2">
                     <span>${escapeHtml(c.text)}</span>
@@ -1447,6 +1656,7 @@
             } catch (err) {
                 console.warn('Could not restore saved photos:', err);
             }
+            selectLoginRole(selectedLoginRole);
             renderAuthHelpNumbers();
         })();
     </script>
