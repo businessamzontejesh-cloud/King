@@ -96,21 +96,27 @@
                         <i class="fa-solid fa-right-from-bracket"></i>
                         <span>Sign Out</span>
                     </button>
+                    <!-- Cart Button right below Sign Out -->
+                    <button onclick="openCartModal()" class="w-full md:w-auto bg-amber-500 hover:bg-amber-400 active:scale-95 transition text-slate-950 text-sm font-extrabold px-4 py-2 rounded-lg shadow-md flex items-center justify-center gap-2 border border-amber-300">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Cart</span>
+                        <span id="header-cart-count" class="bg-slate-950 text-amber-400 text-xs font-mono px-2 py-0.5 rounded-full">0</span>
+                    </button>
                 </div>
 
                 <!-- Before Login Badge -->
                 <div id="header-guest-badge" class="flex flex-col items-center md:items-end shrink-0 min-w-[180px]">
                     <div class="bg-slate-800/70 border border-slate-600 rounded-lg px-3 py-2 text-center">
-                        <span class="text-xs text-slate-300 block">Customer Help Line</span>
-                        <span class="text-sm font-mono font-bold text-amber-400">9441127084</span>
-                    </div>
-                </div>
-            </div>
+        <!-- TOP-CENTER SCROLLING WELCOME BANNER (Visible after login) -->
+        <div id="logged-in-welcome-marquee" class="hidden mb-5 bg-gradient-to-r from-blue-950 via-indigo-900 to-slate-900 text-amber-300 border border-amber-400/50 rounded-xl px-4 py-2.5 shadow flex items-center gap-3 overflow-hidden">
+            <span class="shrink-0 bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Live</span>
+            <marquee id="welcome-marquee-text" behavior="scroll" direction="left" scrollamount="5" class="text-sm font-bold tracking-wide flex-1">
+                Welcome to my world • My duty is your responsibility • old age Sweety
+            </marquee>
+            <button type="button" onclick="speakWelcomeBanner()" class="shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1 rounded-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-volume-high text-amber-300"></i> Voice
+            </button>
         </div>
-    </header>
-
-    <!-- MAIN CONTENT CONTAINER -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
 
         <!-- SIGN OUT BANNER -->
         <div id="signout-banner" class="hidden mb-6 bg-emerald-50 border-l-4 border-emerald-600 text-emerald-900 p-4 rounded-lg shadow-sm flex items-center justify-between fade-in">
@@ -143,6 +149,13 @@
             </div>
 
             <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+                <!-- Scrolling Welcome Banner above Sign-In Tabs -->
+                <div class="bg-slate-900 text-amber-300 px-4 py-2 border-b border-amber-500/40 flex items-center gap-2 overflow-hidden">
+                    <i class="fa-solid fa-bullhorn text-amber-400 text-xs shrink-0"></i>
+                    <marquee behavior="scroll" direction="left" scrollamount="4" class="text-xs font-bold tracking-wide">
+                        Welcome to my world • Nanepalli Tejesh Kumar • My duty is your responsibility • old age Sweety
+                    </marquee>
+                </div>
                 <!-- Auth Tabs -->
                 <div class="grid grid-cols-2 bg-slate-100 border-b border-slate-200">
                     <button id="tab-login" onclick="switchAuthTab('login')" class="py-4 text-sm sm:text-base font-bold text-blue-900 bg-white border-b-2 border-blue-900 transition flex items-center justify-center gap-2">
@@ -246,6 +259,11 @@
 
                 <!-- CREATE ACCOUNT FORM -->
                 <div id="register-form-container" class="hidden p-6 sm:p-8">
+                    <div class="mb-4 bg-indigo-50 border border-indigo-200 rounded-xl px-3.5 py-2 overflow-hidden">
+                        <marquee behavior="scroll" direction="left" scrollamount="4" class="text-xs font-bold text-indigo-950">
+                            Welcome to my world • Create Account (Delivery Boy / Customer Boy / SP Admin) • Verify WhatsApp TN OTP
+                        </marquee>
+                    </div>
                     <h2 class="text-xl font-bold text-slate-800 mb-1">Create Account Application</h2>
                     <p class="text-sm text-slate-500 mb-5">Select account type, verify mobile number via WhatsApp TN OTP, and submit.</p>
 
@@ -382,8 +400,30 @@
                     <button onclick="scrollToSection('admin-complaints-section')" class="bg-orange-50 hover:bg-orange-100 text-orange-900 border border-orange-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
                         <i class="fa-solid fa-triangle-exclamation"></i> Complaints &amp; Emergency
                     </button>
+                    <button onclick="downloadArchivePdf()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-file-pdf"></i> Export PDF Report
+                    </button>
                 </div>
                 <span id="command-panel-badge" class="text-xs font-bold text-slate-500 uppercase tracking-wider px-2">SP Admin Control Panel</span>
+            </div>
+
+            <!-- Live Rider & Customer Location + Auto-Cleanup Timer Banner -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl shadow border border-blue-200 p-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-blue-950"><i class="fa-solid fa-location-crosshairs text-blue-600 mr-1.5"></i>Live Rider &amp; Customer GPS Tracker</h3>
+                        <span class="text-[11px] font-mono bg-blue-50 text-blue-900 px-2 py-0.5 rounded-full">Auto-Sync</span>
+                    </div>
+                    <div id="admin-gps-tracker-list" class="space-y-2 text-xs"></div>
+                </div>
+                <div class="bg-white rounded-2xl shadow border border-amber-200 p-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-amber-950"><i class="fa-solid fa-clock-rotate-left text-amber-600 mr-1.5"></i>Auto-Cleanup &amp; PDF Archive Policy</h3>
+                        <span class="text-[11px] font-mono bg-amber-50 text-amber-900 px-2 py-0.5 rounded-full">45m Work / 4h Rider</span>
+                    </div>
+                    <p class="text-xs text-slate-600">Completed work is archived to PDF and auto-removed after <strong>45 minutes</strong>. Delivery boy account data is archived to PDF and auto-removed after <strong>4 hours</strong>.</p>
+                    <div id="pdf-archive-log" class="space-y-1.5 text-xs max-h-28 overflow-y-auto"></div>
+                </div>
             </div>
 
             <!-- Hierarchy Chain Banner -->
@@ -514,85 +554,82 @@
                 <div id="registrations-list" class="space-y-2.5 text-sm"></div>
             </div>
 
-            <!-- Complaints & Emergency Log -->
-            <div id="admin-complaints-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6">
-                <h2 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-triangle-exclamation text-red-600 mr-2"></i>Complaints &amp; Emergency Log</h2>
-                <p class="text-sm text-slate-500">All customer and rider complaints appear here.</p>
-                <div id="complaints-list" class="mt-3 space-y-2 text-sm text-slate-700"></div>
-            </div>
-        </section>
-
-        <!-- ============================================== -->
-        <!-- 3. DELIVERY BOY PORTAL (Swiggy-style + Pick/Drop)-->
-        <!-- ============================================== -->
-        <section id="delivery-view" class="hidden space-y-6 fade-in">
-            <!-- Swiggy-style Rider Header -->
-            <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white rounded-2xl p-5 shadow-lg flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-2 bg-black/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-1">
-                        <i class="fa-solid fa-bolt"></i> Swiggy Partner Mode • Under SP Admin
-                    </div>
-                    <h2 class="text-2xl font-extrabold">Live Delivery Console</h2>
-                    <p class="text-xs sm:text-sm text-orange-50">Surge Active • Batching Enabled • Previous records preserved</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <div class="bg-white/15 backdrop-blur px-4 py-2 rounded-xl text-right">
-                        <div class="text-[10px] uppercase text-orange-100">Today's Payout</div>
-                        <div id="swiggy-earnings" class="text-lg font-extrabold">₹640</div>
-                    </div>
-                    <button id="rider-duty-btn" onclick="toggleRiderDuty()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl shadow text-sm">
-                        ONLINE
-                    </button>
-                </div>
-            </div>
-
-            <!-- Customer-Used Pick & Drop Option (Delivery Boy) -->
+            <!-- Delivery Boy Pick & Drop Registrations (Reason box replaced by Customer ID Linked Bookings) -->
             <div class="bg-white rounded-2xl shadow border border-orange-200 p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-box-open text-orange-600 mr-2"></i>Customer Pick &amp; Drop Registration</h3>
-                        <p class="text-xs text-slate-500">Select item type, Pick or Drop, write reason, and register directly with Admin Person / SP Office.</p>
+                        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-link text-orange-600 mr-2"></i>Customer ID Linked Bookings (Privacy Protected)</h3>
+                        <p class="text-xs text-slate-500">Shows <strong>Customer ID only</strong> (no personal customer details), linked to Delivery Boy TN ID &amp; last-3-digit alarm.</p>
                     </div>
-                    <span id="delivery-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
-                        Creation Permission: Checking...
-                    </span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="triggerTnLast3Alarm()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-bell"></i> TN Last-3 Alarm
+                        </button>
+                        <span id="delivery-permission-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            Creation Permission: Checking...
+                        </span>
+                    </div>
                 </div>
 
-                <form onsubmit="submitPickDropRegistration(event, 'pickdrop-item-type', 'pickdrop-action', 'pickdrop-reason', 'pickdrop-location')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <form onsubmit="submitLinkedBooking(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Customer ID</label>
+                        <input id="booking-customer-id" type="text" required placeholder="CUST-9441-101" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-mono bg-white">
+                    </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Item Type</label>
-                        <select id="pickdrop-item-type" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                        <select id="pickdrop-item-type" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
                             <option value="1) Non Veg">1) Non Veg</option>
                             <option value="2) Vegetable">2) Vegetable</option>
                             <option value="Food">Food</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pick / Drop Option</label>
-                        <select id="pickdrop-action" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pick / Drop</label>
+                        <select id="pickdrop-action" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
                             <option value="Pick">Pick</option>
                             <option value="Drop">Drop</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pickup / Drop Point</label>
-                        <input id="pickdrop-location" type="text" placeholder="e.g. MG Road / Benz Circle" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Delay Status</label>
+                        <select id="booking-delay-status" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+                            <option value="On Time">On Time</option>
+                            <option value="Delayed +10m">Delayed +10m</option>
+                            <option value="Delayed +20m">Delayed +20m</option>
+                        </select>
                     </div>
-                    <div class="sm:col-span-3">
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Reason Box</label>
-                        <textarea id="pickdrop-reason" rows="2" required placeholder="Write reason for Pick / Drop request..." class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Route Point</label>
+                        <input id="pickdrop-location" type="text" required placeholder="e.g. MG Road → Benz Circle" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
                     </div>
-                    <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-500">Assigned To: <strong>Admin Person / SP Office</strong></span>
+                    <div class="sm:col-span-2 lg:col-span-5 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-slate-500">Linked to <strong>Delivery Boy TN ID</strong> &amp; forwarded to <strong>SP Admin / Admin Office</strong></span>
                         <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm shadow flex items-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i> Register to Admin Person / SP Office
+                            <i class="fa-solid fa-link"></i> Link Booking &amp; Alert Customer
                         </button>
                     </div>
                 </form>
+
+                <div id="delivery-linked-bookings" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             </div>
 
             <!-- Swiggy-style Order Cards -->
             <div id="swiggy-orders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <!-- Editable Food Item Cards (Combined Box: Photo, Name, Qty/Rate, Restaurant, Star Rating -> Cart) -->
+            <div class="bg-white rounded-2xl shadow border border-amber-200 p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-utensils text-amber-500 mr-2"></i>Food Menu &amp; Live Editable Cards</h3>
+                        <p class="text-xs text-slate-500">Change photo, plate name, quantity, rate, or remove/edit restaurant name. Click a card to add to Cart.</p>
+                    </div>
+                    <button type="button" onclick="addFoodItemCard()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-lg">
+                        <i class="fa-solid fa-plus mr-1"></i> Add Food Card
+                    </button>
+                </div>
+                <div id="food-items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
         </section>
 
         <!-- ============================================== -->
@@ -610,6 +647,9 @@
                     </button>
                 </div>
 
+                <!-- Pickup Parcel Alerts & Linked TN Phone Call -->
+                <div id="customer-parcel-alerts" class="space-y-2"></div>
+
                 <div id="customer-help-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
 
                 <!-- Customer Complaint / Note -->
@@ -625,9 +665,59 @@
 
     </main>
 
+    <!-- CART & CHECKOUT MODAL (Online: Debit/Credit Card, UPI QR, PhonePe -> 9063266473 | Offline) -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 p-6 space-y-4 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-cart-shopping text-amber-500 mr-2"></i>Cart &amp; Booking Checkout</h3>
+                <button onclick="closeCartModal()" class="text-slate-500 hover:text-slate-900 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div id="cart-items-list" class="space-y-2 text-sm"></div>
+
+            <div class="flex items-center justify-between bg-slate-900 text-white px-4 py-3 rounded-xl font-bold">
+                <span>Total Amount</span>
+                <span id="cart-total-amount" class="text-amber-400 font-mono text-base">₹0</span>
+            </div>
+
+            <form onsubmit="confirmCartBooking(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-blue-900 bg-blue-50 text-xs font-bold cursor-pointer">
+                        <input type="radio" name="pay-mode" value="online" checked onchange="syncPaymentFields()" class="accent-blue-900">
+                        <span>Online Payment</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold cursor-pointer">
+                        <input type="radio" name="pay-mode" value="offline" onchange="syncPaymentFields()" class="accent-blue-900">
+                        <span>Offline Payment</span>
+                    </label>
+                </div>
+
+                <div id="online-payment-panel" class="space-y-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectOnlineMethod('debit')" id="pay-method-debit" class="pay-m-btn py-2 px-2 rounded-lg border-2 border-blue-900 bg-blue-50 text-blue-900 font-bold">Debit Card</button>
+                        <button type="button" onclick="selectOnlineMethod('credit')" id="pay-method-credit" class="pay-m-btn py-2 px-2 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold">Credit Card</button>
+                        <button type="button" onclick="selectOnlineMethod('upi_qr')" id="pay-method-upi_qr" class="pay-m-btn py-2 px-2 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold">UPI QR</button>
+                        <button type="button" onclick="selectOnlineMethod('phonepe')" id="pay-method-phonepe" class="pay-m-btn py-2 px-2 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold">PhonePe</button>
+                    </div>
+                    <div id="pay-method-details" class="p-3 rounded-lg bg-white border border-slate-200 space-y-1.5">
+                        <div class="font-bold text-slate-900">Admin Deposit Account / PhonePe: <span class="font-mono text-emerald-700">9063266473</span></div>
+                        <div class="text-slate-600">UPI Link: <span class="font-mono">upi://pay?pa=9063266473@ybl&amp;pn=AdminTejesh</span></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl shadow text-sm">
+                    Confirm Booking &amp; Payment
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script>
         const ADMIN_WHATSAPP = '9441127084';
+        const ADMIN_DEPOSIT_PHONE = '9063266473';
         const STORAGE_KEY = 'ntk_portal_state_v1';
+        const WORK_TTL_MS = 45 * 60 * 1000;      // 45 minutes auto-delete completed work
+        const RIDER_TTL_MS = 4 * 60 * 60 * 1000;    // 4 hours auto-delete rider account data
 
         const defaultState = {
             users: [],
@@ -646,6 +736,7 @@
             deliveryBoys: [
                 {
                     id: 'TND-9441-101',
+                    tnLast3UserId: '101',
                     name: 'Ravi Kumar',
                     phone: '9848011111',
                     email: 'ravi@ntk.local',
@@ -654,7 +745,9 @@
                     zone: 'Vijayawada Central',
                     status: 'Active',
                     active: true,
-                    eligibleForCreation: true
+                    eligibleForCreation: true,
+                    gps: { distanceKm: 3.4, etaMin: 11, route: 'MG Road → Benz Circle' },
+                    createdAt: Date.now()
                 }
             ],
             deletedDeliveryBoys: [],
@@ -662,30 +755,65 @@
                 { label: 'Admin & SP Admin Primary Help', phone: '9441127084', scope: 'Admin & SP Admin' }
             ],
             pickDropRegistrations: [],
+            parcelAlerts: [],
+            delayReplies: {},
+            pdfArchives: [],
+            cart: [],
+            foodItems: [
+                {
+                    id: 'FOOD-1',
+                    name: 'Hyderabadi Chicken Dum Biryani',
+                    photo: 'https://placehold.co/320x180/f97316/ffffff?text=Chicken+Biryani',
+                    qty: 1,
+                    price: 240,
+                    restaurant: 'Paradise Biryani • MG Road',
+                    rating: 4.8
+                },
+                {
+                    id: 'FOOD-2',
+                    name: 'Fresh Farm Vegetable Thali',
+                    photo: 'https://placehold.co/320x180/16a34a/ffffff?text=Veg+Thali',
+                    qty: 1,
+                    price: 160,
+                    restaurant: 'Sweety Kitchen • Labbipet',
+                    rating: 4.6
+                },
+                {
+                    id: 'FOOD-3',
+                    name: 'Non-Veg Grill Platter',
+                    photo: 'https://placehold.co/320x180/0f172a/fbbf24?text=Non-Veg+Platter',
+                    qty: 1,
+                    price: 320,
+                    restaurant: 'Coastal Spice • Benz Circle',
+                    rating: 4.9
+                }
+            ],
             complaints: [
                 { id: 1, text: 'Sample: Express pickup requested near Benz Circle.', time: 'Today' }
             ],
             swiggyOrders: [
                 {
                     id: 'SWG-8841',
+                    customerId: 'CUST-9441-201',
                     restaurant: 'Paradise Biryani • MG Road',
-                    customer: 'Ananya R.',
                     drop: 'Governorpet, 3.2 km',
                     payout: 85,
                     surge: '+₹15 Surge',
                     eta: '14 mins',
                     stage: 'Accepting',
+                    completedAt: null,
                     items: '2x Chicken Dum Biryani, 1x Coke'
                 },
                 {
                     id: 'SWG-8842',
+                    customerId: 'CUST-9441-202',
                     restaurant: 'Truffles Cafe • Labbipet',
-                    customer: 'Karthik M.',
                     drop: 'Patamata, 4.8 km',
                     payout: 112,
                     surge: 'Batch Ready',
                     eta: '21 mins',
                     stage: 'Picked Up',
+                    completedAt: null,
                     items: '1x Peri Peri Burger, Fries'
                 }
             ],
@@ -699,62 +827,354 @@
         let phoneVerified = false;
         let generatedTnOtp = '';
 
-        // Safely load & migrate localStorage records without wiping previous data
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return structuredClone(defaultState);
                 const parsed = JSON.parse(raw);
-
-                const mergedHelp = Array.isArray(parsed.adminOfficeHelpNumbers) && parsed.adminOfficeHelpNumbers.length
-                    ? parsed.adminOfficeHelpNumbers
-                    : structuredClone(defaultState.adminOfficeHelpNumbers);
-                if (!mergedHelp.some(h => h.phone === ADMIN_WHATSAPP)) {
-                    mergedHelp.unshift({ label: 'Admin & SP Admin Primary Help', phone: ADMIN_WHATSAPP, scope: 'Admin & SP Admin' });
-                }
-
-                const adminOfficeAccounts = Array.isArray(parsed.adminOfficeAccounts) && parsed.adminOfficeAccounts.length
-                    ? parsed.adminOfficeAccounts
-                    : structuredClone(defaultState.adminOfficeAccounts);
-
-                const spAdmins = (Array.isArray(parsed.spAdmins) && parsed.spAdmins.length
-                    ? parsed.spAdmins
-                    : structuredClone(defaultState.spAdmins)).map(sp => ({
-                        accountNumber: 'TN-9441-SP01',
-                        password: '9441127084',
-                        ...sp
-                    }));
-
-                const deliveryBoys = (Array.isArray(parsed.deliveryBoys) && parsed.deliveryBoys.length
-                    ? parsed.deliveryBoys
-                    : structuredClone(defaultState.deliveryBoys)).map(d => ({
-                        eligibleForCreation: true,
-                        password: d.password || 'Rider123@',
-                        previousPassword: d.previousPassword || d.password || 'Rider123@',
-                        ...d,
-                        active: d.active !== undefined ? d.active : d.status !== 'Deactivated',
-                        status: d.status || (d.active === false ? 'Deactivated' : 'Active')
-                    }));
-
                 return {
                     ...structuredClone(defaultState),
                     ...parsed,
-                    voicePasscode: typeof parsed.voicePasscode === 'string' && parsed.voicePasscode.trim()
-                        ? parsed.voicePasscode.trim()
-                        : 'hello world',
                     permissions: { ...structuredClone(defaultState.permissions), ...(parsed.permissions || {}) },
-                    adminOfficeAccounts,
-                    spAdmins,
-                    deliveryBoys,
-                    deletedDeliveryBoys: Array.isArray(parsed.deletedDeliveryBoys) ? parsed.deletedDeliveryBoys : [],
-                    adminOfficeHelpNumbers: mergedHelp,
-                    pickDropRegistrations: Array.isArray(parsed.pickDropRegistrations) ? parsed.pickDropRegistrations : [],
+                    helpNumbers: Array.isArray(parsed.helpNumbers) && parsed.helpNumbers.length
+                        ? parsed.helpNumbers
+                        : structuredClone(defaultState.helpNumbers),
                     swiggyOrders: Array.isArray(parsed.swiggyOrders) && parsed.swiggyOrders.length
                         ? parsed.swiggyOrders
                         : structuredClone(defaultState.swiggyOrders)
                 };
             } catch {
                 return structuredClone(defaultState);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function toggleRiderDuty() {
+            state.riderOnline = !state.riderOnline;
+            saveState();
+            renderSwiggyOrders();
+        }
+
+        function speakWelcomeBanner() {
+            const msg = 'Welcome to my world. My duty is your responsibility. Old age Sweety.';
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(msg);
+                window.speechSynthesis.speak(utter);
+            }
+            showToast(msg, 'info');
+        }
+
+        function triggerTnLast3Alarm() {
+            const tnId = currentSession?.tn || 'TN-9441-101';
+            const last3 = getTnLast3(tnId);
+            showToast(`ALARM: TN Last 3 Digits ${last3} — Pickup alerted to Customer!`, 'success');
+            if ('speechSynthesis' in window) {
+                const u = new SpeechSynthesisUtterance(`Alert. TN ${last3}. Parcel picked up for customer.`);
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        function submitLinkedBooking(e) {
+            e.preventDefault();
+            const customerId = document.getElementById('booking-customer-id').value.trim().toUpperCase();
+            const itemType = document.getElementById('pickdrop-item-type').value;
+            const action = document.getElementById('pickdrop-action').value;
+            const delayStatus = document.getElementById('booking-delay-status').value;
+            const location = document.getElementById('pickdrop-location').value.trim();
+            const deliveryBoyId = currentSession?.role === 'delivery' ? currentSession.tn : (state.deliveryBoys[0]?.id || 'TND-9441-101');
+            const rider = state.deliveryBoys.find(d => d.id === deliveryBoyId) || state.deliveryBoys[0];
+
+            const booking = {
+                id: `BK-${Math.floor(1000 + Math.random() * 9000)}`,
+                customerId,
+                deliveryBoyId,
+                riderPhone: rider?.phone || ADMIN_WHATSAPP,
+                itemType,
+                action,
+                delayStatus,
+                location,
+                distanceKm: rider?.gps?.distanceKm || 3.4,
+                distanceMeters: Math.round((rider?.gps?.distanceKm || 3.4) * 1000),
+                assignedTo: 'Admin Person / SP Office',
+                time: new Date().toLocaleTimeString(),
+                completedAt: null
+            };
+            state.pickDropRegistrations.unshift(booking);
+
+            if (action === 'Pick') {
+                state.parcelAlerts.unshift({
+                    id: `PA-${Math.floor(1000 + Math.random() * 9000)}`,
+                    customerId,
+                    deliveryBoyId,
+                    riderPhone: booking.riderPhone,
+                    message: `Pick up parcel alert (${itemType}) from ${location}. Linked TN: ${deliveryBoyId}`,
+                    time: new Date().toLocaleTimeString()
+                });
+                triggerTnLast3Alarm();
+            }
+
+            saveState();
+            e.target.reset();
+            renderDeliveryLinkedBookings();
+            renderAdminLists();
+            renderCustomerParcelAlerts();
+            showToast(`Linked ${customerId} → ${deliveryBoyId}`, 'success');
+        }
+
+        function sendSpDelayReply(bookingId, replyText = 'Delay Wise Okay') {
+            state.delayReplies[bookingId] = { text: replyText, time: new Date().toLocaleTimeString() };
+            saveState();
+            renderAdminLists();
+            renderDeliveryLinkedBookings();
+            showToast(`Reply sent: ${replyText}`, 'success');
+        }
+
+        function renderDeliveryLinkedBookings() {
+            const box = document.getElementById('delivery-linked-bookings');
+            if (!box) return;
+            box.innerHTML = state.pickDropRegistrations.length
+                ? state.pickDropRegistrations.map(b => {
+                    const reply = state.delayReplies[b.id];
+                    const telUrl = `tel:${b.riderPhone || ADMIN_WHATSAPP}`;
+                    return `
+                        <div class="p-4 rounded-xl border border-orange-200 bg-orange-50/40 space-y-2 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-extrabold text-blue-950 bg-blue-100 px-2.5 py-0.5 rounded-full">Customer ID: ${escapeHtml(b.customerId)}</span>
+                                <span class="font-mono font-bold text-orange-700">${escapeHtml(b.deliveryBoyId)}</span>
+                            </div>
+                            <div class="font-bold text-slate-900">${escapeHtml(b.action)} • ${escapeHtml(b.itemType)} • <span class="text-red-700">${escapeHtml(b.delayStatus)}</span></div>
+                            <div class="text-slate-600">Route: ${escapeHtml(b.location)} • Direct: <strong>${b.distanceKm} km</strong> (${b.distanceMeters} m)</div>
+                            ${reply ? `<div class="text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg">SP Reply: ${escapeHtml(reply.text)} (${escapeHtml(reply.time)})</div>` : ''}
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <a href="${telUrl}" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-phone"></i> Call Customer (TN Link)
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }).join('')
+                : '<p class="text-xs text-slate-400">No Customer ID linked bookings yet.</p>';
+        }
+
+        function renderCustomerParcelAlerts() {
+            const box = document.getElementById('customer-parcel-alerts');
+            if (!box) return;
+            box.innerHTML = state.parcelAlerts.map(a => `
+                <div class="p-3 rounded-xl border border-emerald-300 bg-emerald-50 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                        <div class="font-extrabold text-emerald-950">Pick Up Parcel Alert • ${escapeHtml(a.customerId)}</div>
+                        <div class="text-slate-700">${escapeHtml(a.message)}</div>
+                    </div>
+                    <a href="tel:${escapeHtml(a.riderPhone || ADMIN_WHATSAPP)}" class="bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-phone mr-1"></i> Talk to Rider
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Editable Food Item Cards -> Cart
+        function addFoodItemCard() {
+            state.foodItems.push({
+                id: `FOOD-${Date.now()}`,
+                name: 'New Special Plate',
+                photo: 'https://placehold.co/320x180/1e293b/fbbf24?text=Food+Plate',
+                qty: 1,
+                price: 150,
+                restaurant: 'Sweety Partner Kitchen',
+                rating: 4.5
+            });
+            saveState();
+            renderFoodItemsGrid();
+        }
+
+        function updateFoodField(id, field, value) {
+            const item = state.foodItems.find(f => f.id === id);
+            if (!item) return;
+            item[field] = (field === 'qty' || field === 'price' || field === 'rating') ? Number(value) || 0 : value;
+            saveState();
+        }
+
+        function uploadFoodPhoto(event, id) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                updateFoodField(id, 'photo', reader.result);
+                renderFoodItemsGrid();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeRestaurantFromFood(id) {
+            updateFoodField(id, 'restaurant', '');
+            renderFoodItemsGrid();
+        }
+
+        function addFoodToCart(id) {
+            const item = state.foodItems.find(f => f.id === id);
+            if (!item) return;
+            const existing = state.cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += Math.max(1, item.qty);
+            } else {
+                state.cart.push({ id: item.id, name: item.name, restaurant: item.restaurant, price: item.price, qty: Math.max(1, item.qty) });
+            }
+            saveState();
+            updateCartBadge();
+            showToast(`Added "${item.name}" to Cart`, 'success');
+        }
+
+        function renderFoodItemsGrid() {
+            const grid = document.getElementById('food-items-grid');
+            if (!grid) return;
+            grid.innerHTML = state.foodItems.map(f => `
+                <div onclick="addFoodToCart('${f.id}')" class="cursor-pointer bg-white rounded-2xl border-2 border-slate-200 hover:border-amber-400 shadow p-3.5 space-y-2.5 transition">
+                    <div class="relative rounded-xl overflow-hidden bg-slate-100 h-32">
+                        <img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/320x180/1e293b/fbbf24?text=Food'">
+                        <label onclick="event.stopPropagation()" class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-1 rounded-lg cursor-pointer">
+                            <i class="fa-solid fa-camera mr-1"></i>Change Photo
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadFoodPhoto(event, '${f.id}')">
+                        </label>
+                    </div>
+                    <input onclick="event.stopPropagation()" onchange="updateFoodField('${f.id}','name',this.value)" value="${escapeHtml(f.name)}" class="w-full font-extrabold text-sm text-slate-900 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <label onclick="event.stopPropagation()" class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+                            <span>Qty</span>
+                            <input type="number" min="1" onchange="updateFoodField('${f.id}','qty',this.value)" value="${f.qty}" class="w-12 text-right font-bold bg-transparent outline-none">
+                        </label>
+                        <label onclick="event.stopPropagation()" class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+                            <span>₹ Rate</span>
+                            <input type="number" min="1" onchange="updateFoodField('${f.id}','price',this.value)" value="${f.price}" class="w-14 text-right font-bold bg-transparent outline-none">
+                        </label>
+                    </div>
+                    <div onclick="event.stopPropagation()" class="flex items-center gap-1.5">
+                        <input onchange="updateFoodField('${f.id}','restaurant',this.value)" value="${escapeHtml(f.restaurant)}" placeholder="Restaurant name..." class="flex-1 text-xs border border-slate-200 rounded-lg px-2 py-1">
+                        <button type="button" onclick="removeRestaurantFromFood('${f.id}')" class="text-[10px] font-bold bg-red-50 text-red-700 border border-red-200 px-2 py-1 rounded-lg">Remove</button>
+                    </div>
+                    <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
+                        <span class="text-amber-500 font-bold"><i class="fa-solid fa-star"></i> ${Number(f.rating || 4.5).toFixed(1)}</span>
+                        <span class="text-blue-900 font-extrabold">Tap to Cart</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateCartBadge() {
+            const count = state.cart.reduce((s, c) => s + (c.qty || 1), 0);
+            const el = document.getElementById('header-cart-count');
+            if (el) el.textContent = String(count);
+        }
+
+        function openCartModal() {
+            const list = document.getElementById('cart-items-list');
+            let total = 0;
+            list.innerHTML = state.cart.length
+                ? state.cart.map(c => {
+                    const line = c.price * c.qty;
+                    total += line;
+                    return `<div class="flex justify-between items-center bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                        <div><strong>${escapeHtml(c.name)}</strong> <span class="text-xs text-slate-500">×${c.qty}</span></div>
+                        <span class="font-mono font-bold">₹${line}</span>
+                    </div>`;
+                }).join('')
+                : '<p class="text-xs text-slate-400">Your cart is empty. Click any food card to add.</p>';
+            document.getElementById('cart-total-amount').textContent = `₹${total}`;
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function syncPaymentFields() {
+            const mode = document.querySelector('input[name="pay-mode"]:checked')?.value;
+            document.getElementById('online-payment-panel').classList.toggle('hidden', mode !== 'online');
+        }
+
+        function selectOnlineMethod(method) {
+            ['debit', 'credit', 'upi_qr', 'phonepe'].forEach(m => {
+                const btn = document.getElementById(`pay-method-${m}`);
+                btn.className = m === method
+                    ? 'pay-m-btn py-2 px-2 rounded-lg border-2 border-blue-900 bg-blue-50 text-blue-900 font-bold'
+                    : 'pay-m-btn py-2 px-2 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold';
+            });
+            const labels = {
+                debit: 'Debit Card Checkout',
+                credit: 'Credit Card Checkout',
+                upi_qr: 'UPI QR Scan',
+                phonepe: 'PhonePe Direct Deposit'
+            };
+            document.getElementById('pay-method-details').innerHTML = `
+                <div class="font-bold text-slate-900">${labels[method]} → Admin Account: <span class="font-mono text-emerald-700">${ADMIN_DEPOSIT_PHONE}</span></div>
+                <div class="text-slate-600">UPI Auto-Route: <span class="font-mono">upi://pay?pa=${ADMIN_DEPOSIT_PHONE}@ybl&amp;pn=AdminTejesh</span></div>
+            `;
+        }
+
+        function confirmCartBooking(e) {
+            e.preventDefault();
+            const mode = document.querySelector('input[name="pay-mode"]:checked')?.value || 'online';
+            state.cart = [];
+            saveState();
+            updateCartBadge();
+            closeCartModal();
+            showToast(`Booking confirmed via ${mode.toUpperCase()} (Admin ${ADMIN_DEPOSIT_PHONE})`, 'success');
+        }
+
+        // Auto-cleanup: 45m completed work, 4h rider account data -> PDF Archive
+        function runAutoCleanupAndArchive() {
+            const now = Date.now();
+            let changed = false;
+
+            const remainingOrders = [];
+            for (const o of state.swiggyOrders) {
+                if (o.stage === 'Delivered' && o.completedAt && (now - o.completedAt) >= WORK_TTL_MS) {
+                    state.pdfArchives.unshift({ type: 'Completed Work (45m)', id: o.id, summary: `${o.restaurant} • ₹${o.payout}`, archivedAt: new Date().toLocaleString() });
+                    changed = true;
+                } else {
+                    remainingOrders.push(o);
+                }
+            }
+            state.swiggyOrders = remainingOrders;
+
+            const remainingRiders = [];
+            for (const d of state.deliveryBoys) {
+                if (d.createdAt && (now - d.createdAt) >= RIDER_TTL_MS) {
+                    state.pdfArchives.unshift({ type: 'Rider Data (4h)', id: d.id, summary: `${d.name} (${d.phone})`, archivedAt: new Date().toLocaleString() });
+                    state.deletedDeliveryBoys.unshift({ ...d, status: 'Auto-Deleted (4h)', deletedAt: new Date().toLocaleString() });
+                    changed = true;
+                } else {
+                    remainingRiders.push(d);
+                }
+            }
+            state.deliveryBoys = remainingRiders;
+
+            if (changed) saveState();
+        }
+
+        function downloadArchivePdf() {
+            const reportLines = [
+                'MY DUTY IS YOUR RESPONSIBILITY | OLD AGE SWEETY',
+                `Generated: ${new Date().toLocaleString()}`,
+                `Admin Deposit Phone: ${ADMIN_DEPOSIT_PHONE}`,
+                '--- ARCHIVED RECORDS ---',
+                ...state.pdfArchives.map(a => `[${a.type}] ${a.id}: ${a.summary} (${a.archivedAt})`),
+                '--- DELETED DELIVERY BOYS ---',
+                ...state.deletedDeliveryBoys.map(d => `${d.id} - ${d.name} (${d.phone}) - ${d.deletedAt || ''}`)
+            ].join('\n');
+
+            const printWin = window.open('', '_blank', 'width=800,height=600');
+            if (printWin) {
+                printWin.document.write(`<pre style="font-family:monospace;white-space:pre-wrap;padding:24px;">${escapeHtml(reportLines)}</pre>`);
+                printWin.document.close();
+                printWin.print();
+            } else {
+                showToast('Popup blocked. Allow popups to save PDF report.', 'error');
             }
         }
 
@@ -1520,71 +1940,77 @@
                     <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40 space-y-1.5 text-xs">
                         <div class="font-extrabold text-slate-900">${escapeHtml(d.name)} <span class="font-mono text-orange-700">(${escapeHtml(d.id)})</span></div>
                         <div class="p-2 rounded-lg bg-white border border-slate-200 font-mono">
-                            <div class="text-blue-900 font-bold">1) TN Last-3 Login: ID ${escapeHtml(last3)} / Pass ${escapeHtml(d.password || 'Rider123@')}</div>
-                        </div>
-                        <div class="p-2 rounded-lg bg-white border border-slate-200 font-mono">
-                            <div class="text-emerald-900 font-bold">2) Account Creation Login: ${escapeHtml(prevAccount?.phone || d.phone)} / Pass ${escapeHtml(prevAccount?.password || d.previousPassword || d.password || 'Rider123@')}</div>
+                            <div>Login 1 (TN Last 3): <strong>${escapeHtml(last3)}</strong> | Pass: <strong>${escapeHtml(d.password || '')}</strong></div>
+                            <div>Login 2 (Prev App): <strong>${escapeHtml(prevAccount?.phone || d.phone)}</strong> | Pass: <strong>${escapeHtml(prevAccount?.password || d.previousPassword || '')}</strong></div>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            // 5) Deleted Delivery Boys List
-            document.getElementById('deleted-riders-list').innerHTML = state.deletedDeliveryBoys.length
-                ? state.deletedDeliveryBoys.map(d => `
-                    <div class="p-3 rounded-xl border border-red-200 bg-red-50 flex flex-wrap items-center justify-between gap-2">
+            // Live GPS tracker
+            const gpsBox = document.getElementById('admin-gps-tracker-list');
+            if (gpsBox) {
+                gpsBox.innerHTML = state.deliveryBoys.map(d => `
+                    <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-100 flex items-center justify-between">
+                        <div><strong>${escapeHtml(d.id)}</strong> • ${escapeHtml(d.name)}</div>
+                        <span class="font-mono text-blue-900">${d.gps?.distanceKm || 3.4} km • ETA ${d.gps?.etaMin || 11}m</span>
+                    </div>
+                `).join('');
+            }
+
+            // PDF Archive log
+            const archBox = document.getElementById('pdf-archive-log');
+            if (archBox) {
+                archBox.innerHTML = state.pdfArchives.length
+                    ? state.pdfArchives.map(a => `<div class="p-2 rounded-lg bg-amber-50 border border-amber-200 font-mono">${escapeHtml(a.type)} • ${escapeHtml(a.id)} (${escapeHtml(a.archivedAt)})</div>`).join('')
+                    : '<div class="text-slate-400">No auto-archived PDF items yet.</div>';
+            }
+
+            // 1) SP Admin controls (shows login ID & password to SP Admin & Admin Office)
+            const isCommandRole = currentSession?.role === 'admin_office' || currentSession?.role === 'sp_admin';
+            const isAdminOffice = currentSession?.role === 'admin_office';
+            document.getElementById('sp-admin-accounts-list').innerHTML = state.spAdmins.length
+                ? state.spAdmins.map(sp => `
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <span class="font-mono text-xs font-bold text-red-700">${escapeHtml(d.id)}</span>
-                            <strong class="ml-1 text-slate-900">${escapeHtml(d.name)}</strong>
-                            <span class="text-xs text-slate-600">(${escapeHtml(d.phone)})</span>
+                            <div class="font-bold text-sm text-slate-900">${escapeHtml(sp.name)} <span class="font-mono text-xs text-blue-900">(${escapeHtml(sp.accountNumber || 'TN-9441-SP01')})</span></div>
+                            <div class="text-xs text-slate-600 font-mono">
+                                Login ID: ${escapeHtml(sp.phone)} ${isCommandRole ? `• Password: ${escapeHtml(sp.password || '')}` : ''}
+                            </div>
+                            <div class="text-xs font-semibold ${sp.active ? 'text-emerald-700' : 'text-red-600'}">Status: ${sp.active ? 'ON' : 'OFF'}</div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs text-red-700 font-mono">Deleted: ${escapeHtml(d.deletedAt || '')}</span>
-                            <button onclick="restoreDeletedRider('${d.id}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
-                                Restore
-                            </button>
-                        </div>
+                        ${isAdminOffice ? `
+                            <div class="flex gap-2">
+                                <button onclick="toggleSpAdmin('${sp.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${sp.active ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white'}">
+                                    ${sp.active ? 'Turn OFF' : 'Turn ON'}
+                                </button>
+                                <button onclick="deleteSpAdmin('${sp.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white">Delete</button>
+                            </div>
+                        ` : `<span class="text-xs text-slate-400">Admin Office only</span>`}
                     </div>
                 `).join('')
-                : `<div class="text-slate-400">No deleted delivery boys yet.</div>`;
+                : `<div class="text-xs text-slate-400">All SP Admin accounts have been deleted.</div>`;
 
-            // 6) Help numbers
-            document.getElementById('admin-help-numbers-list').innerHTML = state.adminOfficeHelpNumbers.map(h => `
-                <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/60">
-                    <div class="text-xs font-bold text-emerald-900">${escapeHtml(h.label)}</div>
-                    <div class="font-mono text-sm font-extrabold text-slate-900">${escapeHtml(h.phone)}</div>
-                    <div class="text-[11px] text-slate-500">${escapeHtml(h.scope)}</div>
-                </div>
-            `).join('');
-
-            // 7) Pick & Drop Registrations
+            // 7) Pick & Drop Registrations with SP Admin Delay Reply ("Delay Wise Okay")
             const regBox = document.getElementById('registrations-list');
             regBox.innerHTML = state.pickDropRegistrations.length
-                ? state.pickDropRegistrations.map(r => `
-                    <div class="p-3 rounded-xl border border-orange-200 bg-orange-50/50 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <div class="font-mono text-xs font-bold text-orange-700">${escapeHtml(r.id)} • ${escapeHtml(r.action)} • ${escapeHtml(r.itemType)}</div>
-                            <div class="text-slate-800 font-medium mt-0.5">Reason: ${escapeHtml(r.reason)}</div>
-                            <div class="text-xs text-slate-500">Point: ${escapeHtml(r.location || 'N/A')} • Assigned: ${escapeHtml(r.assignedTo)} • By: ${escapeHtml(r.submittedBy)}</div>
+                ? state.pickDropRegistrations.map(r => {
+                    const reply = state.delayReplies[r.id];
+                    return `
+                        <div class="p-3 rounded-xl border border-orange-200 bg-orange-50/50 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="font-mono text-xs font-bold text-orange-700">${escapeHtml(r.id)} • Customer ID: ${escapeHtml(r.customerId || 'N/A')} • ${escapeHtml(r.action)} • ${escapeHtml(r.itemType)}</div>
+                                <div class="text-slate-800 font-medium mt-0.5">Delay: ${escapeHtml(r.delayStatus || 'On Time')} • Direct: ${r.distanceKm || 3.4} km (${r.distanceMeters || 3400} m)</div>
+                                <div class="text-xs text-slate-500">Rider: ${escapeHtml(r.deliveryBoyId || 'TND-9441-101')} • Point: ${escapeHtml(r.location || 'N/A')}</div>
+                                ${reply ? `<div class="text-xs font-bold text-emerald-700 mt-1">Reply: ${escapeHtml(reply.text)} (${escapeHtml(reply.time)})</div>` : ''}
+                            </div>
+                            <button type="button" onclick="sendSpDelayReply('${r.id}','Delay Wise Okay')" class="bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                                Delay Wise Okay
+                            </button>
                         </div>
-                        <span class="text-xs text-slate-400">${escapeHtml(r.time)}</span>
-                    </div>
-                `).join('')
+                    `;
+                }).join('')
                 : '<p class="text-xs text-slate-400">No Pick &amp; Drop registrations yet.</p>';
-
-            // 8) Complaints
-            document.getElementById('complaints-list').innerHTML = state.complaints.map(c => `
-                <div class="p-3 rounded-lg bg-red-50/60 border border-red-100 flex justify-between gap-2">
-                    <span>${escapeHtml(c.text)}</span>
-                    <span class="text-xs text-slate-400 shrink-0">${escapeHtml(c.time)}</span>
-                </div>
-            `).join('');
-        }
-
-        function toggleRiderDuty() {
-            state.riderOnline = !state.riderOnline;
-            saveState();
-            renderSwiggyOrders();
         }
 
         function advanceSwiggyOrder(id) {
@@ -1596,6 +2022,7 @@
                 order.stage = flow[idx + 1];
                 if (order.stage === 'Delivered') {
                     state.riderEarnings += order.payout;
+                    order.completedAt = Date.now();
                 }
                 saveState();
                 renderSwiggyOrders();
@@ -1615,7 +2042,7 @@
             document.getElementById('swiggy-orders-grid').innerHTML = state.swiggyOrders.map(o => `
                 <div class="bg-white rounded-2xl border-l-4 border-orange-500 shadow p-5 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs font-extrabold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full">${escapeHtml(o.id)}</span>
+                        <span class="font-mono text-xs font-extrabold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full">${escapeHtml(o.id)} • ${escapeHtml(o.customerId || 'CUST-ID')}</span>
                         <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${escapeHtml(o.surge)}</span>
                     </div>
                     <div>
@@ -1640,13 +2067,7 @@
             document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
-        }
-
-        // Restore saved photos & help numbers on load
+        // Restore saved photos, help numbers, cart & auto-cleanup on load
         (() => {
             try {
                 const adminPhoto = localStorage.getItem('ntk_adminPhoto');
@@ -1656,8 +2077,14 @@
             } catch (err) {
                 console.warn('Could not restore saved photos:', err);
             }
+            runAutoCleanupAndArchive();
             selectLoginRole(selectedLoginRole);
             renderAuthHelpNumbers();
+            renderFoodItemsGrid();
+            renderDeliveryLinkedBookings();
+            renderCustomerParcelAlerts();
+            updateCartBadge();
+            setInterval(runAutoCleanupAndArchive, 60000);
         })();
     </script>
 </body>
