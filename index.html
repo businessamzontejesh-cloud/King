@@ -1,307 +1,859 @@
-<!-- ... existing code ... -->
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN for Interactive Dashboards -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanepalli Tejesh Kumar — Command Portal</title>
   <style>
-<!-- ... existing code ... -->
-      <!-- Right: Customer Help Line & Cart -->
-      <div class="header-right">
-        <a href="tel:9441127084" class="helpline-box" style="text-decoration:none; display:block;" title="Click to directly call Admin 9441127084">
-          <div class="hl-label"><i class="fa-solid fa-phone-volume" style="color:#fbbf24; margin-right:4px;"></i>Customer Help Line</div>
-          <div class="hl-number">9441127084</div>
-        </a>
-        <button class="cart-btn" onclick="openCartQuickView()">
-          <i class="fa-solid fa-cart-shopping"></i>
-          <span id="header-cart-label">Cart (0)</span>
-        </button>
+    :root {
+      --navy: #0c1f3d;
+      --navy-2: #122a52;
+      --amber: #f5a600;
+      --amber-hover: #e09600;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --border: #dfe4ec;
+      --text: #1c2430;
+      --muted: #667387;
+      --accent-purple: #5b3df5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .header {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 24px 22px;
+      position: relative;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge-box {
+      justify-self: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .photo-slot {
+      width: 68px;
+      height: 68px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.25;
+      color: #f3f5f8;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .badge-label {
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .brand-center {
+      text-align: center;
+    }
+
+    .ntk-ring {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 3px solid var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      background: var(--navy-2);
+    }
+
+    .ntk-ring::after {
+      content: "✎";
+      position: absolute;
+      right: -2px;
+      bottom: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--navy);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #f6d37a;
+    }
+
+    .header-actions {
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 175px;
+    }
+
+    .helpline-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .helpline-card strong {
+      display: block;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .cart-btn {
+      background: var(--amber);
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .cart-btn:hover { background: var(--amber-hover); }
+
+    /* Ticker Bar */
+    .ticker {
+      background: var(--amber);
+      color: var(--navy);
+      padding: 7px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-pill {
+      background: var(--navy);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 780px;
+      margin: 26px auto 48px;
+      padding: 0 14px;
+    }
+
+    .info-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+
+    .info-strip strong { color: var(--navy); }
+
+    /* Auth Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(12, 31, 61, 0.06);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+      padding: 15px;
+      background: #fafbfd;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab.active {
+      background: #fff;
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    .form-body {
+      padding: 28px 30px 32px;
+    }
+
+    .form-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .form-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .role-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .role-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .role-btn.active {
+      border-color: var(--navy);
+      background: #f0f4fa;
+      color: var(--navy);
+    }
+
+    .field { margin-bottom: 16px; }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap span {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .input-wrap input,
+    .input-wrap select {
+      width: 100%;
+      padding: 11px 12px 11px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+
+    .input-wrap input:focus,
+    .input-wrap select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(12, 31, 61, 0.08);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover { background: var(--navy-2); }
+
+    /* Voice Unlock Section */
+    .voice-box {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .voice-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .voice-status {
+      color: #15803d;
+      background: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .voice-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent-purple), var(--navy));
+      margin-bottom: 10px;
+    }
+
+    .fallback-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .fallback-row input {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .fallback-row button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--navy);
+      min-height: 18px;
+    }
+
+    /* Post-Open Account Dashboard */
+    .hidden { display: none; }
+
+    .dash-top {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dash-top h2 { font-size: 17px; font-weight: 800; }
+    .dash-top p { font-size: 12px; color: #f6d37a; margin-top: 2px; }
+
+    .logout-btn {
+      background: var(--amber);
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .perm-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      margin-bottom: 20px;
+    }
+
+    .pill-granted {
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-locked {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section-box {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      background: var(--amber);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .admin-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fafbfd;
+    }
+
+    @media (max-width: 720px) {
+      .header-inner { grid-template-columns: 1fr; text-align: center; }
+      .badge-box, .header-actions { justify-self: center; }
+      .roles { grid-template-columns: repeat(2, 1fr); }
+      .form-body { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="badge-box">
+        <div class="photo-slot">Tejesh<br />2x2cm</div>
+        <div class="badge-label">Admin: Tejesh (2×2 cm)</div>
+      </div>
+
+      <div class="brand-center">
+        <div class="ntk-ring">NTK</div>
+        <h1 class="brand-title">Nanepalli Tejesh Kumar</h1>
+        <p class="brand-tagline">My duty is your responsibility • old age Sweety</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="helpline-card">
+          Customer Help Line
+          <strong>9441127084</strong>
+        </div>
+        <button class="cart-btn" id="cartBtn" type="button">🛒 Cart (0)</button>
       </div>
     </div>
   </header>
-<!-- ... existing code ... -->
-  <!-- ================= 3. MAIN CENTERED CONTENT ================= -->
-  <main id="auth-view" class="main-container">
 
-    <!-- Customer Help Numbers Strip Card -->
-    <div class="help-strip-card">
-      <div class="help-strip-left">
-        <i class="fa-solid fa-headset"></i>
-        <span>CUSTOMER HELP NUMBERS (ADMIN &amp; SP ADMIN)</span>
-      </div>
-      <div class="help-strip-right" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span>Primary: <strong>9441127084</strong></span>
-        <a href="tel:9441127084" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-full transition" style="text-decoration:none;">
-          <i class="fa-solid fa-phone"></i> Call Admin: 9441127084
-        </a>
-      </div>
+  <div class="ticker">
+    <span class="ticker-pill">🔊 Voice</span>
+    <span>to my world • My duty is your responsibility • old age Sweety • Admin &amp; SP Admin Command Portal • 9441127084</span>
+  </div>
+
+  <main class="wrap">
+    <div class="info-strip">
+      <span>📞 <strong>CUSTOMER HELP NUMBERS (ADMIN &amp; SP ADMIN)</strong></span>
+      <span>Primary: <strong>9441127084</strong></span>
     </div>
-<!-- ... existing code ... -->
-          <button type="submit" class="btn-signin">
-            <i class="fa-solid fa-right-to-bracket"></i>
-            <span>Sign In</span>
-          </button>
+
+    <!-- Auth Card -->
+    <section class="card" id="authCard">
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tabLogin" type="button" role="tab" aria-selected="true">🔒 Login</button>
+        <button class="tab" id="tabRegister" type="button" role="tab" aria-selected="false">👤+ Create Account</button>
+      </div>
+
+      <div class="form-body">
+        <h2 class="form-title" id="formTitle">Portal Login (4-Role Hierarchy)</h2>
+        <p class="form-sub" id="formSub">Admin Office → SP Admin → Delivery Boy • Customer under Admin Office.</p>
+
+        <div class="role-label">Select Login Role</div>
+        <div class="roles" id="roleGroup">
+          <button class="role-btn active" type="button" data-role="Admin Office">🏢<span>Admin Office</span></button>
+          <button class="role-btn" type="button" data-role="SP Admin">🛡️<span>SP Admin</span></button>
+          <button class="role-btn" type="button" data-role="Delivery Boy">🛵<span>Delivery Boy</span></button>
+          <button class="role-btn" type="button" data-role="Customer">👤<span>Customer</span></button>
+        </div>
+
+        <form id="authForm">
+          <div class="field">
+            <label for="accountNum">Account Number (Admin Office / SP Admin)</label>
+            <div class="input-wrap">
+              <span>#</span>
+              <input id="accountNum" type="text" placeholder="Enter Account Number (e.g. TN-9441-OFF1)" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loginId">Mobile Number / Login ID (or Last 3 TN Digits for Delivery Boy)</label>
+            <div class="input-wrap">
+              <span>📞</span>
+              <input id="loginId" type="text" placeholder="Enter Mobile Number / Login ID" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <span>🔑</span>
+              <input id="password" type="password" placeholder="Enter Password" required />
+            </div>
+          </div>
+
+          <button class="submit-btn" id="submitBtn" type="submit">→] Sign In</button>
         </form>
 
-        <!-- Compact Demo Quick-Fill Helper Strip -->
-        <div class="mt-4 p-3 rounded-lg bg-slate-50 border border-slate-200">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wide"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Quick Demo Fill</span>
-            <span class="text-[10px] text-slate-500">Click to autofill &amp; test any dashboard</span>
+        <div class="voice-box">
+          <div class="voice-head">
+            <span>⚡ AI VOICE UNLOCK (ADMIN)</span>
+            <span class="voice-status" id="voiceStatus">Ready</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            <button type="button" onclick="fillDemoLogin('admin')" class="text-[11px] font-semibold py-1.5 px-2 rounded bg-[#0f1e3d] text-white hover:opacity-90 transition">Admin Office</button>
-            <button type="button" onclick="fillDemoLogin('sp')" class="text-[11px] font-semibold py-1.5 px-2 rounded bg-indigo-700 text-white hover:opacity-90 transition">SP Admin</button>
-            <button type="button" onclick="fillDemoLogin('delivery')" class="text-[11px] font-semibold py-1.5 px-2 rounded bg-amber-500 text-slate-900 hover:opacity-90 transition">Delivery Boy</button>
-            <button type="button" onclick="fillDemoLogin('customer')" class="text-[11px] font-semibold py-1.5 px-2 rounded bg-emerald-600 text-white hover:opacity-90 transition">Customer</button>
+          <button class="voice-btn" id="voiceBtn" type="button">🎙️ AI Voice Unlock (Admin)</button>
+          <div class="fallback-row">
+            <input id="passcodeInput" type="password" placeholder="Manual voice passcode fallback..." />
+            <button id="unlockBtn" type="button">Unlock</button>
           </div>
+          <div class="msg" id="statusMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opened Account Dashboard with Admin Creation Permission -->
+    <section class="card hidden" id="accountDashboard">
+      <div class="dash-top">
+        <div>
+          <h2 id="dashHeading">Opened Account</h2>
+          <p id="dashMeta">Role: Admin Office • Account: TN-9441-OFF1</p>
+        </div>
+        <button class="logout-btn" id="logoutBtn" type="button">Sign Out</button>
+      </div>
+
+      <div class="form-body">
+        <div class="perm-banner">
+          <div>
+            <div class="role-label" style="margin-bottom:4px;">Admin Creation Account Permission</div>
+            <span id="permBadge" class="pill-locked">Pending Admin Approval</span>
+          </div>
+          <button class="btn-secondary" id="grantPermBtn" type="button">
+            Grant Admin Creation Permission
+          </button>
         </div>
 
-        <div class="divider"></div>
-<!-- ... existing code ... -->
-        <div id="tn-output" class="tn-success-box hidden"></div>
-      </div>
-    </div>
+        <form id="createAdminForm">
+          <h3 class="form-title" style="font-size:17px;">Create Admin Account (Permitted After Account Open)</h3>
+          <p class="form-sub">Provision a new Admin Office or SP Admin account once permission is granted.</p>
 
+          <div class="field">
+            <label for="newAdminRole">Admin Role</label>
+            <div class="input-wrap">
+              <span>🛡️</span>
+              <select id="newAdminRole">
+                <option value="Admin Office">Admin Office</option>
+                <option value="SP Admin">SP Admin</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="newAdminAccount">Account Number</label>
+            <div class="input-wrap">
+              <span>#</span>
+              <input id="newAdminAccount" type="text" placeholder="e.g. TN-9441-SP2" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="newAdminUser">Username / Mobile Number</label>
+            <div class="input-wrap">
+              <span>📞</span>
+              <input id="newAdminUser" type="text" placeholder="Enter Username or Mobile Number" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="newAdminPass">Password</label>
+            <div class="input-wrap">
+              <span>🔑</span>
+              <input id="newAdminPass" type="password" placeholder="Set Initial Password" required />
+            </div>
+          </div>
+
+          <button class="submit-btn" id="createAdminBtn" type="submit">Create Admin Account</button>
+        </form>
+
+        <div class="msg" id="dashStatus"></div>
+
+        <div class="section-box">
+          <div class="role-label">Provisioned Admin Accounts</div>
+          <div class="admin-list" id="adminAccountList"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ================= 4. INTERACTIVE ROLE DASHBOARDS ================= -->
-  <section id="dashboard-view" class="hidden w-full max-w-6xl mx-auto px-4 py-6 mb-12">
+  <script>
+    let selectedRole = "Admin Office";
+    let cartCount = 0;
+    let adminCreationPermitted = false;
+    const provisionedAdmins = [
+      { role: "Admin Office", account: "TN-9441-OFF1", user: "9441127084" }
+    ];
 
-    <!-- Common Dashboard Header Bar -->
-    <div class="bg-[#0f1e3d] text-white rounded-xl p-4 sm:p-5 mb-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-700">
-      <div>
-        <div class="flex items-center gap-2">
-          <span id="dash-role-badge" class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-[#0f1e3d] px-2.5 py-0.5 rounded-full">ADMIN OFFICE</span>
-          <span class="text-xs text-slate-300">Live LocalStorage Sync</span>
-        </div>
-        <h2 id="dash-welcome-title" class="text-lg sm:text-xl font-extrabold mt-1">Welcome, Admin Office</h2>
-        <p id="dash-welcome-sub" class="text-xs text-slate-300">Full command control over SP Admins, Delivery Boys, Bookings &amp; Daily Wages.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <a href="tel:9441127084" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition shadow" style="text-decoration:none;">
-          <i class="fa-solid fa-phone-volume"></i> Help Line: 9441127084
-        </a>
-        <button onclick="signOutDashboard()" class="inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition shadow">
-          <i class="fa-solid fa-right-from-bracket"></i> Sign Out / Login
-        </button>
-      </div>
-    </div>
+    const authCard = document.getElementById("authCard");
+    const accountDashboard = document.getElementById("accountDashboard");
+    const statusMsg = document.getElementById("statusMsg");
+    const dashStatus = document.getElementById("dashStatus");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const formTitle = document.getElementById("formTitle");
+    const submitBtn = document.getElementById("submitBtn");
+    const loginIdInput = document.getElementById("loginId");
+    const permBadge = document.getElementById("permBadge");
+    const createAdminBtn = document.getElementById("createAdminBtn");
+    const adminAccountList = document.getElementById("adminAccountList");
 
-    <!-- ========== A) ADMIN OFFICE DASHBOARD ========== -->
-    <div id="dash-admin" class="hidden space-y-5">
-      <!-- Top Admin Navigation Tabs -->
-      <div class="bg-white rounded-xl p-2 shadow border border-slate-200 flex flex-wrap gap-2">
-        <button id="admin-tab-home" onclick="switchAdminTab('home')" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-lg text-sm font-bold flex items-center justify-center gap-2 bg-[#1e3a8a] text-white transition">
-          <i class="fa-solid fa-house-user"></i> Home / SP Admin Creation
-        </button>
-        <button id="admin-tab-delivery" onclick="switchAdminTab('delivery')" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-lg text-sm font-bold flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          <i class="fa-solid fa-motorcycle"></i> Delivery Boy Management
-        </button>
-      </div>
+    function renderAdminList() {
+      adminAccountList.innerHTML = provisionedAdmins
+        .map(
+          (item) =>
+            `<div class="admin-item"><strong>${item.role}</strong><span>${item.account} • ${item.user}</span></div>`
+        )
+        .join("");
+    }
 
-      <!-- ADMIN TAB 1: HOME / SP ADMIN CREATION -->
-      <div id="admin-pane-home" class="space-y-5">
-        <!-- Summary KPI Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <div class="text-xs font-bold text-slate-500 uppercase">Total SP Admins</div>
-            <div id="kpi-sp-count" class="text-2xl font-extrabold text-[#0f1e3d] mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <div class="text-xs font-bold text-slate-500 uppercase">Total Delivery Boys</div>
-            <div id="kpi-db-count" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <div class="text-xs font-bold text-slate-500 uppercase">Customer Bookings</div>
-            <div id="kpi-book-count" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <div class="text-xs font-bold text-slate-500 uppercase">Total Daily Wages</div>
-            <div id="kpi-wage-total" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</div>
-          </div>
-        </div>
+    function updatePermissionUI() {
+      if (adminCreationPermitted) {
+        permBadge.textContent = "Permitted (Admin Creation Enabled)";
+        permBadge.className = "pill-granted";
+        createAdminBtn.disabled = false;
+        createAdminBtn.style.opacity = "1";
+      } else {
+        permBadge.textContent = "Pending Admin Approval";
+        permBadge.className = "pill-locked";
+        createAdminBtn.disabled = true;
+        createAdminBtn.style.opacity = "0.6";
+      }
+    }
 
-        <!-- Quick Action Button to jump to SP Form -->
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
-          <div>
-            <h3 class="text-sm font-extrabold text-[#0f1e3d]"><i class="fa-solid fa-user-shield text-amber-600 mr-1.5"></i>SP Admin Account Creation &amp; Control</h3>
-            <p class="text-xs text-slate-600">Create and manage SP Admin logins, passwords, phone numbers, and personal self data under Admin Office control.</p>
-          </div>
-          <button onclick="document.getElementById('sp-name').focus()" class="bg-[#0f1e3d] hover:bg-[#1e3a8a] text-white text-xs font-bold px-4 py-2 rounded-lg transition">
-            <i class="fa-solid fa-plus mr-1"></i> SP Admin Creation Account
-          </button>
-        </div>
+    function openAccountDashboard(role, accountNo, loginId, autoPermit) {
+      adminCreationPermitted = Boolean(autoPermit || role === "Admin Office");
+      document.getElementById("dashHeading").textContent = `Account Opened — ${loginId || "User"}`;
+      document.getElementById("dashMeta").textContent =
+        `Role: ${role} • Account: ${accountNo || "TN-9441-OFF1"}`;
+      updatePermissionUI();
+      renderAdminList();
+      authCard.classList.add("hidden");
+      accountDashboard.classList.remove("hidden");
+      dashStatus.textContent = adminCreationPermitted
+        ? "Admin creation account permission is active."
+        : "Account opened. Grant Admin Creation Permission to add admin accounts.";
+    }
 
-        <!-- SP Admin Form + Table -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Form -->
-          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-            <h4 id="sp-form-heading" class="text-sm font-extrabold text-[#0f1e3d] mb-3 pb-2 border-b border-slate-100">Create SP Admin Account</h4>
-            <form id="sp-admin-form" onsubmit="saveSpAdmin(event)" class="space-y-3">
-              <input type="hidden" id="sp-edit-id" value="" />
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
-                <input id="sp-name" type="text" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#1e3a8a]" placeholder="e.g. Rajesh Kumar" />
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Login ID *</label>
-                  <input id="sp-login-id" type="text" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#1e3a8a]" placeholder="TN-9441-SP02" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
-                  <input id="sp-password" type="text" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#1e3a8a]" placeholder="sp1234" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
-                <input id="sp-phone" type="tel" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#1e3a8a]" placeholder="10-digit Mobile" />
-              </div>
-              <div class="pt-1 border-t border-slate-100">
-                <div class="text-[10px] font-extrabold uppercase text-amber-700 mb-2">SP Admin Person Self Data</div>
-                <div class="grid grid-cols-2 gap-2 mb-2">
-                  <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Age / DOB</label>
-                    <input id="sp-dob" type="text" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" placeholder="e.g. 29 / 1997" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Aadhar / ID</label>
-                    <input id="sp-idproof" type="text" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" placeholder="ID Number" />
-                  </div>
-                </div>
-                <div class="mb-2">
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Address</label>
-                  <input id="sp-address" type="text" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" placeholder="Full Residential Address" />
-                </div>
-                <div class="mb-2">
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Emergency Contact</label>
-                  <input id="sp-emergency" type="tel" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" placeholder="Emergency Phone" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Role Notes</label>
-                  <input id="sp-notes" type="text" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" placeholder="Assigned zone / notes" />
-                </div>
-              </div>
-              <div class="flex gap-2 pt-1">
-                <button type="submit" class="flex-1 bg-[#1e3a8a] hover:bg-[#0f1e3d] text-white text-xs font-bold py-2.5 rounded-lg transition">
-                  <i class="fa-solid fa-floppy-disk mr-1"></i> <span id="sp-submit-label">Save SP Admin</span>
-                </button>
-                <button type="button" onclick="resetSpForm()" class="px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg">Reset</button>
-              </div>
-            </form>
-          </div>
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabRegister.classList.remove("active");
+      formTitle.textContent = "Portal Login (4-Role Hierarchy)";
+      submitBtn.textContent = "→] Sign In";
+    });
 
-          <!-- Table -->
-          <div class="lg:col-span-2 bg-white rounded-xl p-5 border border-slate-200 shadow-sm overflow-hidden">
-            <h4 class="text-sm font-extrabold text-[#0f1e3d] mb-3 pb-2 border-b border-slate-100">Active SP Admins List</h4>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="bg-slate-100 text-slate-700">
-                    <th class="p-2.5 font-bold rounded-l-lg">Name &amp; Self Data</th>
-                    <th class="p-2.5 font-bold">Login / Pass</th>
-                    <th class="p-2.5 font-bold">Phone</th>
-                    <th class="p-2.5 font-bold rounded-r-lg text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="sp-admin-table-body" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
+    tabRegister.addEventListener("click", () => {
+      tabRegister.classList.add("active");
+      tabLogin.classList.remove("active");
+      formTitle.textContent = "Create Portal Account (4-Role Hierarchy)";
+      submitBtn.textContent = "Create Account";
+    });
 
-      <!-- ADMIN TAB 2: DELIVERY BOY MANAGEMENT (3 SUB-OPTIONS) -->
-      <div id="admin-pane-delivery" class="hidden space-y-5">
-        <!-- 3 Sub-option Tabs -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button id="db-sub-tab-accounts" onclick="switchDbSubTab('accounts')" class="py-2.5 px-3 rounded-lg text-xs font-bold bg-amber-500 text-slate-900 shadow-sm transition">
-            <i class="fa-solid fa-user-plus mr-1"></i> 1) Creation Account
-          </button>
-          <button id="db-sub-tab-bookings" onclick="switchDbSubTab('bookings')" class="py-2.5 px-3 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
-            <i class="fa-solid fa-box-open mr-1"></i> 2) Assumed Customer Book Data
-          </button>
-          <button id="db-sub-tab-wages" onclick="switchDbSubTab('wages')" class="py-2.5 px-3 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
-            <i class="fa-solid fa-wallet mr-1"></i> 3) Daily Wages Data
-          </button>
-        </div>
+    document.querySelectorAll(".role-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".role-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedRole = btn.dataset.role;
+        loginIdInput.placeholder =
+          selectedRole === "Delivery Boy"
+            ? "Enter Last 3 TN Digits or Mobile Number"
+            : "Enter Mobile Number / Login ID";
+        statusMsg.textContent = `Selected role: ${selectedRole}`;
+      });
+    });
 
-        <!-- SUB 1: DELIVERY BOY ACCOUNT CREATION -->
-        <div id="db-sub-pane-accounts" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-            <h4 id="db-form-heading" class="text-sm font-extrabold text-[#0f1e3d] mb-3 pb-2 border-b border-slate-100">Create Delivery Boy Account</h4>
-            <form id="db-account-form" onsubmit="saveDeliveryBoy(event)" class="space-y-3">
-              <input type="hidden" id="db-edit-id" value="" />
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
-                <input id="db-name" type="text" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" placeholder="e.g. Suresh Babu" />
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
-                  <input id="db-phone" type="tel" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" placeholder="10-digit Mobile" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Last 3 TN Digits *</label>
-                  <input id="db-tn3" type="text" maxlength="3" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" placeholder="e.g. 101" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Login ID *</label>
-                  <input id="db-login-id" type="text" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" placeholder="DB101" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
-                  <input id="db-password" type="text" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" placeholder="db1234" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Zone / Pickup-Drop Location</label>
-                <input id="db-zone" type="text" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" placeholder="e.g. Vijayawada Central" />
-              </div>
-              <div class="flex gap-2 pt-1">
-                <button type="submit" class="flex-1 bg-[#1e3a8a] hover:bg-[#0f1e3d] text-white text-xs font-bold py-2.5 rounded-lg">
-                  <i class="fa-solid fa-floppy-disk mr-1"></i> <span id="db-submit-label">Save Delivery Boy</span>
-                </button>
-                <button type="button" onclick="resetDbForm()" class="px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg">Reset</button>
-              </div>
-            </form>
-          </div>
-          <div class="lg:col-span-2 bg-white rounded-xl p-5 border border-slate-200 shadow-sm overflow-hidden">
-            <h4 class="text-sm font-extrabold text-[#0f1e3d] mb-3 pb-2 border-b border-slate-100">Delivery Boys List</h4>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="bg-slate-100 text-slate-700">
-                    <th class="p-2.5 font-bold rounded-l-lg">Name &amp; Zone</th>
-                    <th class="p-2.5 font-bold">Login / Pass / TN3</th>
-                    <th class="p-2.5 font-bold">Phone</th>
-                    <th class="p-2.5 font-bold rounded-r-lg text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="db-account-table-body" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+    document.getElementById("cartBtn").addEventListener("click", (e) => {
+      cartCount += 1;
+      e.target.textContent = `🛒 Cart (${cartCount})`;
+    });
 
-        <!-- SUB 2: ASSUMED CUSTOMER BOOK DATA -->
-        <div id="db-sub-pane-bookings" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-            <h4 class="text-sm font-extrabold text-[#0f1e3d] mb-3 pb-2 border-b border-slate-100">Assign Customer Booking</h4>
-            <form id="booking-form" onsubmit="saveBooking(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Customer Name *</label>
-                <input id="bk-customer" type="text" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" placeholder="e.g. Lakshmi Devi" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Customer Phone *</label>
-                <input id="bk-phone" type="tel" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" placeholder="10-digit Mobile" />
-              </div>
-              <div>
-                <label class="block text-xs font-
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const isCreate = tabRegister.classList.contains("active");
+      const accountNo = document.getElementById("accountNum").value.trim();
+      const loginId = loginIdInput.value.trim();
+      statusMsg.textContent = `${isCreate ? "Account created" : "Signed in"} for ${selectedRole}.`;
+      openAccountDashboard(selectedRole, accountNo, loginId, selectedRole === "Admin Office");
+    });
+
+    document.getElementById("grantPermBtn").addEventListener("click", () => {
+      adminCreationPermitted = true;
+      updatePermissionUI();
+      dashStatus.textContent = "Admin creation account permission granted.";
+    });
+
+    document.getElementById("createAdminForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!adminCreationPermitted) {
+        dashStatus.textContent = "Permission required: grant Admin Creation Permission first.";
+        return;
+      }
+      const role = document.getElementById("newAdminRole").value;
+      const account = document.getElementById("newAdminAccount").value.trim();
+      const user = document.getElementById("newAdminUser").value.trim();
+      provisionedAdmins.unshift({ role, account, user });
+      renderAdminList();
+      e.target.reset();
+      dashStatus.textContent = `${role} account (${account}) created with permission.`;
+    });
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const code = document.getElementById("passcodeInput").value.trim();
+      if (!code) {
+        statusMsg.textContent = "Please enter a manual voice passcode.";
+        return;
+      }
+      if (code.toLowerCase() === "hello world") {
+        openAccountDashboard("Admin Office", document.getElementById("accountNum").value.trim(), loginIdInput.value.trim() || "9441127084", true);
+        dashStatus.textContent = 'Voice fallback "hello world" verified — Admin creation permitted.';
+      } else {
+        statusMsg.textContent = `Fallback passcode checked for ${selectedRole} (connect backend verification).`;
+      }
+    });
+
+    document.getElementById("voiceBtn").addEventListener("click", () => {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const voiceStatus = document.getElementById("voiceStatus");
+
+      if (!SpeechRecognition) {
+        voiceStatus.textContent = "Unsupported";
+        statusMsg.textContent = "Browser speech recognition unavailable; use manual passcode fallback.";
+        return;
+      }
+
+      const rec = new SpeechRecognition();
+      rec.lang = "en-IN";
+      voiceStatus.textContent = "Listening...";
+      rec.start();
+
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        voiceStatus.textContent = "Ready";
+        if (transcript.toLowerCase().includes("hello world")) {
+          openAccountDashboard("Admin Office", document.getElementById("accountNum").value.trim(), loginIdInput.value.trim() || "9441127084", true);
+          dashStatus.textContent = `Heard "${transcript}" — Admin creation permission granted.`;
+        } else {
+          statusMsg.textContent = `Heard "${transcript}" — send to your backend for voiceprint verification.`;
+        }
+      };
+
+      rec.onerror = () => {
+        voiceStatus.textContent = "Ready";
+        statusMsg.textContent = "Voice capture cancelled or blocked.";
+      };
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      accountDashboard.classList.add("hidden");
+      authCard.classList.remove("hidden");
+      statusMsg.textContent = "Signed out.";
+    });
+  </script>
+</body>
+</html>
