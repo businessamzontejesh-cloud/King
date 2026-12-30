@@ -322,4 +322,15 @@
         function openCartModal() {
             updateCartUI();
             const modal = document.getElementById('cart-modal');
-            modal.classList.remove('
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
