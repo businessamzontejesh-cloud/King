@@ -153,10 +153,10 @@
                     </button>
                 </div>
 
-                <!-- LOGIN FORM (4 Distinct Hierarchy Roles) -->
+                <!-- LOGIN FORM (4 Distinct Hierarchy Roles — No prefilled Admin login/password or hint) -->
                 <div id="login-form-container" class="p-6 sm:p-8">
                     <h2 class="text-xl font-bold text-slate-800 mb-1">Portal Login</h2>
-                    <p class="text-sm text-slate-500 mb-5">Select one of the 4 hierarchy roles and enter your phone number &amp; password.</p>
+                    <p class="text-sm text-slate-500 mb-5">Select one of the 4 hierarchy roles and enter your credentials.</p>
 
                     <div class="mb-5">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">4-Role Hierarchy Login</label>
@@ -165,13 +165,13 @@
                                 <div class="flex items-center gap-2 font-bold text-sm">
                                     <i class="fa-solid fa-building-shield text-blue-800"></i> 1) Admin Office
                                 </div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">Under control of SP Admin</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Controls SP Admin &amp; Office Help Desk</div>
                             </button>
                             <button type="button" onclick="selectLoginRole('sp_admin')" id="role-btn-sp_admin" class="role-btn p-3 rounded-xl border-2 border-blue-900 bg-blue-50 text-blue-900 text-left transition">
                                 <div class="flex items-center gap-2 font-bold text-sm">
                                     <i class="fa-solid fa-user-shield text-blue-900"></i> 2) SP Admin
                                 </div>
-                                <div class="text-[11px] text-blue-700 mt-0.5">Controls Admin Office &amp; Delivery Boys</div>
+                                <div class="text-[11px] text-blue-700 mt-0.5">Controls Delivery Boys &amp; Registrations</div>
                             </button>
                             <button type="button" onclick="selectLoginRole('delivery')" id="role-btn-delivery" class="role-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-left hover:border-slate-300 transition">
                                 <div class="flex items-center gap-2 font-bold text-sm">
@@ -193,7 +193,7 @@
                             <label class="block text-sm font-semibold text-slate-700 mb-1">Mobile Number / Login ID</label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-phone"></i></span>
-                                <input id="login-phone" type="text" required value="9441127084" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+                                <input id="login-phone" type="text" required autocomplete="off" placeholder="Enter Mobile Number / Login ID" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
                             </div>
                         </div>
 
@@ -201,19 +201,39 @@
                             <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-key"></i></span>
-                                <input id="login-password" type="password" required value="9441127084" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+                                <input id="login-password" type="password" required autocomplete="new-password" placeholder="Enter Password" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
                             </div>
-                        </div>
-
-                        <div id="login-hint" class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900">
-                            <i class="fa-solid fa-circle-info mr-1 text-amber-600"></i>
-                            <strong>SP Admin / Admin Office Default:</strong> Phone <code class="bg-amber-100 px-1 rounded">9441127084</code> | Password <code class="bg-amber-100 px-1 rounded">9441127084</code>
                         </div>
 
                         <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-lg shadow-lg transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-right-to-bracket"></i> Sign In
                         </button>
                     </form>
+
+                    <!-- AI Voice Unlock for Admin -->
+                    <div class="mt-5 pt-5 border-t border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-microphone-lines text-amber-500"></i> AI Voice Unlock (Admin)
+                            </span>
+                            <span id="voice-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                                Ready
+                            </span>
+                        </div>
+                        <button type="button" id="ai-voice-unlock-btn" onclick="startAdminVoiceUnlock()" class="w-full bg-gradient-to-r from-indigo-700 via-blue-800 to-slate-900 hover:from-indigo-600 hover:to-blue-700 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2.5 text-sm">
+                            <i class="fa-solid fa-microphone text-amber-400"></i>
+                            <span id="ai-voice-btn-label">AI Voice Unlock (Admin)</span>
+                        </button>
+                        <div id="voice-transcript-box" class="hidden text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 font-mono"></div>
+
+                        <!-- Quiet Manual Fallback Input -->
+                        <form onsubmit="handleManualVoicePasscode(event)" class="flex gap-2">
+                            <input id="voice-fallback-input" type="password" autocomplete="off" placeholder="Mic unavailable? Enter voice passcode..." class="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-600 outline-none bg-slate-50">
+                            <button type="submit" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shrink-0">
+                                Unlock
+                            </button>
+                        </form>
+                    </div>
                 </div>
 
                 <!-- CREATE ACCOUNT FORM -->
@@ -224,10 +244,10 @@
                     <form onsubmit="handleRegister(event)" class="space-y-4">
                         <div>
                             <label class="block text-sm font-semibold text-slate-700 mb-1">Name of Person</label>
-                            <input id="reg-name" type="text" required placeholder="nanepalli tejesh kumar" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+                            <input id="reg-name" type="text" required placeholder="Full Name" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
                         </div>
 
-                        <!-- Account Type Selector (1) Delivery Boy | 2) Customer Boy) right before Phone Number -->
+                        <!-- Account Type Selector (1) Delivery Boy | 2) Customer Boy) placed before Phone Number -->
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Account Type</label>
                             <div class="grid grid-cols-2 gap-2">
@@ -245,7 +265,7 @@
                         <div>
                             <label class="block text-sm font-semibold text-slate-700 mb-1">Phone Number (WhatsApp)</label>
                             <div class="flex gap-2">
-                                <input id="reg-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="9441127084" class="flex-1 px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+                                <input id="reg-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit WhatsApp Number" class="flex-1 px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
                                 <button type="button" id="verify-phone-btn" onclick="verifyAndSendTnOtp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-lg text-sm transition shrink-0 shadow">
                                     Verify
                                 </button>
@@ -285,14 +305,14 @@
 
                         <div>
                             <label class="block text-sm font-semibold text-slate-700 mb-1">Gmail Address</label>
-                            <input id="reg-email" type="email" required placeholder="nanepalliat@gmail.com" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+                            <input id="reg-email" type="email" required placeholder="you@gmail.com" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
                         </div>
 
                         <div>
                             <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
-                            <input id="reg-password" type="text" required placeholder="Tejesh123@" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
+                            <input id="reg-password" type="text" required placeholder="Create Password" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none text-sm">
                             <p class="text-[11px] text-slate-500 mt-1">
-                                Rule: 1 Capital letter, lowercase, numbers, and <strong>@</strong> (e.g. <code class="bg-slate-100 px-1 rounded">Tejesh123@</code>).
+                                Rule: 1 Capital letter, lowercase, numbers, and <strong>@</strong> (e.g. <code class="bg-slate-100 px-1 rounded">Name123@</code>).
                             </p>
                         </div>
 
@@ -333,16 +353,22 @@
         <section id="admin-view" class="hidden space-y-6 fade-in">
             <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-xl shadow border border-slate-200">
                 <div class="flex flex-wrap gap-2">
+                    <button onclick="scrollToSection('admin-sp-control-section')" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-user-gear"></i> SP Admin Control
+                    </button>
                     <button onclick="scrollToSection('admin-tnd-section')" class="bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow">
                         <i class="fa-solid fa-id-card"></i> Create Delivery Boy ID (TND)
                     </button>
                     <button onclick="scrollToSection('admin-eligibility-section')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
                         <i class="fa-solid fa-user-check"></i> Eligibility &amp; Permissions
                     </button>
+                    <button onclick="scrollToSection('admin-deleted-riders-section')" class="bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-trash-can"></i> Deleted Riders
+                    </button>
                     <button onclick="scrollToSection('admin-help-section')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
                         <i class="fa-solid fa-headset"></i> Customer Help Numbers
                     </button>
-                    <button onclick="scrollToSection('admin-complaints-section')" class="bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+                    <button onclick="scrollToSection('admin-complaints-section')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
                         <i class="fa-solid fa-triangle-exclamation"></i> Complaints &amp; Emergency
                     </button>
                 </div>
@@ -352,23 +378,44 @@
             <!-- Hierarchy Chain Banner -->
             <div class="bg-slate-900 text-white rounded-2xl p-4 shadow border border-amber-400/40 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold">SP Admin</span>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold">Admin Office</span>
                     <i class="fa-solid fa-arrow-right text-amber-300"></i>
-                    <span class="px-2.5 py-1 rounded-full bg-blue-800 text-white font-bold">Admin Office</span>
+                    <span class="px-2.5 py-1 rounded-full bg-blue-800 text-white font-bold">SP Admin</span>
                     <i class="fa-solid fa-arrow-right text-amber-300"></i>
-                    <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold">Customer</span>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold">Delivery Boys &amp; Customers</span>
                 </div>
                 <div class="text-xs text-amber-300 font-semibold">
-                    SP Admin also directly controls Delivery Boys &amp; Registrations
+                    Admin Office can Turn ON/OFF or Delete SP Admin accounts
                 </div>
             </div>
 
+            <!-- SP Admin Account Control (Admin Office only can Turn ON/OFF or Delete) -->
+            <div id="admin-sp-control-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-user-gear text-slate-800 mr-2"></i>SP Admin Account Control</h2>
+                    <span class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">Admin Office Controls ON / OFF / Delete</span>
+                </div>
+                <div id="sp-admin-accounts-list" class="space-y-2"></div>
+            </div>
+
             <!-- TND Generator -->
-            <div id="admin-tnd-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6">
-                <h2 class="text-lg font-bold text-slate-800 mb-3"><i class="fa-solid fa-id-card text-blue-900 mr-2"></i>Create Delivery Boy ID (TND)</h2>
+            <div id="admin-tnd-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-id-card text-blue-900 mr-2"></i>Create Delivery Boy ID (TND)</h2>
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                        <label class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">
+                            <input type="checkbox" id="perm-admin-office" onchange="updatePermissions()" class="accent-blue-900">
+                            Admin Office Create Eligibility
+                        </label>
+                        <label class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer">
+                            <input type="checkbox" id="perm-sp-admin" onchange="updatePermissions()" class="accent-blue-900">
+                            SP Admin Create Eligibility
+                        </label>
+                    </div>
+                </div>
                 <form onsubmit="createDeliveryBoy(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                     <input id="tnd-name" type="text" required placeholder="Delivery Boy Name" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
-                    <input id="tnd-phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit Phone" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
+                    <input id="tnd-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Phone" class="px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
                     <label class="flex items-center gap-2 px-3 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 bg-slate-50">
                         <input id="tnd-eligible" type="checkbox" checked class="accent-emerald-600">
                         <span>Delivery Creation Eligible</span>
@@ -378,13 +425,34 @@
                 <div id="tnd-list" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             </div>
 
-            <!-- Eligibility & Delivery Creation Permissions -->
+            <!-- Eligibility & Delivery Creation Permissions (Delete auto-deletes TND & logs in Deleted List) -->
             <div id="admin-eligibility-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-user-check text-indigo-700 mr-2"></i>Delivery Boy Eligibility &amp; Creation Permissions</h2>
-                    <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">SP Admin &amp; Admin Office</span>
+                    <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">Delete removes TND &amp; moves to Deleted List</span>
                 </div>
                 <div id="eligibility-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Deleted Delivery Boys List -->
+            <div id="admin-deleted-riders-section" class="bg-white rounded-2xl shadow border border-slate-200 p-6 space-y-3">
+                <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-trash-can text-red-600 mr-2"></i>Deleted Delivery Boys List</h2>
+                <div id="deleted-riders-list" class="space-y-2 text-sm"></div>
+            </div>
+
+            <!-- AI Voice Passcode Settings -->
+            <div id="admin-voice-settings-section" class="bg-white rounded-2xl shadow border border-indigo-200 p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-microphone-lines text-indigo-700 mr-2"></i>AI Voice Passcode Settings</h2>
+                    <span class="text-xs font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">Admin Voice Unlock</span>
+                </div>
+                <p class="text-xs text-slate-500">Update the spoken passcode used to unlock the Admin portal via microphone or fallback input.</p>
+                <form onsubmit="updateVoicePasscode(event)" class="flex flex-col sm:flex-row gap-3">
+                    <input id="admin-voice-passcode-input" type="text" required placeholder="Voice passcode phrase" class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg text-sm">
+                    <button type="submit" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-5 py-2 rounded-lg text-sm">
+                        Save Voice Passcode
+                    </button>
+                </form>
             </div>
 
             <!-- Customer Help Numbers (9441127084 + Admin Office additions) -->
@@ -401,7 +469,7 @@
                 <div id="admin-help-numbers-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
             </div>
 
-            <!-- Delivery Boy Pick & Drop Registrations Assigned to Admin Person / SP Office -->
+            <!-- Delivery Boy Pick & Drop Registrations -->
             <div class="bg-white rounded-2xl shadow border border-slate-200 p-6">
                 <h2 class="text-lg font-bold text-slate-800 mb-2"><i class="fa-solid fa-clipboard-list text-orange-600 mr-2"></i>Pick &amp; Drop Registrations (Admin Person / SP Office)</h2>
                 <div id="registrations-list" class="space-y-2.5 text-sm"></div>
@@ -457,7 +525,7 @@
                         <select id="pickdrop-item-type" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
                             <option value="1) Non Veg">1) Non Veg</option>
                             <option value="2) Vegetable">2) Vegetable</option>
-                            <option value="3) Food">3) Food</option>
+                            <option value="Food">Food</option>
                         </select>
                     </div>
                     <div>
@@ -505,27 +573,6 @@
 
                 <div id="customer-help-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
 
-                <!-- Customer Pick & Drop Request -->
-                <div class="border-t border-slate-100 pt-4">
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2">Request Pick / Drop via Admin Office</h3>
-                    <form onsubmit="submitPickDropRegistration(event, 'cust-pickdrop-item', 'cust-pickdrop-action', 'cust-pickdrop-reason', 'cust-pickdrop-location')" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <select id="cust-pickdrop-item" class="px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
-                            <option value="1) Non Veg">1) Non Veg</option>
-                            <option value="2) Vegetable">2) Vegetable</option>
-                            <option value="3) Food">3) Food</option>
-                        </select>
-                        <select id="cust-pickdrop-action" class="px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
-                            <option value="Pick">Pick</option>
-                            <option value="Drop">Drop</option>
-                        </select>
-                        <input id="cust-pickdrop-location" type="text" placeholder="Location / Landmark" class="px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
-                        <textarea id="cust-pickdrop-reason" rows="2" required placeholder="Reason for Pick / Drop..." class="sm:col-span-3 px-3.5 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
-                        <div class="sm:col-span-3 flex justify-end">
-                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg text-sm">Submit Pick / Drop</button>
-                        </div>
-                    </form>
-                </div>
-
                 <!-- Customer Complaint / Note -->
                 <div class="border-t border-slate-100 pt-4">
                     <p class="text-sm text-slate-600 mb-2">Submit a complaint or delivery note directly to Admin Office.</p>
@@ -545,9 +592,15 @@
 
         const defaultState = {
             users: [],
-            deliveryBoys: [
-                { id: 'TND-9441-101', name: 'Ravi Kumar', phone: '9848011111', zone: 'Vijayawada Central', status: 'Active', eligibleForCreation: true }
+            voicePasscode: 'hello world',
+            permissions: { adminOfficeCreate: true, spAdminCreate: true },
+            spAdmins: [
+                { id: 'SP-9441-01', name: 'SP Admin Desk', phone: '9441127084', active: true }
             ],
+            deliveryBoys: [
+                { id: 'TND-9441-101', name: 'Ravi Kumar', phone: '9848011111', zone: 'Vijayawada Central', status: 'Active', active: true, eligibleForCreation: true }
+            ],
+            deletedDeliveryBoys: [],
             adminOfficeHelpNumbers: [
                 { label: 'Admin & SP Admin Primary Help', phone: '9441127084', scope: 'Admin & SP Admin' }
             ],
@@ -589,25 +642,43 @@
         let phoneVerified = false;
         let generatedTnOtp = '';
 
-        // Safely load & migrate localStorage state without wiping previous records
+        // Safely load & migrate localStorage records without wiping previous data
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return structuredClone(defaultState);
                 const parsed = JSON.parse(raw);
+
                 const mergedHelp = Array.isArray(parsed.adminOfficeHelpNumbers) && parsed.adminOfficeHelpNumbers.length
                     ? parsed.adminOfficeHelpNumbers
                     : structuredClone(defaultState.adminOfficeHelpNumbers);
                 if (!mergedHelp.some(h => h.phone === ADMIN_WHATSAPP)) {
                     mergedHelp.unshift({ label: 'Admin & SP Admin Primary Help', phone: ADMIN_WHATSAPP, scope: 'Admin & SP Admin' });
                 }
-                const boys = Array.isArray(parsed.deliveryBoys) && parsed.deliveryBoys.length
-                    ? parsed.deliveryBoys.map(b => ({ eligibleForCreation: true, ...b }))
-                    : structuredClone(defaultState.deliveryBoys);
+
+                const spAdmins = Array.isArray(parsed.spAdmins) && parsed.spAdmins.length
+                    ? parsed.spAdmins
+                    : structuredClone(defaultState.spAdmins);
+
+                const deliveryBoys = (Array.isArray(parsed.deliveryBoys) && parsed.deliveryBoys.length
+                    ? parsed.deliveryBoys
+                    : structuredClone(defaultState.deliveryBoys)).map(d => ({
+                        eligibleForCreation: true,
+                        ...d,
+                        active: d.active !== undefined ? d.active : d.status !== 'Deactivated',
+                        status: d.status || (d.active === false ? 'Deactivated' : 'Active')
+                    }));
+
                 return {
                     ...structuredClone(defaultState),
                     ...parsed,
-                    deliveryBoys: boys,
+                    voicePasscode: typeof parsed.voicePasscode === 'string' && parsed.voicePasscode.trim()
+                        ? parsed.voicePasscode.trim()
+                        : 'hello world',
+                    permissions: { ...structuredClone(defaultState.permissions), ...(parsed.permissions || {}) },
+                    spAdmins,
+                    deliveryBoys,
+                    deletedDeliveryBoys: Array.isArray(parsed.deletedDeliveryBoys) ? parsed.deletedDeliveryBoys : [],
                     adminOfficeHelpNumbers: mergedHelp,
                     pickDropRegistrations: Array.isArray(parsed.pickDropRegistrations) ? parsed.pickDropRegistrations : [],
                     swiggyOrders: Array.isArray(parsed.swiggyOrders) && parsed.swiggyOrders.length
@@ -627,7 +698,6 @@
             }
         }
 
-        // Custom toast message box
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const color = type === 'error' ? 'bg-red-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-900';
@@ -638,7 +708,6 @@
             setTimeout(() => el.remove(), 3500);
         }
 
-        // Uploadable photo preview with localStorage persistence
         function previewImage(event, imgId, key) {
             const file = event.target.files?.[0];
             if (!file) return;
@@ -648,14 +717,13 @@
                 try {
                     localStorage.setItem(`ntk_${key}`, reader.result);
                 } catch (err) {
-                    console.warn('Image too large to persist in localStorage:', err);
+                    console.warn('Image too large for localStorage:', err);
                 }
                 showToast('Photo updated', 'success');
             };
             reader.readAsDataURL(file);
         }
 
-        // Switch between Login and Create Account tabs
         function switchAuthTab(tab) {
             const isLogin = tab === 'login';
             document.getElementById('login-form-container').classList.toggle('hidden', !isLogin);
@@ -668,10 +736,8 @@
                 : 'py-4 text-sm sm:text-base font-semibold text-slate-500 hover:text-slate-800 transition flex items-center justify-center gap-2';
         }
 
-        // Highlight selected Account Type radio card
         function syncAccountTypeStyles() {
-            const radios = document.querySelectorAll('input[name="reg-account-type"]');
-            radios.forEach(r => {
+            document.querySelectorAll('input[name="reg-account-type"]').forEach(r => {
                 const label = r.closest('label');
                 if (!label) return;
                 label.className = r.checked
@@ -680,46 +746,40 @@
             });
         }
 
-        // 4-Role Hierarchy login selection
         function selectLoginRole(role) {
             selectedLoginRole = role;
             ['admin_office', 'sp_admin', 'delivery', 'customer'].forEach(r => {
                 const btn = document.getElementById(`role-btn-${r}`);
                 if (!btn) return;
-                const isSelected = r === role;
-                btn.className = isSelected
+                btn.className = r === role
                     ? 'role-btn p-3 rounded-xl border-2 border-blue-900 bg-blue-50 text-blue-900 text-left transition'
                     : 'role-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-left hover:border-slate-300 transition';
             });
         }
 
-        // Verify phone -> Green blinking indicator -> Generate TN OTP -> WhatsApp dispatch link -> Show OTP box
+        // Verify phone -> Green blinking indicator -> Generate TN OTP -> WhatsApp dispatch link -> Show OTP input
         function verifyAndSendTnOtp() {
             const phone = document.getElementById('reg-phone').value.trim();
             if (!/^[0-9]{10}$/.test(phone)) {
                 showToast('Enter a valid 10-digit mobile number first.', 'error');
                 return;
             }
-
             phoneVerified = true;
             const random4 = Math.floor(1000 + Math.random() * 9000);
             generatedTnOtp = `TN-9441-${random4}`;
 
-            const statusEl = document.getElementById('verify-status');
             document.getElementById('verify-status-text').textContent = `Verified! TN OTP (${generatedTnOtp}) sent via WhatsApp`;
-            statusEl.classList.remove('hidden');
-
+            document.getElementById('verify-status').classList.remove('hidden');
             document.getElementById('tn-otp-container').classList.remove('hidden');
 
             const msg = encodeURIComponent(
                 `Admin (${ADMIN_WHATSAPP}) -> Customer WhatsApp (${phone}): Your TN OTP is ${generatedTnOtp}. Enter this OTP to complete account creation.`
             );
             const waUrl = `https://wa.me/91${phone}?text=${msg}`;
-            const box = document.getElementById('whatsapp-dispatch-box');
             document.getElementById('whatsapp-dispatch-summary').textContent =
                 `Sent TN OTP ${generatedTnOtp} from Admin WhatsApp (${ADMIN_WHATSAPP}) to Customer WhatsApp (${phone}).`;
             document.getElementById('whatsapp-open-link').href = waUrl;
-            box.classList.remove('hidden');
+            document.getElementById('whatsapp-dispatch-box').classList.remove('hidden');
 
             window.open(waUrl, '_blank', 'noopener,noreferrer');
             showToast(`TN OTP ${generatedTnOtp} sent to WhatsApp`, 'success');
@@ -730,7 +790,6 @@
             document.getElementById('reg-tn-otp').value = generatedTnOtp;
         }
 
-        // Final Submit Account validation & summary display
         function handleRegister(e) {
             e.preventDefault();
             const name = document.getElementById('reg-name').value.trim();
@@ -761,22 +820,19 @@
             };
             state.users.push(newUser);
 
-            if (accountType === 'Delivery Boy') {
-                const exists = state.deliveryBoys.some(d => d.phone === phone);
-                if (!exists) {
-                    state.deliveryBoys.push({
-                        id: `TND-9441-${Math.floor(100 + Math.random() * 900)}`,
-                        name,
-                        phone,
-                        zone: 'Registered via App',
-                        status: 'Active',
-                        eligibleForCreation: true
-                    });
-                }
+            if (accountType === 'Delivery Boy' && !state.deliveryBoys.some(d => d.phone === phone)) {
+                state.deliveryBoys.push({
+                    id: `TND-9441-${Math.floor(100 + Math.random() * 900)}`,
+                    name,
+                    phone,
+                    zone: 'Registered via App',
+                    status: 'Active',
+                    active: true,
+                    eligibleForCreation: true
+                });
             }
             saveState();
 
-            const summary = document.getElementById('reg-details-summary');
             document.getElementById('reg-summary-rows').innerHTML = `
                 <div>Name: ${escapeHtml(name)}</div>
                 <div>Account Type: ${escapeHtml(accountType)}</div>
@@ -786,15 +842,214 @@
                 <div>Password: ${escapeHtml(password)}</div>
                 <div>TN OTP Verified: ${escapeHtml(enteredOtp)}</div>
             `;
-            summary.classList.remove('hidden');
+            document.getElementById('reg-details-summary').classList.remove('hidden');
             showToast('Account submitted & verified!', 'success');
         }
 
-        // Login handler supporting SP Admin, Admin Office, Delivery Boy, and Customer
+        // Block login if SP Admin is OFF or deleted
+        function canRoleLogin(role, phone, password) {
+            if (role === 'sp_admin') {
+                const sp = state.spAdmins.find(a => a.phone === phone);
+                if (!sp || !sp.active) return { ok: false, reason: 'SP Admin account is OFF or deleted.' };
+            }
+            return { ok: true };
+        }
+
+        // SP Admin ON / OFF / Delete (Admin Office only)
+        function toggleSpAdmin(id) {
+            const sp = state.spAdmins.find(a => a.id === id);
+            if (!sp) return;
+            sp.active = !sp.active;
+            saveState();
+            renderAdminLists();
+            showToast(`SP Admin ${sp.active ? 'ON' : 'OFF'}`, 'success');
+        }
+
+        function deleteSpAdmin(id) {
+            state.spAdmins = state.spAdmins.filter(a => a.id !== id);
+            saveState();
+            renderAdminLists();
+            showToast('SP Admin account deleted', 'success');
+        }
+
+        // TND card: separate Activate/Deactivate AND separate Delete
+        function toggleDeliveryBoyActive(id) {
+            const boy = state.deliveryBoys.find(d => d.id === id);
+            if (!boy) return;
+            boy.active = !boy.active;
+            boy.status = boy.active ? 'Active' : 'Deactivated';
+            saveState();
+            renderAdminLists();
+        }
+
+        function deleteTndOnly(id) {
+            state.deliveryBoys = state.deliveryBoys.filter(d => d.id !== id);
+            saveState();
+            renderAdminLists();
+            showToast('TND record deleted', 'success');
+        }
+
+        // Eligibility section Delete: removes TND automatically + moves same person to Deleted List
+        function deleteFromEligibility(id) {
+            const idx = state.deliveryBoys.findIndex(d => d.id === id);
+            if (idx === -1) return;
+            const [removed] = state.deliveryBoys.splice(idx, 1);
+            state.deletedDeliveryBoys.unshift({
+                ...removed,
+                status: 'Deleted',
+                deletedAt: new Date().toLocaleString()
+            });
+            saveState();
+            renderAdminLists();
+            showToast(`${removed.id} deleted & moved to Deleted List`, 'success');
+        }
+
+        function restoreDeletedRider(id) {
+            const idx = state.deletedDeliveryBoys.findIndex(d => d.id === id);
+            if (idx === -1) return;
+            const [restored] = state.deletedDeliveryBoys.splice(idx, 1);
+            delete restored.deletedAt;
+            state.deliveryBoys.push({
+                ...restored,
+                status: 'Active',
+                active: true
+            });
+            saveState();
+            renderAdminLists();
+            showToast(`${restored.id} restored to active TND list`, 'success');
+        }
+
+        // Normalize spoken or typed voice passcode for forgiving comparison
+        function normalizePasscode(str) {
+            return String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        function attemptVoiceLogin(spokenText) {
+            const target = normalizePasscode(state.voicePasscode || 'hello world');
+            const candidate = normalizePasscode(spokenText);
+            const transcriptBox = document.getElementById('voice-transcript-box');
+            const statusBadge = document.getElementById('voice-status-badge');
+
+            transcriptBox.classList.remove('hidden');
+            transcriptBox.textContent = `Heard: "${spokenText}"`;
+
+            if (!candidate || !candidate.includes(target)) {
+                statusBadge.textContent = 'No match';
+                statusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
+                showToast('Voice passcode did not match.', 'error');
+                return;
+            }
+
+            const targetRole = (selectedLoginRole === 'admin_office' || selectedLoginRole === 'sp_admin')
+                ? selectedLoginRole
+                : 'sp_admin';
+
+            const check = canRoleLogin(targetRole, '9441127084', '9441127084');
+            if (!check.ok) {
+                statusBadge.textContent = 'Blocked';
+                statusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
+                showToast(check.reason, 'error');
+                return;
+            }
+
+            statusBadge.textContent = 'Unlocked';
+            statusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+            currentSession = {
+                role: targetRole,
+                phone: '9441127084',
+                tn: targetRole === 'sp_admin' ? 'TN-9441-SP01' : 'TN-9441-OFF1'
+            };
+            document.getElementById('signout-banner').classList.add('hidden');
+            document.getElementById('voice-fallback-input').value = '';
+            showToast(`AI Voice Unlocked: ${targetRole === 'sp_admin' ? 'SP Admin' : 'Admin Office'}`, 'success');
+            renderAfterLogin();
+        }
+
+        function startAdminVoiceUnlock() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const statusBadge = document.getElementById('voice-status-badge');
+            const btnLabel = document.getElementById('ai-voice-btn-label');
+
+            if (!SpeechRecognition) {
+                statusBadge.textContent = 'Mic API unavailable';
+                statusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                showToast('Speech recognition not supported here. Use the fallback box below.', 'error');
+                document.getElementById('voice-fallback-input')?.focus();
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            statusBadge.textContent = 'Listening...';
+            statusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 animate-pulse';
+            btnLabel.textContent = 'Listening... Speak now';
+
+            recognition.onresult = (event) => {
+                const spoken = event.results?.[0]?.[0]?.transcript || '';
+                btnLabel.textContent = 'AI Voice Unlock (Admin)';
+                attemptVoiceLogin(spoken);
+            };
+
+            recognition.onerror = () => {
+                btnLabel.textContent = 'AI Voice Unlock (Admin)';
+                statusBadge.textContent = 'Mic error';
+                statusBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
+                showToast('Microphone unavailable. Use the fallback passcode box below.', 'error');
+            };
+
+            recognition.onend = () => {
+                btnLabel.textContent = 'AI Voice Unlock (Admin)';
+            };
+
+            try {
+                recognition.start();
+            } catch (err) {
+                btnLabel.textContent = 'AI Voice Unlock (Admin)';
+                showToast('Could not start microphone.', 'error');
+            }
+        }
+
+        function handleManualVoicePasscode(e) {
+            e.preventDefault();
+            const val = document.getElementById('voice-fallback-input').value.trim();
+            if (!val) return;
+            attemptVoiceLogin(val);
+        }
+
+        function updateVoicePasscode(e) {
+            e.preventDefault();
+            const next = document.getElementById('admin-voice-passcode-input').value.trim();
+            if (!next) {
+                showToast('Voice passcode cannot be empty.', 'error');
+                return;
+            }
+            state.voicePasscode = next;
+            saveState();
+            showToast('AI Voice Passcode updated!', 'success');
+        }
+
+        function toggleDeliveryEligibility(id) {
+            const boy = state.deliveryBoys.find(b => b.id === id);
+            if (!boy) return;
+            boy.eligibleForCreation = !boy.eligibleForCreation;
+            saveState();
+            renderAdminLists();
+            showToast(`${boy.id} permission: ${boy.eligibleForCreation ? 'ON' : 'OFF'}`, 'info');
+        }
+
         function handleLogin(e) {
             e.preventDefault();
             const phone = document.getElementById('login-phone').value.trim();
             const password = document.getElementById('login-password').value.trim();
+
+            const check = canRoleLogin(selectedLoginRole, phone, password);
+            if (!check.ok) {
+                showToast(check.reason, 'error');
+                return;
+            }
 
             const isDefaultCommand = (selectedLoginRole === 'sp_admin' || selectedLoginRole === 'admin_office')
                 && phone === '9441127084' && password === '9441127084';
@@ -826,8 +1081,8 @@
             document.getElementById('active-tn-display').textContent = currentSession.tn;
 
             const roleLabels = {
-                sp_admin: 'SP Admin (Controls Office & Riders)',
-                admin_office: 'Admin Office (Under SP Admin)',
+                sp_admin: 'SP Admin (Controls Riders)',
+                admin_office: 'Admin Office (Controls SP Admin)',
                 delivery: 'Delivery Boy (Under SP Admin)',
                 customer: 'Customer (Under Admin Office)'
             };
@@ -836,7 +1091,7 @@
             const isCommandRole = currentSession.role === 'sp_admin' || currentSession.role === 'admin_office';
             document.getElementById('admin-role-switcher').classList.toggle('hidden', !isCommandRole);
             document.getElementById('command-panel-badge').textContent =
-                currentSession.role === 'sp_admin' ? 'SP Admin Control Panel' : 'Admin Office Panel (Under SP Admin)';
+                currentSession.role === 'sp_admin' ? 'SP Admin Control Panel' : 'Admin Office Control Panel';
 
             if (isCommandRole) {
                 switchAdminWorkspace('admin');
@@ -879,30 +1134,38 @@
             hideAllWorkspaces();
             document.getElementById('auth-view').classList.remove('hidden');
             document.getElementById('signout-banner').classList.remove('hidden');
+            document.getElementById('login-phone').value = '';
+            document.getElementById('login-password').value = '';
             renderAuthHelpNumbers();
+        }
+
+        function updatePermissions() {
+            state.permissions.adminOfficeCreate = document.getElementById('perm-admin-office').checked;
+            state.permissions.spAdminCreate = document.getElementById('perm-sp-admin').checked;
+            saveState();
+            showToast('Delivery creation eligibility updated', 'success');
         }
 
         function createDeliveryBoy(e) {
             e.preventDefault();
+            if (currentSession?.role === 'admin_office' && !state.permissions.adminOfficeCreate) {
+                showToast('Admin Office creation permission is OFF.', 'error');
+                return;
+            }
+            if (currentSession?.role === 'sp_admin' && !state.permissions.spAdminCreate) {
+                showToast('SP Admin creation permission is OFF.', 'error');
+                return;
+            }
             const name = document.getElementById('tnd-name').value.trim();
             const phone = document.getElementById('tnd-phone').value.trim();
             const eligibleForCreation = document.getElementById('tnd-eligible').checked;
             const id = `TND-9441-${Math.floor(100 + Math.random() * 900)}`;
-            state.deliveryBoys.push({ id, name, phone, zone: 'Swiggy Zone', status: 'Active', eligibleForCreation });
+            state.deliveryBoys.push({ id, name, phone, zone: 'Swiggy Zone', status: 'Active', active: true, eligibleForCreation });
             saveState();
             e.target.reset();
             document.getElementById('tnd-eligible').checked = true;
             renderAdminLists();
             showToast(`Created ${id}`, 'success');
-        }
-
-        function toggleDeliveryEligibility(id) {
-            const boy = state.deliveryBoys.find(b => b.id === id);
-            if (!boy) return;
-            boy.eligibleForCreation = !boy.eligibleForCreation;
-            saveState();
-            renderAdminLists();
-            showToast(`${boy.id} permission: ${boy.eligibleForCreation ? 'Eligible' : 'Restricted'}`, 'info');
         }
 
         function addAdminOfficeHelpNumber(e) {
@@ -921,7 +1184,7 @@
             e.preventDefault();
             const boyRecord = state.deliveryBoys.find(b => b.phone === currentSession?.phone);
             if (currentSession?.role === 'delivery' && boyRecord && boyRecord.eligibleForCreation === false) {
-                showToast('Delivery creation permission is currently disabled by SP Admin / Admin Office.', 'error');
+                showToast('Delivery creation permission is currently OFF.', 'error');
                 return;
             }
             const itemType = document.getElementById(itemId).value;
@@ -988,30 +1251,95 @@
         }
 
         function renderAdminLists() {
+            document.getElementById('perm-admin-office').checked = !!state.permissions.adminOfficeCreate;
+            document.getElementById('perm-sp-admin').checked = !!state.permissions.spAdminCreate;
+            const voiceInput = document.getElementById('admin-voice-passcode-input');
+            if (voiceInput) voiceInput.value = state.voicePasscode || 'hello world';
+
+            // 1) SP Admin controls
+            const isAdminOffice = currentSession?.role === 'admin_office';
+            document.getElementById('sp-admin-accounts-list').innerHTML = state.spAdmins.length
+                ? state.spAdmins.map(sp => `
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-sm text-slate-900">${escapeHtml(sp.name)} <span class="font-mono text-xs text-slate-500">(${escapeHtml(sp.phone)})</span></div>
+                            <div class="text-xs font-semibold ${sp.active ? 'text-emerald-700' : 'text-red-600'}">Status: ${sp.active ? 'ON' : 'OFF'}</div>
+                        </div>
+                        ${isAdminOffice ? `
+                            <div class="flex gap-2">
+                                <button onclick="toggleSpAdmin('${sp.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${sp.active ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white'}">
+                                    ${sp.active ? 'Turn OFF' : 'Turn ON'}
+                                </button>
+                                <button onclick="deleteSpAdmin('${sp.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white">Delete</button>
+                            </div>
+                        ` : `<span class="text-xs text-slate-400">Admin Office only</span>`}
+                    </div>
+                `).join('')
+                : `<div class="text-xs text-slate-400">All SP Admin accounts have been deleted.</div>`;
+
+            // 2) TND cards (Activate/Deactivate + separate Delete)
             document.getElementById('tnd-list').innerHTML = state.deliveryBoys.map(d => `
-                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between">
-                    <div>
-                        <div class="font-mono text-xs font-bold text-orange-600">${escapeHtml(d.id)} • Swiggy Partner</div>
-                        <div class="font-bold text-slate-800 text-sm">${escapeHtml(d.name)}</div>
-                        <div class="text-xs text-slate-500">${escapeHtml(d.phone)} • ${escapeHtml(d.zone || 'Active')}</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="font-mono text-xs font-bold text-orange-600">${escapeHtml(d.id)} • Swiggy Partner</div>
+                            <div class="font-bold text-slate-800 text-sm">${escapeHtml(d.name)}</div>
+                            <div class="text-xs text-slate-500">${escapeHtml(d.phone)} • ${escapeHtml(d.zone || 'Active')}</div>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full ${d.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">
+                            ${d.active ? 'Active' : 'Deactivated'}
+                        </span>
                     </div>
-                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">${escapeHtml(d.status)}</span>
+                    <div class="flex gap-2 pt-1 border-t border-slate-200">
+                        <button onclick="toggleDeliveryBoyActive('${d.id}')" class="flex-1 py-1.5 rounded-lg text-xs font-bold ${d.active ? 'bg-slate-700 text-white' : 'bg-emerald-600 text-white'}">
+                            ${d.active ? 'Deactivate' : 'Activate'}
+                        </button>
+                        <button onclick="deleteTndOnly('${d.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white">
+                            Delete TND
+                        </button>
+                    </div>
                 </div>
             `).join('');
 
+            // 3) Eligibility & Creation Permissions (Delete auto-deletes TND + logs in Deleted List)
             document.getElementById('eligibility-list').innerHTML = state.deliveryBoys.map(d => `
-                <div class="p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-sm">
                         <span class="font-mono text-xs font-bold text-blue-900">${escapeHtml(d.id)}</span>
-                        <span class="font-bold text-sm text-slate-800 ml-2">${escapeHtml(d.name)}</span>
-                        <span class="text-xs text-slate-500 ml-2">(${escapeHtml(d.phone)})</span>
+                        <strong class="ml-1">${escapeHtml(d.name)}</strong>
+                        <span class="text-xs text-slate-500">(${escapeHtml(d.phone)})</span>
                     </div>
-                    <button onclick="toggleDeliveryEligibility('${d.id}')" class="text-xs font-bold px-3 py-1.5 rounded-lg transition ${d.eligibleForCreation !== false ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
-                        ${d.eligibleForCreation !== false ? 'Eligible: Delivery Creation ON' : 'Eligible: Delivery Creation OFF'}
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleDeliveryEligibility('${d.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg ${d.eligibleForCreation !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">
+                            ${d.eligibleForCreation !== false ? 'Eligible: Delivery Creation ON' : 'Eligible: Delivery Creation OFF'}
+                        </button>
+                        <button onclick="deleteFromEligibility('${d.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white">
+                            Delete
+                        </button>
+                    </div>
                 </div>
             `).join('');
 
+            // 4) Deleted Delivery Boys List
+            document.getElementById('deleted-riders-list').innerHTML = state.deletedDeliveryBoys.length
+                ? state.deletedDeliveryBoys.map(d => `
+                    <div class="p-3 rounded-xl border border-red-200 bg-red-50 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-xs font-bold text-red-700">${escapeHtml(d.id)}</span>
+                            <strong class="ml-1 text-slate-900">${escapeHtml(d.name)}</strong>
+                            <span class="text-xs text-slate-600">(${escapeHtml(d.phone)})</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-red-700 font-mono">Deleted: ${escapeHtml(d.deletedAt || '')}</span>
+                            <button onclick="restoreDeletedRider('${d.id}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
+                                Restore
+                            </button>
+                        </div>
+                    </div>
+                `).join('')
+                : `<div class="text-slate-400">No deleted delivery boys yet.</div>`;
+
+            // 5) Help numbers
             document.getElementById('admin-help-numbers-list').innerHTML = state.adminOfficeHelpNumbers.map(h => `
                 <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/60">
                     <div class="text-xs font-bold text-emerald-900">${escapeHtml(h.label)}</div>
@@ -1020,6 +1348,7 @@
                 </div>
             `).join('');
 
+            // 6) Pick & Drop Registrations
             const regBox = document.getElementById('registrations-list');
             regBox.innerHTML = state.pickDropRegistrations.length
                 ? state.pickDropRegistrations.map(r => `
@@ -1034,6 +1363,7 @@
                 `).join('')
                 : '<p class="text-xs text-slate-400">No Pick &amp; Drop registrations yet.</p>';
 
+            // 7) Complaints
             document.getElementById('complaints-list').innerHTML = state.complaints.map(c => `
                 <div class="p-3 rounded-lg bg-red-50/60 border border-red-100 flex justify-between gap-2">
                     <span>${escapeHtml(c.text)}</span>
