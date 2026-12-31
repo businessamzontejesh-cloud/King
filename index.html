@@ -20,11 +20,7 @@
       --success: #15803d;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
@@ -33,7 +29,6 @@
       min-height: 100vh;
     }
 
-    /* 1. Top Center Alert Banner with Speaker */
     .top-alert-bar {
       background: var(--danger);
       color: #fff;
@@ -78,11 +73,8 @@
       transition: background 0.15s ease;
     }
 
-    .speaker-btn:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
+    .speaker-btn:hover { background: rgba(255, 255, 255, 0.3); }
 
-    /* 2. Top Navy Header */
     .header {
       background: var(--navy);
       color: #fff;
@@ -123,19 +115,9 @@
       overflow: hidden;
     }
 
-    .photo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .dash-top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .dash-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .photo-top-btn {
       background: rgba(255, 255, 255, 0.14);
@@ -148,18 +130,9 @@
       cursor: pointer;
     }
 
-    .photo-top-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .photo-top-btn.danger {
-      background: rgba(220, 38, 38, 0.85);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .photo-top-btn.danger:hover {
-      background: #dc2626;
-    }
+    .photo-top-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .photo-top-btn.danger { background: rgba(220, 38, 38, 0.85); border-color: rgba(255, 255, 255, 0.25); }
+    .photo-top-btn.danger:hover { background: #dc2626; }
 
     .photo-control-box {
       background: #eff6ff;
@@ -194,22 +167,9 @@
       flex-shrink: 0;
     }
 
-    .photo-preview-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badge-label {
-      font-size: 11px;
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-
-    .brand-center {
-      text-align: center;
-    }
+    .photo-preview-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-label { font-size: 11px; color: #cbd5e1; white-space: nowrap; }
+    .brand-center { text-align: center; }
 
     .ntk-ring {
       width: 74px;
@@ -243,26 +203,9 @@
       justify-content: center;
     }
 
-    .brand-title {
-      font-size: clamp(20px, 3vw, 30px);
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-
-    .brand-tagline {
-      margin-top: 6px;
-      font-size: 13px;
-      color: #f6d37a;
-    }
-
-    .header-actions {
-      justify-self: end;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 175px;
-    }
+    .brand-title { font-size: clamp(20px, 3vw, 30px); font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; }
+    .brand-tagline { margin-top: 6px; font-size: 13px; color: #f6d37a; }
+    .header-actions { justify-self: end; display: flex; flex-direction: column; gap: 8px; min-width: 175px; }
 
     .helpline-card {
       background: rgba(255, 255, 255, 0.08);
@@ -274,13 +217,8 @@
       line-height: 1.35;
     }
 
-    .helpline-card strong {
-      display: block;
-      font-size: 13px;
-      color: #fff;
-    }
+    .helpline-card strong { display: block; font-size: 13px; color: #fff; }
 
-    /* 3. Amber Ticker Bar */
     .ticker {
       background: var(--amber);
       color: var(--navy);
@@ -295,20 +233,8 @@
       text-align: center;
     }
 
-    .ticker-pill {
-      background: var(--navy);
-      color: #fff;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-    }
-
-    /* 4. Main Container */
-    .wrap {
-      max-width: 780px;
-      margin: 26px auto 48px;
-      padding: 0 14px;
-    }
+    .ticker-pill { background: var(--navy); color: #fff; padding: 2px 9px; border-radius: 999px; font-size: 11px; }
+    .wrap { max-width: 780px; margin: 26px auto 48px; padding: 0 14px; }
 
     .info-strip {
       background: var(--card);
@@ -324,11 +250,9 @@
       margin-bottom: 18px;
     }
 
-    .info-strip strong {
-      color: var(--navy);
-    }
+    .info-strip strong { color: var(--navy); }
+    .sync-badge { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
 
-    /* 5. Auth Card & Dashboard Card */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -338,11 +262,7 @@
       margin-bottom: 20px;
     }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--border);
-    }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
 
     .tab {
       padding: 15px;
@@ -356,44 +276,12 @@
       transition: all 0.15s ease;
     }
 
-    .tab.active {
-      background: #fff;
-      color: var(--navy);
-      border-bottom-color: var(--navy);
-    }
-
-    .form-body {
-      padding: 28px 30px 32px;
-    }
-
-    .form-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .form-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .role-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .roles {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
-    }
+    .tab.active { background: #fff; color: var(--navy); border-bottom-color: var(--navy); }
+    .form-body { padding: 28px 30px 32px; }
+    .form-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .role-label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+    .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
 
     .role-btn {
       border: 1.5px solid var(--border);
@@ -411,41 +299,13 @@
       transition: all 0.15s ease;
     }
 
-    .role-btn.active {
-      border-color: var(--navy);
-      background: #f0f4fa;
-      color: var(--navy);
-    }
+    .role-btn.active { border-color: var(--navy); background: #f0f4fa; color: var(--navy); }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap span { position: absolute; left: 12px; color: var(--muted); font-size: 14px; pointer-events: none; }
 
-    .field {
-      margin-bottom: 16px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-wrap span {
-      position: absolute;
-      left: 12px;
-      color: var(--muted);
-      font-size: 14px;
-      pointer-events: none;
-    }
-
-    .input-wrap input,
-    .input-wrap select,
-    .field textarea {
+    .input-wrap input, .input-wrap select, .field textarea {
       width: 100%;
       padding: 11px 12px 11px 36px;
       border: 1px solid var(--border);
@@ -456,25 +316,13 @@
       font-family: inherit;
     }
 
-    .field textarea {
-      padding: 11px 12px;
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    .input-wrap input:focus,
-    .input-wrap select:focus,
-    .field textarea:focus {
+    .field textarea { padding: 11px 12px; min-height: 76px; resize: vertical; }
+    .input-wrap input:focus, .input-wrap select:focus, .field textarea:focus {
       border-color: var(--navy);
       box-shadow: 0 0 0 3px rgba(12, 31, 61, 0.08);
     }
 
-    .inline-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: center;
-    }
+    .inline-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
 
     .sms-btn {
       padding: 11px 14px;
@@ -489,9 +337,7 @@
       transition: background 0.15s ease;
     }
 
-    .sms-btn:hover {
-      background: var(--amber-hover);
-    }
+    .sms-btn:hover { background: var(--amber-hover); }
 
     .submit-btn {
       width: 100%;
@@ -507,78 +353,18 @@
       transition: background 0.15s ease;
     }
 
-    .submit-btn:hover {
-      background: var(--navy-2);
-    }
+    .submit-btn:hover { background: var(--navy-2); }
 
-    .cred-box {
-      margin-top: 16px;
-      padding: 16px;
-      border: 2px solid var(--success);
-      background: #f0fdf4;
-      border-radius: 10px;
-    }
+    .cred-box { margin-top: 16px; padding: 16px; border: 2px solid var(--success); background: #f0fdf4; border-radius: 10px; }
+    .cred-box h3 { color: #166534; font-size: 15px; margin-bottom: 10px; }
+    .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .cred-item { background: #fff; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+    .cred-item small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
+    .sms-preview { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 12.5px; }
 
-    .cred-box h3 {
-      color: #166534;
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-
-    .cred-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .cred-item {
-      background: #fff;
-      border: 1px solid #bbf7d0;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-
-    .cred-item small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      margin-bottom: 2px;
-    }
-
-    .sms-preview {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      font-size: 12.5px;
-    }
-
-    /* Voice Unlock Section */
-    .voice-box {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .voice-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .voice-status {
-      color: var(--success);
-      background: #dcfce7;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .voice-box { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .voice-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .voice-status { color: var(--success); background: #dcfce7; padding: 2px 8px; border-radius: 999px; }
 
     .voice-btn {
       width: 100%;
@@ -593,42 +379,12 @@
       margin-bottom: 10px;
     }
 
-    .fallback-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
+    .fallback-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .fallback-row input { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; }
+    .fallback-row button { padding: 10px 18px; border: none; border-radius: 8px; background: var(--navy); color: #fff; font-weight: 700; cursor: pointer; }
+    .msg { margin-top: 12px; font-size: 13px; color: var(--navy); min-height: 18px; font-weight: 600; }
+    .hidden { display: none !important; }
 
-    .fallback-row input {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13.5px;
-    }
-
-    .fallback-row button {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 8px;
-      background: var(--navy);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .msg {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--navy);
-      min-height: 18px;
-      font-weight: 600;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* 6. Opened Account Dashboard */
     .dash-top {
       background: var(--navy);
       color: #fff;
@@ -640,16 +396,8 @@
       flex-wrap: wrap;
     }
 
-    .dash-top h2 {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .dash-top p {
-      font-size: 12px;
-      color: #f6d37a;
-      margin-top: 2px;
-    }
+    .dash-top h2 { font-size: 17px; font-weight: 800; }
+    .dash-top p { font-size: 12px; color: #f6d37a; margin-top: 2px; }
 
     .logout-btn {
       background: var(--amber);
@@ -675,53 +423,12 @@
       margin-bottom: 20px;
     }
 
-    .pill-granted {
-      background: #dcfce7;
-      color: #166534;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .pill-locked {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .section-box {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-      margin-top: 20px;
-    }
-
-    .alert-control-box {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-
-    .voice-control-box {
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-
-    .tn-control-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
+    .pill-granted { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill-locked { background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .section-box { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; }
+    .alert-control-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+    .voice-control-box { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+    .tn-control-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
 
     .tn-badge {
       display: inline-block;
@@ -734,22 +441,8 @@
       letter-spacing: 0.5px;
     }
 
-    .btn-secondary {
-      background: var(--amber);
-      color: var(--navy);
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-list {
-      margin-top: 14px;
-      display: grid;
-      gap: 8px;
-    }
+    .btn-secondary { background: var(--amber); color: var(--navy); border: none; border-radius: 8px; padding: 9px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .admin-list { margin-top: 14px; display: grid; gap: 8px; }
 
     .admin-item {
       border: 1px solid var(--border);
@@ -763,81 +456,21 @@
       background: #fafbfd;
     }
 
-    .non-admin-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-
-    /* Role Dashboards (SP Admin, Delivery Boy, Customer) */
-    .role-dash-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .stat-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .stat-card .stat-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .stat-card .stat-label {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .order-card {
-      background: #fafbfd;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .order-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .status-pill {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
+    .non-admin-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-size: 13.5px; line-height: 1.5; }
+    .role-dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .stat-card .stat-num { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .stat-card .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .order-card { background: #fafbfd; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .status-pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
 
     .status-pending { background: #fef3c7; color: #92400e; }
     .status-picked { background: #e0f2fe; color: #075985; }
     .status-out { background: #ede9fe; color: #5b21b6; }
     .status-delivered { background: #dcfce7; color: #166534; }
 
-    .order-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      align-items: center;
-    }
+    .order-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 
     .mini-btn {
       padding: 6px 10px;
@@ -886,45 +519,24 @@
       margin-bottom: 16px;
     }
 
-    /* 7. Responsive CSS */
     @media (max-width: 720px) {
-      .header-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .badge-box,
-      .header-actions {
-        justify-self: center;
-      }
-      .roles {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .role-dash-grid {
-        grid-template-columns: 1fr;
-      }
-      .cred-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-body {
-        padding: 20px;
-      }
-      .inline-row {
-        grid-template-columns: 1fr;
-      }
+      .header-inner { grid-template-columns: 1fr; text-align: center; }
+      .badge-box, .header-actions { justify-self: center; }
+      .roles { grid-template-columns: repeat(2, 1fr); }
+      .role-dash-grid { grid-template-columns: 1fr; }
+      .cred-grid { grid-template-columns: 1fr; }
+      .form-body { padding: 20px; }
+      .inline-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- TOP CENTER ALERT MESSAGE WITH SPEAKER (VISIBLE TO ALL ROLES) -->
   <div class="top-alert-bar" role="alert">
     <span class="top-alert-badge">Alert</span>
     <span id="topAlertText">Welcome to Nanepalli Tejesh Kumar Command Portal • Helpline: 9441127084</span>
-    <button class="speaker-btn" id="speakAlertBtn" type="button" title="Play Alert Voice">
-      🔊 Speak
-    </button>
+    <button class="speaker-btn" id="speakAlertBtn" type="button" title="Play Alert Voice">🔊 Speak</button>
   </div>
 
-  <!-- HEADER -->
   <header class="header">
     <div class="header-inner">
       <div class="badge-box">
@@ -947,20 +559,17 @@
     </div>
   </header>
 
-  <!-- AMBER TICKER BAR -->
   <div class="ticker">
     <span class="ticker-pill">🔊 Voice</span>
     <span>to my world • My duty is your responsibility • old age Sweety • Admin &amp; SP Admin Command Portal • 9441127084</span>
   </div>
 
-  <!-- MAIN CONTAINER -->
   <main class="wrap">
     <div class="info-strip">
-      <span>📞 <strong>CUSTOMER HELP NUMBERS (ADMIN &amp; SP ADMIN)</strong></span>
-      <span>Primary: <strong>9441127084</strong></span>
+      <span>📞 <strong>CUSTOMER HELP NUMBERS: 9441127084</strong></span>
+      <span class="sync-badge" id="cloudSyncStatus">☁️ Connecting Live Cloud...</span>
     </div>
 
-    <!-- AUTH CARD -->
     <section class="card" id="authCard">
       <div class="tabs" role="tablist">
         <button class="tab active" id="tabLogin" type="button" role="tab" aria-selected="true">🔒 Login</button>
@@ -971,7 +580,6 @@
         <h2 class="form-title" id="formTitle">Portal Login (4-Role Hierarchy)</h2>
         <p class="form-sub" id="formSub">Admin Office → SP Admin → Delivery Boy • Customer under Admin Office.</p>
 
-        <!-- LOGIN FORM -->
         <form id="loginForm">
           <div class="role-label" id="roleLabelText">Select Login Role</div>
           <div class="roles" id="roleGroup">
@@ -1000,31 +608,21 @@
           <button class="submit-btn" id="loginSubmitBtn" type="submit">→] Sign In</button>
         </form>
 
-        <!-- CREATE ACCOUNT FORM -->
         <form id="registerForm" class="hidden">
           <div class="field">
             <label for="regName">1) Name of Person</label>
-            <div class="input-wrap">
-              <span>👤</span>
-              <input id="regName" type="text" placeholder="Enter Full Name" required />
-            </div>
+            <div class="input-wrap"><span>👤</span><input id="regName" type="text" placeholder="Enter Full Name" required /></div>
           </div>
 
           <div class="field">
             <label for="regUsername">2) Username</label>
-            <div class="input-wrap">
-              <span>@</span>
-              <input id="regUsername" type="text" placeholder="Choose Username" required />
-            </div>
+            <div class="input-wrap"><span>@</span><input id="regUsername" type="text" placeholder="Choose Username" required /></div>
           </div>
 
           <div class="field">
             <label for="regPhone">3) Phone Number (SMS Verification Required)</label>
             <div class="inline-row">
-              <div class="input-wrap">
-                <span>📱</span>
-                <input id="regPhone" type="tel" maxlength="10" placeholder="Enter 10-digit Phone Number" required />
-              </div>
+              <div class="input-wrap"><span>📱</span><input id="regPhone" type="tel" maxlength="10" placeholder="Enter 10-digit Phone Number" required /></div>
               <button class="sms-btn" id="sendSmsBtn" type="button">Send SMS OTP</button>
             </div>
             <div id="smsPreview" class="sms-preview hidden"></div>
@@ -1033,50 +631,30 @@
           <div class="field" id="otpField">
             <label for="regOtp">Enter SMS OTP Code</label>
             <div class="inline-row">
-              <div class="input-wrap">
-                <span>💬</span>
-                <input id="regOtp" type="text" maxlength="6" placeholder="6-digit OTP from SMS" />
-              </div>
+              <div class="input-wrap"><span>💬</span><input id="regOtp" type="text" maxlength="6" placeholder="6-digit OTP from SMS" /></div>
               <button class="sms-btn" id="verifyOtpBtn" type="button">Verify OTP</button>
             </div>
           </div>
 
           <div class="field">
             <label for="regPassword">4) Password</label>
-            <div class="input-wrap">
-              <span>🔑</span>
-              <input id="regPassword" type="password" placeholder="Create Password" required />
-            </div>
+            <div class="input-wrap"><span>🔑</span><input id="regPassword" type="password" placeholder="Create Password" required /></div>
           </div>
 
           <button class="submit-btn" type="submit">Create Account &amp; Show Credentials</button>
         </form>
 
-        <!-- DISPLAY CREATED USERNAME & PASSWORD -->
         <div id="createdCredBox" class="cred-box hidden">
-          <h3>✅ Account Created Successfully!</h3>
+          <h3>✅ Account Created &amp; Synced to Cloud!</h3>
           <div class="cred-grid">
-            <div class="cred-item">
-              <small>Name / Role</small>
-              <strong id="showNameRole">-</strong>
-            </div>
-            <div class="cred-item">
-              <small>Verified Phone</small>
-              <strong id="showPhone">-</strong>
-            </div>
-            <div class="cred-item">
-              <small>Username</small>
-              <strong id="showUsername">-</strong>
-            </div>
-            <div class="cred-item">
-              <small>Password</small>
-              <strong id="showPassword">-</strong>
-            </div>
+            <div class="cred-item"><small>Name / Role</small><strong id="showNameRole">-</strong></div>
+            <div class="cred-item"><small>Verified Phone</small><strong id="showPhone">-</strong></div>
+            <div class="cred-item"><small>Username</small><strong id="showUsername">-</strong></div>
+            <div class="cred-item"><small>Password</small><strong id="showPassword">-</strong></div>
           </div>
           <button class="btn-secondary" id="goToLoginBtn" type="button">Proceed to Sign In</button>
         </div>
 
-        <!-- AI VOICE UNLOCK SECTION -->
         <div class="voice-box" id="voiceBox">
           <div class="voice-head">
             <span>⚡ AI VOICE UNLOCK (ADMIN)</span>
@@ -1092,7 +670,6 @@
       </div>
     </section>
 
-    <!-- OPENED ACCOUNT DASHBOARD -->
     <section class="card hidden" id="accountDashboard">
       <div class="dash-top">
         <div>
@@ -1111,118 +688,78 @@
       <input type="file" id="adminPhotoFileInput" accept="image/*" class="hidden" />
 
       <div class="form-body">
-        <!-- ADMIN OFFICE ONLY: ADMIN PHOTO CONTROL (2×2 cm) -->
         <div class="photo-control-box hidden" id="adminPhotoControlBox">
-          <div class="role-label" style="color:var(--navy); margin-bottom:4px;">
-            🖼️ Admin: Tejesh (2×2 cm) Photo Control (Admin Office Only)
-          </div>
-          <p style="font-size:12.5px; color:var(--muted);">
-            Upload, change, or remove the 2×2 cm Admin photo shown in the top-left header.
-          </p>
+          <div class="role-label" style="color:var(--navy); margin-bottom:4px;">🖼️ Admin: Tejesh (2×2 cm) Photo Control</div>
+          <p style="font-size:12.5px; color:var(--muted);">Upload, change, or remove the 2×2 cm Admin photo across all devices.</p>
           <div class="photo-preview-row">
             <div class="photo-preview-slot" id="dashPhotoPreview">Tejesh<br />2x2cm</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button class="submit-btn" id="cardUploadPhotoBtn" type="button" style="width:auto; padding:10px 16px; margin:0;">
-                Upload / Change Photo
-              </button>
-              <button class="btn-secondary" id="cardRemovePhotoBtn" type="button" style="background:#dc2626; color:#fff;">
-                Remove Photo
-              </button>
+              <button class="submit-btn" id="cardUploadPhotoBtn" type="button" style="width:auto; padding:10px 16px; margin:0;">Upload / Change Photo</button>
+              <button class="btn-secondary" id="cardRemovePhotoBtn" type="button" style="background:#dc2626; color:#fff;">Remove Photo</button>
             </div>
           </div>
           <div id="adminPhotoMsg" style="font-size:12.5px; font-weight:700; color:var(--navy); margin-top:10px;"></div>
         </div>
 
-        <!-- ADMIN OFFICE ONLY: TOP ALERT MESSAGE CONTROL -->
         <div class="alert-control-box hidden" id="adminAlertControlBox">
-          <div class="role-label" style="color:#991b1b; margin-bottom:6px;">
-            📢 Top Alert Message Control (Admin Office Only)
-          </div>
+          <div class="role-label" style="color:#991b1b; margin-bottom:6px;">📢 Top Alert Message Control (Live Sync to All Phones)</div>
           <div class="field" style="margin-bottom:10px;">
             <label for="alertMessageInput">Update Top Center Alert Message (Voice Announcement)</label>
             <textarea id="alertMessageInput" placeholder="Type alert message for Admin, SP Admin, Delivery Boy & Customer..."></textarea>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="submit-btn" id="updateAlertBtn" type="button" style="width:auto; padding:10px 18px; margin:0; background:#991b1b;">
-              Update Alert Message
-            </button>
-            <button class="btn-secondary" id="testVoiceAlertBtn" type="button">
-              🔊 Test My Voice Alert
-            </button>
+            <button class="submit-btn" id="updateAlertBtn" type="button" style="width:auto; padding:10px 18px; margin:0; background:#991b1b;">Update Live Alert</button>
+            <button class="btn-secondary" id="testVoiceAlertBtn" type="button">🔊 Test My Voice Alert</button>
           </div>
         </div>
 
-        <!-- ADMIN OFFICE ONLY: AI VOICE UNLOCK PASSCODE CONTROL -->
         <div class="voice-control-box hidden" id="adminVoiceControlBox">
-          <div class="role-label" style="color:var(--accent-purple); margin-bottom:6px;">
-            🔐 AI Voice Unlock Passcode Control (Admin Office Only)
-          </div>
+          <div class="role-label" style="color:var(--accent-purple); margin-bottom:6px;">🔐 AI Voice Unlock Passcode Control</div>
           <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
-            Current Passcode Status: <strong id="currentVoicePassStatus" style="color:var(--success);">Active (Custom/Default Ready)</strong>
+            Current Passcode Status: <strong id="currentVoicePassStatus" style="color:var(--success);">Active</strong>
           </p>
           <div class="field" style="margin-bottom:10px;">
             <label for="newVoicePassInput">New AI Voice Unlock Passcode</label>
-            <div class="input-wrap">
-              <span>🔑</span>
-              <input id="newVoicePassInput" type="password" placeholder="Enter new AI voice unlock passcode" />
-            </div>
+            <div class="input-wrap"><span>🔑</span><input id="newVoicePassInput" type="password" placeholder="Enter new AI voice unlock passcode" /></div>
           </div>
           <div class="field" style="margin-bottom:12px;">
             <label for="confirmVoicePassInput">Confirm New AI Voice Unlock Passcode</label>
-            <div class="input-wrap">
-              <span>✅</span>
-              <input id="confirmVoicePassInput" type="password" placeholder="Confirm new AI voice unlock passcode" />
-            </div>
+            <div class="input-wrap"><span>✅</span><input id="confirmVoicePassInput" type="password" placeholder="Confirm new AI voice unlock passcode" /></div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button class="submit-btn" id="updateVoicePassBtn" type="button" style="width:auto; padding:10px 18px; margin:0; background:linear-gradient(90deg, var(--accent-purple), var(--navy));">
-              Update AI Voice Passcode
-            </button>
+            <button class="submit-btn" id="updateVoicePassBtn" type="button" style="width:auto; padding:10px 18px; margin:0; background:linear-gradient(90deg, var(--accent-purple), var(--navy));">Update AI Voice Passcode</button>
             <span id="voicePassMsg" style="font-size:12.5px; font-weight:700; color:var(--navy);"></span>
           </div>
         </div>
 
-        <!-- ADMIN OFFICE ONLY: TN ACCOUNT NUMBER ALLOCATION (SELF) -->
         <div class="tn-control-box hidden" id="adminTnControlBox">
-          <div class="role-label" style="color:#166534; margin-bottom:6px;">
-            🆔 TN Account Number Allocation (Self) — Admin Office Only
-          </div>
+          <div class="role-label" style="color:#166534; margin-bottom:6px;">🆔 TN Account Number Allocation (Self)</div>
           <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
             Current Allocated TN Account: <span class="tn-badge" id="currentAdminTnDisplay">TN-9441-OFF1</span>
           </p>
           <div class="field" style="margin-bottom:10px;">
             <label for="adminTnInput">Self-Allocate / Edit Your TN Account Number</label>
-            <div class="input-wrap">
-              <span>#</span>
-              <input id="adminTnInput" type="text" placeholder="e.g. TN-9441-OFF1" />
-            </div>
+            <div class="input-wrap"><span>#</span><input id="adminTnInput" type="text" placeholder="e.g. TN-9441-OFF1" /></div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button class="submit-btn" id="saveAdminTnBtn" type="button" style="width:auto; padding:10px 18px; margin:0; background:#15803d;">
-              Save / Allocate TN Number
-            </button>
-            <button class="btn-secondary" id="copyAdminTnBtn" type="button">
-              📋 Copy TN Number
-            </button>
+            <button class="submit-btn" id="saveAdminTnBtn" type="button" style="width:auto; padding:10px 18px; margin:0; background:#15803d;">Save / Allocate TN Number</button>
+            <button class="btn-secondary" id="copyAdminTnBtn" type="button">📋 Copy TN Number</button>
             <span id="adminTnMsg" style="font-size:12.5px; font-weight:700; color:var(--navy);"></span>
           </div>
         </div>
 
-        <!-- ADMIN OFFICE ONLY: ADMIN CREATION PERMISSION -->
         <div id="adminOnlyManagement" class="hidden">
           <div class="perm-banner">
             <div>
               <div class="role-label" style="margin-bottom:4px;">Admin Creation Account Permission</div>
               <span id="permBadge" class="pill-locked">Pending Admin Approval</span>
             </div>
-            <button class="btn-secondary" id="grantPermBtn" type="button">
-              Grant Admin Creation Permission
-            </button>
+            <button class="btn-secondary" id="grantPermBtn" type="button">Grant Admin Creation Permission</button>
           </div>
 
           <form id="createAdminForm">
             <h3 class="form-title" style="font-size:17px;">Create SP Admin &amp; Delivery Boy Accounts</h3>
-            <p class="form-sub">Allocate a new SP Admin or Delivery Boy account under your Admin Office TN Number.</p>
+            <p class="form-sub">Accounts sync immediately to Cloud for all devices.</p>
 
             <div class="field">
               <label for="newAdminRole">Select Role</label>
@@ -1238,74 +775,51 @@
 
             <div class="field">
               <label for="newAdminName">Full Name</label>
-              <div class="input-wrap">
-                <span>👤</span>
-                <input id="newAdminName" type="text" placeholder="Enter Person Name" required />
-              </div>
+              <div class="input-wrap"><span>👤</span><input id="newAdminName" type="text" placeholder="Enter Person Name" required /></div>
             </div>
 
             <div class="field">
-              <label for="newAdminAccount">Account / TN Number (Auto-linked or Custom)</label>
-              <div class="input-wrap">
-                <span>#</span>
-                <input id="newAdminAccount" type="text" placeholder="e.g. TN-9441-SP1" required />
-              </div>
+              <label for="newAdminAccount">Account / TN Number</label>
+              <div class="input-wrap"><span>#</span><input id="newAdminAccount" type="text" placeholder="e.g. TN-9441-SP1" required /></div>
             </div>
 
             <div class="field">
               <label for="newAdminUser">Username / Mobile Number</label>
-              <div class="input-wrap">
-                <span>📞</span>
-                <input id="newAdminUser" type="text" placeholder="Enter Username or Mobile Number" required />
-              </div>
+              <div class="input-wrap"><span>📞</span><input id="newAdminUser" type="text" placeholder="Enter Username or Mobile Number" required /></div>
             </div>
 
             <div class="field">
               <label for="newAdminPass">Password</label>
-              <div class="input-wrap">
-                <span>🔑</span>
-                <input id="newAdminPass" type="password" placeholder="Set Initial Password" required />
-              </div>
+              <div class="input-wrap"><span>🔑</span><input id="newAdminPass" type="password" placeholder="Set Initial Password" required /></div>
             </div>
 
-            <button class="submit-btn" id="createAdminBtn" type="submit">Create Account</button>
+            <button class="submit-btn" id="createAdminBtn" type="submit">Create Live Account</button>
           </form>
 
           <div class="section-box">
-            <div class="role-label">Provisioned Accounts (Click Preview to Inspect Dashboard)</div>
+            <div class="role-label">Provisioned Cloud Accounts (Click Preview to Inspect Dashboard)</div>
             <div class="admin-list" id="adminAccountList"></div>
           </div>
         </div>
 
-        <!-- PREVIEW RETURN BANNER (ADMIN OFFICE PREVIEWING ANOTHER ROLE) -->
         <div id="previewReturnBanner" class="preview-banner hidden">
           <span id="previewBannerText">👁️ Previewing role dashboard as Admin Office</span>
           <button class="mini-btn primary" id="returnToAdminBtn" type="button">← Back to Admin Office</button>
         </div>
 
-        <!-- DEDICATED SP ADMIN DASHBOARD -->
         <div id="spAdminDashboard" class="hidden">
           <div class="perm-banner" style="background:#eff6ff; border-color:#bfdbfe;">
             <div>
               <div class="role-label" style="color:var(--navy); margin-bottom:2px;">🛡️ SP Admin Operations Desk</div>
               <span id="spAdminTnBadge" class="tn-badge">TN-9441-SP1</span>
             </div>
-            <span class="pill-granted">Under Admin Office Supervision</span>
+            <span class="pill-granted">Live Cloud Sync Active</span>
           </div>
 
           <div class="role-dash-grid">
-            <div class="stat-card">
-              <div class="stat-num" id="spStatBoys">0</div>
-              <div class="stat-label">Active Delivery Boys</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-num" id="spStatPending">0</div>
-              <div class="stat-label">Pending / Active Orders</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-num" id="spStatDone">0</div>
-              <div class="stat-label">Completed Today</div>
-            </div>
+            <div class="stat-card"><div class="stat-num" id="spStatBoys">0</div><div class="stat-label">Active Delivery Boys</div></div>
+            <div class="stat-card"><div class="stat-num" id="spStatPending">0</div><div class="stat-label">Pending / Active Orders</div></div>
+            <div class="stat-card"><div class="stat-num" id="spStatDone">0</div><div class="stat-label">Completed Today</div></div>
           </div>
 
           <div class="non-admin-card" style="margin-bottom:16px; background:#fef2f2; border-color:#fecaca;">
@@ -1318,12 +832,11 @@
           </div>
 
           <div class="section-box">
-            <div class="role-label">Order Dispatch &amp; Status Management</div>
+            <div class="role-label">Live Order Dispatch &amp; Status Management</div>
             <div id="spOrderList"></div>
           </div>
         </div>
 
-        <!-- DEDICATED DELIVERY BOY DASHBOARD -->
         <div id="deliveryBoyDashboard" class="hidden">
           <div class="perm-banner" style="background:#f0fdf4; border-color:#bbf7d0;">
             <div>
@@ -1340,12 +853,11 @@
           </div>
 
           <div class="section-box" style="margin-top:0; padding-top:12px;">
-            <div class="role-label">Assigned Delivery Tasks</div>
+            <div class="role-label">Live Assigned Delivery Tasks</div>
             <div id="deliveryTaskList"></div>
           </div>
         </div>
 
-        <!-- DEDICATED CUSTOMER DASHBOARD -->
         <div id="customerDashboard" class="hidden">
           <div class="perm-banner" style="background:#f8fafc;">
             <div>
@@ -1358,29 +870,23 @@
 
           <form id="customerOrderForm" class="order-card" style="background:#fff; padding:18px; margin-bottom:20px;">
             <h3 class="form-title" style="font-size:16px; margin-bottom:4px;">Quick Order Request / Service Booking</h3>
-            <p class="form-sub" style="margin-bottom:14px;">Submit your request directly to SP Admin &amp; Delivery Boy.</p>
+            <p class="form-sub" style="margin-bottom:14px;">Submit your request directly to SP Admin &amp; Delivery Boy in real time.</p>
 
             <div class="field">
               <label for="orderItemInput">Item / Service Description</label>
-              <div class="input-wrap">
-                <span>📦</span>
-                <input id="orderItemInput" type="text" placeholder="e.g. Monthly Groceries / Medicine Delivery" required />
-              </div>
+              <div class="input-wrap"><span>📦</span><input id="orderItemInput" type="text" placeholder="e.g. Monthly Groceries / Medicine Delivery" required /></div>
             </div>
 
             <div class="field">
               <label for="orderAddressInput">Delivery Address</label>
-              <div class="input-wrap">
-                <span>📍</span>
-                <input id="orderAddressInput" type="text" placeholder="Enter full delivery address" required />
-              </div>
+              <div class="input-wrap"><span>📍</span><input id="orderAddressInput" type="text" placeholder="Enter full delivery address" required /></div>
             </div>
 
-            <button class="submit-btn" type="submit" style="margin-top:0;">Submit Order Request</button>
+            <button class="submit-btn" type="submit" style="margin-top:0;">Submit Live Order Request</button>
           </form>
 
           <div class="section-box" style="margin-top:0; padding-top:12px;">
-            <div class="role-label">My Orders &amp; Live Status</div>
+            <div class="role-label">My Live Orders &amp; Status</div>
             <div id="customerOrderList"></div>
           </div>
         </div>
@@ -1390,68 +896,64 @@
     </section>
   </main>
 
-  <script>
-    const ALERT_STORAGE_KEY = "ntk_top_alert_message";
-    const ACCOUNTS_STORAGE_KEY = "ntk_portal_accounts";
-    const ORDERS_STORAGE_KEY = "ntk_portal_orders";
-    const DUTY_STORAGE_KEY = "ntk_delivery_duty_status";
-    const VOICE_PASSCODE_KEY = "ntk_admin_voice_passcode";
-    const ADMIN_PHOTO_STORAGE_KEY = "ntk_admin_photo";
-    const ADMIN_TN_STORAGE_KEY = "ntk_admin_tn_number";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Firebase Web App Config (ntk-web)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCKM4ZZPGOIRbk4pcMxaBcke3fQQWtd__w",
+      authDomain: "ntk-command-portal.firebaseapp.com",
+      projectId: "ntk-command-portal",
+      storageBucket: "ntk-command-portal.firebasestorage.app",
+      messagingSenderId: "972821123496",
+      appId: "1:972821123496:web:a95ff0f30145464f888d9d",
+      measurementId: "G-PZH54EYDVY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const DEFAULT_ALERT = "Welcome to Nanepalli Tejesh Kumar Command Portal • Helpline: 9441127084";
     const DEFAULT_VOICE_PASSCODE = "9441127084";
     const DEFAULT_ADMIN_TN = "TN-9441-OFF1";
 
-    function getAdminTnNumber() {
-      return localStorage.getItem(ADMIN_TN_STORAGE_KEY) || DEFAULT_ADMIN_TN;
-    }
+    let settings = {
+      topAlert: DEFAULT_ALERT,
+      voicePasscode: DEFAULT_VOICE_PASSCODE,
+      adminTn: DEFAULT_ADMIN_TN,
+      adminPhoto: "",
+      deliveryDuty: "ONLINE"
+    };
 
-    function setAdminTnNumber(tn) {
-      localStorage.setItem(ADMIN_TN_STORAGE_KEY, tn);
-    }
-
-    function getAdminVoicePasscode() {
-      return localStorage.getItem(VOICE_PASSCODE_KEY) || DEFAULT_VOICE_PASSCODE;
-    }
-
-    function setAdminVoicePasscode(newPass) {
-      localStorage.setItem(VOICE_PASSCODE_KEY, newPass);
-    }
-
-    let selectedRole = "Admin Office";
-    let adminCreationPermitted = false;
-    let generatedOtp = "";
-    let isPhoneVerified = false;
-    let verifiedPhone = "";
-
-    // Default Admin Office account
-    const defaultAccounts = [
+    let accounts = [
       {
+        id: "admin-default",
         role: "Admin Office",
         name: "Nanepalli Tejesh Kumar",
-        account: "TN-9441-OFF1",
+        account: DEFAULT_ADMIN_TN,
         username: "9441127084",
         phone: "9441127084",
         password: "9441127084"
       }
     ];
 
-    // Load saved accounts safely
-    let accounts = defaultAccounts;
-    try {
-      const stored = JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY) || "null");
-      if (Array.isArray(stored) && stored.length > 0) {
-        accounts = stored;
-      }
-    } catch (e) {
-      accounts = defaultAccounts;
-    }
+    let orders = [];
+    let selectedRole = "Admin Office";
+    let adminCreationPermitted = false;
+    let generatedOtp = "";
+    let isPhoneVerified = false;
+    let verifiedPhone = "";
+    let currentSessionUser = null;
+    let isAdminPreviewMode = false;
 
-    function saveAccounts() {
-      localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
-    }
-
-    // DOM Elements
+    const cloudSyncStatus = document.getElementById("cloudSyncStatus");
     const topAlertText = document.getElementById("topAlertText");
     const speakAlertBtn = document.getElementById("speakAlertBtn");
     const alertMessageInput = document.getElementById("alertMessageInput");
@@ -1490,22 +992,89 @@
     const deliveryBoyDashboard = document.getElementById("deliveryBoyDashboard");
     const customerDashboard = document.getElementById("customerDashboard");
     const dutyToggleBtn = document.getElementById("dutyToggleBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const dashStatus = document.getElementById("dashStatus");
 
-    function loadTopAlert() {
-      const saved = localStorage.getItem(ALERT_STORAGE_KEY) || DEFAULT_ALERT;
-      topAlertText.textContent = saved;
-      alertMessageInput.value = saved;
+    const settingsDocRef = doc(db, "portal_settings", "main");
+
+    async function safeSetDoc(ref, data) {
+      try {
+        await setDoc(ref, data, { merge: true });
+        return true;
+      } catch (err) {
+        console.error("Firestore write error:", err);
+        dashStatus.textContent = "⚠️ Cloud save error: Firestore Rules check చేయండి.";
+        statusMsg.textContent = "⚠️ Cloud save error: Firestore Rules check చేయండి.";
+        return false;
+      }
     }
 
-    function loadAdminPhoto() {
-      const savedPhoto = localStorage.getItem(ADMIN_PHOTO_STORAGE_KEY);
-      if (savedPhoto) {
-        headerPhotoSlot.innerHTML = `<img src="${savedPhoto}" alt="Admin Tejesh" />`;
-        dashPhotoPreview.innerHTML = `<img src="${savedPhoto}" alt="Admin Tejesh" />`;
+    onSnapshot(settingsDocRef, (snap) => {
+      cloudSyncStatus.textContent = "🟢 Live Cloud Synced";
+      if (snap.exists()) {
+        settings = { ...settings, ...snap.data() };
+      } else {
+        safeSetDoc(settingsDocRef, settings);
+      }
+      applySettingsToUI();
+    }, (err) => {
+      cloudSyncStatus.textContent = "🔴 Rules / Network Check";
+      console.error("Firestore settings error:", err);
+    });
+
+    onSnapshot(collection(db, "portal_accounts"), (snapshot) => {
+      const cloudAccounts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (cloudAccounts.length > 0) {
+        accounts = cloudAccounts;
+      } else {
+        safeSetDoc(doc(db, "portal_accounts", "admin-default"), accounts[0]);
+      }
+      refreshActiveDashboard();
+    }, (err) => console.error("Accounts listener error:", err));
+
+    onSnapshot(collection(db, "portal_orders"), (snapshot) => {
+      orders = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      refreshActiveDashboard();
+    }, (err) => console.error("Orders listener error:", err));
+
+    function applySettingsToUI() {
+      const alertText = settings.topAlert || DEFAULT_ALERT;
+      topAlertText.textContent = alertText;
+      if (document.activeElement !== alertMessageInput) {
+        alertMessageInput.value = alertText;
+      }
+
+      if (settings.adminPhoto) {
+        headerPhotoSlot.innerHTML = `<img src="${settings.adminPhoto}" alt="Admin Tejesh" />`;
+        dashPhotoPreview.innerHTML = `<img src="${settings.adminPhoto}" alt="Admin Tejesh" />`;
       } else {
         headerPhotoSlot.innerHTML = "Tejesh<br />2x2cm";
         dashPhotoPreview.innerHTML = "Tejesh<br />2x2cm";
       }
+
+      const activeTn = settings.adminTn || DEFAULT_ADMIN_TN;
+      currentAdminTnDisplay.textContent = activeTn;
+      if (document.activeElement !== adminTnInput) {
+        adminTnInput.value = activeTn;
+      }
+
+      const activePass = settings.voicePasscode || DEFAULT_VOICE_PASSCODE;
+      currentVoicePassStatus.textContent =
+        activePass === DEFAULT_VOICE_PASSCODE ? "Active (Default Passcode)" : "Active (Custom Cloud Passcode)";
+
+      updateDutyButtonUI();
+    }
+
+    function refreshActiveDashboard() {
+      if (accountDashboard.classList.contains("hidden") || !currentSessionUser) return;
+      renderAdminList();
+      const role = currentSessionUser.role;
+      const activeTn = role === "Admin Office" ? (settings.adminTn || DEFAULT_ADMIN_TN) : currentSessionUser.account;
+      if (role === "SP Admin") renderSpAdminDashboard(activeTn);
+      if (role === "Delivery Boy") renderDeliveryBoyDashboard(activeTn, currentSessionUser.username);
+      if (role === "Customer") renderCustomerDashboard(currentSessionUser, currentSessionUser.username);
     }
 
     function triggerPhotoUpload() {
@@ -1513,11 +1082,11 @@
       adminPhotoFileInput.click();
     }
 
-    function removeAdminPhoto() {
-      localStorage.removeItem(ADMIN_PHOTO_STORAGE_KEY);
-      loadAdminPhoto();
+    async function removeAdminPhoto() {
+      const ok = await safeSetDoc(settingsDocRef, { adminPhoto: "" });
+      if (!ok) return;
       adminPhotoMsg.style.color = "var(--navy)";
-      adminPhotoMsg.textContent = "Admin photo removed. Default placeholder restored.";
+      adminPhotoMsg.textContent = "Admin photo removed across all devices.";
       dashStatus.textContent = "Admin photo removed.";
     }
 
@@ -1534,50 +1103,21 @@
         adminPhotoMsg.textContent = "Please select a valid image file.";
         return;
       }
+      if (file.size > 400000) {
+        adminPhotoMsg.style.color = "var(--danger)";
+        adminPhotoMsg.textContent = "Please choose a smaller image (under 400 KB) for fast cloud sync.";
+        return;
+      }
       const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          localStorage.setItem(ADMIN_PHOTO_STORAGE_KEY, reader.result);
-          loadAdminPhoto();
-          adminPhotoMsg.style.color = "var(--success)";
-          adminPhotoMsg.textContent = "✅ Admin photo uploaded and saved!";
-          dashStatus.textContent = "✅ Admin photo updated in the top-left header.";
-        } catch (err) {
-          adminPhotoMsg.style.color = "var(--danger)";
-          adminPhotoMsg.textContent = "Image is too large for browser storage. Please choose a smaller photo.";
-        }
+      reader.onload = async () => {
+        const ok = await safeSetDoc(settingsDocRef, { adminPhoto: reader.result });
+        if (!ok) return;
+        adminPhotoMsg.style.color = "var(--success)";
+        adminPhotoMsg.textContent = "✅ Admin photo uploaded & synced to all devices!";
+        dashStatus.textContent = "✅ Admin photo updated live.";
       };
       reader.readAsDataURL(file);
     });
-
-    let currentSessionUser = null;
-    let isAdminPreviewMode = false;
-
-    const defaultOrders = [
-      {
-        id: "ORD-1001",
-        item: "Monthly Grocery Essentials",
-        address: "Main Road, Near Bus Stand",
-        customerName: "Sample Customer",
-        customerUsername: "customer1",
-        customerPhone: "9441127084",
-        assignedTo: "Unassigned",
-        status: "Pending",
-        createdAt: new Date().toLocaleString()
-      }
-    ];
-
-    let orders = defaultOrders;
-    try {
-      const storedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "null");
-      if (Array.isArray(storedOrders)) orders = storedOrders;
-    } catch (e) {
-      orders = defaultOrders;
-    }
-
-    function saveOrders() {
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
-    }
 
     function getStatusPillClass(status) {
       if (status === "Picked Up") return "status-picked";
@@ -1586,9 +1126,8 @@
       return "status-pending";
     }
 
-    // Load Duty Status
-    function updateDutyButton() {
-      const status = localStorage.getItem(DUTY_STORAGE_KEY) || "ONLINE";
+    function updateDutyButtonUI() {
+      const status = settings.deliveryDuty || "ONLINE";
       if (status === "ONLINE") {
         dutyToggleBtn.textContent = "● Duty: ONLINE";
         dutyToggleBtn.className = "duty-toggle duty-online";
@@ -1598,28 +1137,19 @@
       }
     }
 
-    dutyToggleBtn.addEventListener("click", () => {
-      const current = localStorage.getItem(DUTY_STORAGE_KEY) || "ONLINE";
-      localStorage.setItem(DUTY_STORAGE_KEY, current === "ONLINE" ? "OFFLINE" : "ONLINE");
-      updateDutyButton();
+    dutyToggleBtn.addEventListener("click", async () => {
+      const next = (settings.deliveryDuty || "ONLINE") === "ONLINE" ? "OFFLINE" : "ONLINE";
+      await safeSetDoc(settingsDocRef, { deliveryDuty: next });
     });
 
     function speakText(text) {
-      if (!("speechSynthesis" in window)) {
-        statusMsg.textContent = "Voice speaker is not supported on this browser.";
-        dashStatus.textContent = "Voice speaker is not supported on this browser.";
-        return;
-      }
+      if (!("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.rate = 0.95;
-        utter.pitch = 1.0;
-        utter.volume = 1.0;
         window.speechSynthesis.speak(utter);
-      } catch (err) {
-        statusMsg.textContent = "Unable to play voice announcement.";
-      }
+      } catch (err) {}
     }
 
     speakAlertBtn.addEventListener("click", () => speakText(topAlertText.textContent));
@@ -1627,20 +1157,18 @@
       speakText(alertMessageInput.value.trim() || topAlertText.textContent)
     );
 
-    updateAlertBtn.addEventListener("click", () => {
+    updateAlertBtn.addEventListener("click", async () => {
       const msg = alertMessageInput.value.trim();
       if (!msg) {
         dashStatus.textContent = "Please enter an alert message before updating.";
         return;
       }
-      localStorage.setItem(ALERT_STORAGE_KEY, msg);
-      topAlertText.textContent = msg;
-      dashStatus.textContent =
-        "✅ Top alert message updated for all roles (Admin Office, SP Admin, Delivery Boy, Customer).";
+      const ok = await safeSetDoc(settingsDocRef, { topAlert: msg });
+      if (!ok) return;
+      dashStatus.textContent = "✅ Top alert message updated live for all devices & roles!";
       speakText(msg);
     });
 
-    // Role Selection
     document.querySelectorAll(".role-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".role-btn").forEach((b) => b.classList.remove("active"));
@@ -1649,12 +1177,9 @@
       });
     });
 
-    // Tabs Switch
     function switchToLogin() {
       tabLogin.classList.add("active");
-      tabLogin.setAttribute("aria-selected", "true");
       tabRegister.classList.remove("active");
-      tabRegister.setAttribute("aria-selected", "false");
       loginForm.classList.remove("hidden");
       registerForm.classList.add("hidden");
       createdCredBox.classList.add("hidden");
@@ -1664,9 +1189,7 @@
 
     function switchToRegister() {
       tabRegister.classList.add("active");
-      tabRegister.setAttribute("aria-selected", "true");
       tabLogin.classList.remove("active");
-      tabLogin.setAttribute("aria-selected", "false");
       loginForm.classList.add("hidden");
       registerForm.classList.remove("hidden");
       createdCredBox.classList.add("hidden");
@@ -1678,7 +1201,6 @@
     tabRegister.addEventListener("click", switchToRegister);
     document.getElementById("goToLoginBtn").addEventListener("click", switchToLogin);
 
-    // SMS OTP Simulation
     document.getElementById("sendSmsBtn").addEventListener("click", () => {
       const phone = document.getElementById("regPhone").value.trim();
       if (!/^\d{10}$/.test(phone)) {
@@ -1689,7 +1211,7 @@
       isPhoneVerified = false;
       verifiedPhone = "";
       smsPreview.classList.remove("hidden");
-      smsPreview.innerHTML = `📩 <strong>Simulated SMS to +91-${phone}:</strong> Your NTK Command Portal OTP is <strong>${generatedOtp}</strong>.`;
+      smsPreview.innerHTML = `📩 <strong>SMS OTP to +91-${phone}:</strong> Your NTK Command Portal OTP is <strong>${generatedOtp}</strong>.`;
       statusMsg.textContent = "SMS OTP sent! Enter the 6-digit code and click Verify OTP.";
     });
 
@@ -1704,15 +1226,14 @@
         isPhoneVerified = true;
         verifiedPhone = phone;
         smsPreview.innerHTML = `✅ <strong>Phone +91-${phone} Verified Successfully!</strong>`;
-        statusMsg.textContent = "Phone number verified. You can now submit the form.";
+        statusMsg.textContent = "Phone verified. Submit the form to create your live account.";
       } else {
         isPhoneVerified = false;
-        statusMsg.textContent = "Invalid OTP code. Please check the simulated SMS message and try again.";
+        statusMsg.textContent = "Invalid OTP code. Please check and try again.";
       }
     });
 
-    // Create Account Submission
-    registerForm.addEventListener("submit", (e) => {
+    registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("regName").value.trim();
       const username = document.getElementById("regUsername").value.trim();
@@ -1720,36 +1241,33 @@
       const password = document.getElementById("regPassword").value;
 
       if (!isPhoneVerified || verifiedPhone !== phone) {
-        statusMsg.textContent = "Please verify your 10-digit phone number via SMS OTP before creating the account.";
+        statusMsg.textContent = "Please verify your 10-digit phone number via SMS OTP first.";
         return;
       }
 
       const newAccNum = `TN-${phone.slice(-4)}-${Math.floor(100 + Math.random() * 900)}`;
-      const newAccountRole = "Customer";
-      accounts.push({
-        role: newAccountRole,
+      const docId = `acc-${Date.now()}`;
+      const ok = await safeSetDoc(doc(db, "portal_accounts", docId), {
+        role: "Customer",
         name,
         account: newAccNum,
         username,
         phone,
         password
       });
-      saveAccounts();
+      if (!ok) return;
 
-      document.getElementById("showNameRole").textContent = `${name} (${newAccountRole})`;
+      document.getElementById("showNameRole").textContent = `${name} (Customer)`;
       document.getElementById("showPhone").textContent = `+91-${phone}`;
       document.getElementById("showUsername").textContent = username;
       document.getElementById("showPassword").textContent = password;
 
       registerForm.classList.add("hidden");
       createdCredBox.classList.remove("hidden");
-      statusMsg.textContent = "Account created and saved! Use your credentials to sign in.";
+      statusMsg.textContent = "Account created & synced to Cloud! Sign in from any mobile.";
 
-      // Pre-fill login form for convenience
       document.getElementById("loginId").value = username;
       document.getElementById("password").value = password;
-
-      // Reset OTP state
       registerForm.reset();
       smsPreview.classList.add("hidden");
       generatedOtp = "";
@@ -1757,7 +1275,6 @@
       verifiedPhone = "";
     });
 
-    // Dashboard Rendering
     function renderAdminList() {
       adminAccountList.innerHTML = accounts
         .map(
@@ -1773,19 +1290,15 @@
     window.previewAccountDashboard = function(idx) {
       const target = accounts[idx];
       if (!target) return;
-      if (target.role === "Admin Office") {
-        openAccountDashboard(target.role, target.account, target.username, target, false);
-      } else {
-        openAccountDashboard(target.role, target.account, target.username, target, true);
-      }
+      openAccountDashboard(target.role, target.account, target.username, target, target.role !== "Admin Office");
     };
 
     returnToAdminBtn.addEventListener("click", () => {
-      openAccountDashboard("Admin Office", getAdminTnNumber(), "9441127084", null, false);
+      openAccountDashboard("Admin Office", settings.adminTn || DEFAULT_ADMIN_TN, "9441127084", null, false);
     });
 
     function renderSpAdminDashboard(accountNo) {
-      document.getElementById("spAdminTnBadge").textContent = accountNo || `${getAdminTnNumber()}-SP`;
+      document.getElementById("spAdminTnBadge").textContent = accountNo || `${settings.adminTn}-SP`;
       const deliveryBoys = accounts.filter((a) => a.role === "Delivery Boy");
       const activeOrders = orders.filter((o) => o.status !== "Delivered").length;
       const doneOrders = orders.filter((o) => o.status === "Delivered").length;
@@ -1796,11 +1309,7 @@
 
       const boyListEl = document.getElementById("spDeliveryBoyList");
       boyListEl.innerHTML = deliveryBoys.length
-        ? deliveryBoys
-            .map(
-              (b) => `<div class="admin-item"><strong>🛵 ${b.name || b.username}</strong><span>${b.account} • ${b.phone || b.username}</span></div>`
-            )
-            .join("")
+        ? deliveryBoys.map((b) => `<div class="admin-item"><strong>🛵 ${b.name || b.username}</strong><span>${b.account} • ${b.phone || b.username}</span></div>`).join("")
         : `<div class="non-admin-card" style="padding:10px;">No Delivery Boys created yet. Admin Office can create them in the Admin dashboard.</div>`;
 
       const orderListEl = document.getElementById("spOrderList");
@@ -1809,7 +1318,7 @@
             .map(
               (o) => `<div class="order-card">
                 <div class="order-head">
-                  <strong>${o.id}: ${o.item}</strong>
+                  <strong>${o.orderCode || o.id}: ${o.item}</strong>
                   <span class="status-pill ${getStatusPillClass(o.status)}">${o.status}</span>
                 </div>
                 <div style="font-size:12.5px; color:var(--muted);">
@@ -1840,7 +1349,7 @@
     function renderDeliveryBoyDashboard(accountNo, loginId) {
       const shortId = (accountNo || loginId || "101").slice(-3).toUpperCase();
       document.getElementById("deliveryTnBadge").textContent = `TN / ID: ${accountNo || shortId}`;
-      updateDutyButton();
+      updateDutyButtonUI();
 
       const taskListEl = document.getElementById("deliveryTaskList");
       taskListEl.innerHTML = orders.length
@@ -1848,7 +1357,7 @@
             .map(
               (o) => `<div class="order-card">
                 <div class="order-head">
-                  <strong>${o.id}: ${o.item}</strong>
+                  <strong>${o.orderCode || o.id}: ${o.item}</strong>
                   <span class="status-pill ${getStatusPillClass(o.status)}">${o.status}</span>
                 </div>
                 <div style="font-size:12.5px; color:var(--muted);">
@@ -1882,7 +1391,7 @@
             .map(
               (o) => `<div class="order-card">
                 <div class="order-head">
-                  <strong>${o.id}: ${o.item}</strong>
+                  <strong>${o.orderCode || o.id}: ${o.item}</strong>
                   <span class="status-pill ${getStatusPillClass(o.status)}">${o.status}</span>
                 </div>
                 <div style="font-size:12.5px; color:var(--muted);">
@@ -1894,39 +1403,26 @@
         : `<div class="non-admin-card">You haven't placed any orders yet. Use the form above to book a delivery or service!</div>`;
     }
 
-    window.updateOrderStatus = function(orderId, newStatus) {
-      const order = orders.find((o) => o.id === orderId);
-      if (!order) return;
-      order.status = newStatus;
-      saveOrders();
-      if (!spAdminDashboard.classList.contains("hidden")) {
-        renderSpAdminDashboard(currentSessionUser?.account);
-      }
-      if (!deliveryBoyDashboard.classList.contains("hidden")) {
-        renderDeliveryBoyDashboard(currentSessionUser?.account, currentSessionUser?.username);
-      }
-      if (!customerDashboard.classList.contains("hidden")) {
-        renderCustomerDashboard(currentSessionUser, currentSessionUser?.username);
-      }
-      dashStatus.textContent = `✅ Order ${orderId} updated to "${newStatus}".`;
+    window.updateOrderStatus = async function(docId, newStatus) {
+      const ok = await safeSetDoc(doc(db, "portal_orders", docId), { status: newStatus });
+      if (ok) dashStatus.textContent = `✅ Order updated live to "${newStatus}" across all mobiles!`;
     };
 
-    window.assignOrderBoy = function(orderId, boyUsername) {
-      const order = orders.find((o) => o.id === orderId);
-      if (!order) return;
-      order.assignedTo = boyUsername || "Unassigned";
-      saveOrders();
-      dashStatus.textContent = `✅ Order ${orderId} assigned to ${order.assignedTo}.`;
+    window.assignOrderBoy = async function(docId, boyUsername) {
+      const ok = await safeSetDoc(doc(db, "portal_orders", docId), { assignedTo: boyUsername || "Unassigned" });
+      if (ok) dashStatus.textContent = `✅ Order assigned to ${boyUsername || "Unassigned"} in real time!`;
     };
 
-    document.getElementById("customerOrderForm").addEventListener("submit", (e) => {
+    document.getElementById("customerOrderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const item = document.getElementById("orderItemInput").value.trim();
       const address = document.getElementById("orderAddressInput").value.trim();
       if (!item || !address) return;
 
-      const newOrder = {
-        id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`,
+      const orderCode = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+      const docId = `ord-${Date.now()}`;
+      const ok = await safeSetDoc(doc(db, "portal_orders", docId), {
+        orderCode,
         item,
         address,
         customerName: currentSessionUser?.name || currentSessionUser?.username || "Customer",
@@ -1934,13 +1430,12 @@
         customerPhone: currentSessionUser?.phone || "9441127084",
         assignedTo: "Unassigned",
         status: "Pending",
-        createdAt: new Date().toLocaleString()
-      };
-      orders.unshift(newOrder);
-      saveOrders();
+        createdAt: new Date().toLocaleString(),
+        timestamp: Date.now()
+      });
+      if (!ok) return;
       e.target.reset();
-      renderCustomerDashboard(currentSessionUser, currentSessionUser?.username);
-      dashStatus.textContent = `✅ Order ${newOrder.id} submitted! It is now visible to SP Admin & Delivery Boy.`;
+      dashStatus.textContent = `✅ Order ${orderCode} submitted! SP Admin & Delivery Boy can see it live right now.`;
     });
 
     function updatePermissionUI() {
@@ -1962,11 +1457,10 @@
       isAdminPreviewMode = Boolean(previewMode);
       currentSessionUser = userObj || { role, account: accountNo, username: loginId, name: loginId, phone: loginId };
       adminCreationPermitted = isAdminOffice;
-      const activeTn = isAdminOffice ? getAdminTnNumber() : (accountNo || DEFAULT_ADMIN_TN);
+      const activeTn = isAdminOffice ? (settings.adminTn || DEFAULT_ADMIN_TN) : (accountNo || DEFAULT_ADMIN_TN);
 
       document.getElementById("dashHeading").textContent = `Account Opened — ${loginId}`;
-      document.getElementById("dashMeta").textContent =
-        `Role: ${role} • TN Account: ${activeTn}`;
+      document.getElementById("dashMeta").textContent = `Role: ${role} • TN Account: ${activeTn}`;
 
       previewReturnBanner.classList.toggle("hidden", !isAdminPreviewMode);
       if (isAdminPreviewMode) {
@@ -1984,36 +1478,17 @@
       deliveryBoyDashboard.classList.toggle("hidden", role !== "Delivery Boy");
       customerDashboard.classList.toggle("hidden", role !== "Customer");
 
-      if (isAdminOffice) {
-        const activePass = getAdminVoicePasscode();
-        currentVoicePassStatus.textContent =
-          activePass === DEFAULT_VOICE_PASSCODE
-            ? "Active (Default Passcode)"
-            : "Active (Custom Passcode Saved)";
-        voicePassMsg.textContent = "";
-        adminPhotoMsg.textContent = "";
-        currentAdminTnDisplay.textContent = activeTn;
-        adminTnInput.value = activeTn;
-        adminTnMsg.textContent = "";
-        loadAdminPhoto();
-      } else if (role === "SP Admin") {
-        renderSpAdminDashboard(activeTn);
-      } else if (role === "Delivery Boy") {
-        renderDeliveryBoyDashboard(activeTn, loginId);
-      } else if (role === "Customer") {
-        renderCustomerDashboard(currentSessionUser, loginId);
-      }
-
+      applySettingsToUI();
       updatePermissionUI();
-      renderAdminList();
+      refreshActiveDashboard();
+
       authCard.classList.add("hidden");
       accountDashboard.classList.remove("hidden");
       dashStatus.textContent = isAdminOffice
-        ? "Admin Office logged in. Allocate your TN Account Number, create SP Admin / Delivery Boy accounts, or preview any role dashboard."
-        : `Signed in as ${role}. Top alert message is controlled by Admin Office.`;
+        ? "Admin Office logged in (Live Cloud Sync Active). All changes sync across every phone."
+        : `Signed in as ${role} (Live Cloud Sync Active).`;
     }
 
-    // Login Form Submit
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const loginId = document.getElementById("loginId").value.trim();
@@ -2034,13 +1509,12 @@
       }
     });
 
-    // AI Voice Unlock (Web Speech API + Fallback)
     document.getElementById("voiceBtn").addEventListener("click", () => {
-      const activePass = getAdminVoicePasscode().toLowerCase();
+      const activePass = (settings.voicePasscode || DEFAULT_VOICE_PASSCODE).toLowerCase();
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
         voiceStatus.textContent = "Fallback";
-        statusMsg.textContent = "Speech recognition unavailable in this browser. Use the manual passcode box below.";
+        statusMsg.textContent = "Speech recognition unavailable. Use the manual passcode box below.";
         return;
       }
       const recognition = new SpeechRecognition();
@@ -2052,17 +1526,16 @@
         const transcript = event.results[0][0].transcript.toLowerCase().trim();
         if (transcript.includes(activePass) || transcript.includes("open")) {
           voiceStatus.textContent = "Unlocked";
-          openAccountDashboard("Admin Office", "TN-9441-OFF1", "9441127084");
-          dashStatus.textContent = "✅ AI Voice Unlock verified! You can change your AI Voice Passcode below.";
+          openAccountDashboard("Admin Office", settings.adminTn || DEFAULT_ADMIN_TN, "9441127084");
         } else {
           voiceStatus.textContent = "Ready";
-          statusMsg.textContent = `Heard "${transcript}". Passcode did not match. Try again or use manual fallback.`;
+          statusMsg.textContent = `Heard "${transcript}". Passcode did not match.`;
         }
       };
 
       recognition.onerror = () => {
         voiceStatus.textContent = "Ready";
-        statusMsg.textContent = "Microphone access denied or error. Use the manual passcode fallback box.";
+        statusMsg.textContent = "Microphone error. Use manual passcode box below.";
       };
 
       recognition.start();
@@ -2070,22 +1543,19 @@
 
     document.getElementById("unlockBtn").addEventListener("click", () => {
       const code = document.getElementById("passcodeInput").value.trim();
-      const activePass = getAdminVoicePasscode();
+      const activePass = settings.voicePasscode || DEFAULT_VOICE_PASSCODE;
       if (code && (code === activePass || code.toLowerCase() === activePass.toLowerCase() || code.toLowerCase() === "open")) {
         document.getElementById("passcodeInput").value = "";
         voiceStatus.textContent = "Unlocked";
-        openAccountDashboard("Admin Office", "TN-9441-OFF1", "9441127084");
-        dashStatus.textContent = "✅ AI Voice Unlock verified! You have immediate access to change your AI Voice Passcode below.";
+        openAccountDashboard("Admin Office", settings.adminTn || DEFAULT_ADMIN_TN, "9441127084");
       } else {
-        statusMsg.textContent = "Invalid AI Voice Unlock passcode. Please try again.";
+        statusMsg.textContent = "Invalid AI Voice Unlock passcode.";
       }
     });
 
-    // Update AI Voice Unlock Passcode (Admin Office Only)
-    updateVoicePassBtn.addEventListener("click", () => {
+    updateVoicePassBtn.addEventListener("click", async () => {
       const newPass = newVoicePassInput.value.trim();
       const confirmPass = confirmVoicePassInput.value.trim();
-
       if (!newPass || newPass.length < 4) {
         voicePassMsg.style.color = "var(--danger)";
         voicePassMsg.textContent = "Passcode must be at least 4 characters.";
@@ -2093,77 +1563,44 @@
       }
       if (newPass !== confirmPass) {
         voicePassMsg.style.color = "var(--danger)";
-        voicePassMsg.textContent = "Passcodes do not match. Please confirm accurately.";
+        voicePassMsg.textContent = "Passcodes do not match.";
         return;
       }
-
-      setAdminVoicePasscode(newPass);
+      const ok = await safeSetDoc(settingsDocRef, { voicePasscode: newPass });
+      if (!ok) return;
       newVoicePassInput.value = "";
       confirmVoicePassInput.value = "";
-      currentVoicePassStatus.textContent = "Active (Custom Passcode Saved)";
       voicePassMsg.style.color = "var(--success)";
-      voicePassMsg.textContent = "✅ AI Voice Unlock passcode updated!";
-      dashStatus.textContent = "✅ AI Voice Unlock passcode saved! Both voice unlock and manual passcode box now use your new passcode.";
+      voicePassMsg.textContent = "✅ AI Voice Unlock passcode synced to Cloud!";
     });
 
-    // Save / Self-Allocate Admin Office TN Account Number
-    saveAdminTnBtn.addEventListener("click", () => {
+    saveAdminTnBtn.addEventListener("click", async () => {
       const newTn = adminTnInput.value.trim().toUpperCase();
       if (!newTn || newTn.length < 3) {
         adminTnMsg.style.color = "var(--danger)";
-        adminTnMsg.textContent = "Please enter a valid TN Account Number (e.g. TN-9441-OFF1).";
+        adminTnMsg.textContent = "Please enter a valid TN Account Number.";
         return;
       }
-
-      setAdminTnNumber(newTn);
-      currentAdminTnDisplay.textContent = newTn;
-      adminTnInput.value = newTn;
-
-      // Update dashboard header meta text
-      document.getElementById("dashMeta").textContent =
-        `Role: Admin Office • TN Account: ${newTn}`;
-
-      // Sync with the Admin Office record in accounts list
-      const adminRecord = accounts.find(
-        (acc) => acc.role === "Admin Office" && (acc.username === "9441127084" || acc.phone === "9441127084")
-      );
-      if (adminRecord) {
-        adminRecord.account = newTn;
-        saveAccounts();
-        renderAdminList();
-      }
-
+      const ok = await safeSetDoc(settingsDocRef, { adminTn: newTn });
+      if (!ok) return;
+      document.getElementById("dashMeta").textContent = `Role: Admin Office • TN Account: ${newTn}`;
       adminTnMsg.style.color = "var(--success)";
-      adminTnMsg.textContent = `✅ TN Account Number allocated: ${newTn}`;
-      dashStatus.textContent = `✅ Your Admin Office TN Account Number is now set to ${newTn}.`;
+      adminTnMsg.textContent = `✅ TN Account Number synced: ${newTn}`;
     });
 
-    // One-Click Copy TN Number
     copyAdminTnBtn.addEventListener("click", () => {
-      const tnToCopy = currentAdminTnDisplay.textContent.trim();
-      const tempInput = document.createElement("input");
-      tempInput.value = tnToCopy;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand("copy");
-        adminTnMsg.style.color = "var(--success)";
-        adminTnMsg.textContent = `📋 Copied ${tnToCopy} to clipboard!`;
-      } catch (e) {
-        adminTnMsg.style.color = "var(--danger)";
-        adminTnMsg.textContent = "Unable to copy automatically. Please select and copy manually.";
-      }
-      document.body.removeChild(tempInput);
+      navigator.clipboard?.writeText(currentAdminTnDisplay.textContent.trim());
+      adminTnMsg.style.color = "var(--success)";
+      adminTnMsg.textContent = `📋 Copied ${currentAdminTnDisplay.textContent.trim()}!`;
     });
 
-    // Grant Admin Creation Permission Button
     grantPermBtn.addEventListener("click", () => {
       adminCreationPermitted = true;
       updatePermissionUI();
       dashStatus.textContent = "Admin Creation Account Permission granted.";
     });
-    // Create Admin / SP Admin / Delivery Boy Account Form
-    document.getElementById("createAdminForm").addEventListener("submit", (e) => {
+
+    document.getElementById("createAdminForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!adminCreationPermitted) {
         dashStatus.textContent = "Please grant Admin Creation Permission first.";
@@ -2175,7 +1612,8 @@
       const user = document.getElementById("newAdminUser").value.trim();
       const pass = document.getElementById("newAdminPass").value;
 
-      accounts.push({
+      const docId = `acc-${Date.now()}`;
+      const ok = await safeSetDoc(doc(db, "portal_accounts", docId), {
         role,
         name: name || user,
         account,
@@ -2183,23 +1621,18 @@
         phone: user,
         password: pass
       });
-      saveAccounts();
-      renderAdminList();
+      if (!ok) return;
       e.target.reset();
-      dashStatus.textContent = `✅ Created ${role} account (${account}) for ${name || user}. Click 'Preview Dashboard' to inspect it.`;
+      dashStatus.textContent = `✅ Created ${role} account (${account}) — Now live on all devices!`;
     });
 
-    // Sign Out
     document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentSessionUser = null;
       accountDashboard.classList.add("hidden");
       authCard.classList.remove("hidden");
       statusMsg.textContent = "Signed out successfully.";
       voiceStatus.textContent = "Ready";
     });
-
-    // Initialize
-    loadTopAlert();
-    loadAdminPhoto();
   </script>
 </body>
 </html>
