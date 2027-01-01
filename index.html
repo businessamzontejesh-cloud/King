@@ -519,6 +519,31 @@
       margin-bottom: 16px;
     }
 
+    .otp-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 12.5px;
+    }
+
+    .otp-inline {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .otp-inline input {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+      width: 150px;
+    }
+
     @media (max-width: 720px) {
       .header-inner { grid-template-columns: 1fr; text-align: center; }
       .badge-box, .header-actions { justify-self: center; }
@@ -610,6 +635,19 @@
 
         <form id="registerForm" class="hidden">
           <div class="field">
+            <label for="regRole">Account Role</label>
+            <div class="input-wrap">
+              <span>🛡️</span>
+              <select id="regRole">
+                <option value="Customer">Customer</option>
+                <option value="Delivery Boy">Delivery Boy</option>
+                <option value="SP Admin">SP Admin</option>
+                <option value="Admin Office">Admin Office</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
             <label for="regName">1) Name of Person</label>
             <div class="input-wrap"><span>👤</span><input id="regName" type="text" placeholder="Enter Full Name" required /></div>
           </div>
@@ -647,7 +685,7 @@
         <div id="createdCredBox" class="cred-box hidden">
           <h3>✅ Account Created &amp; Synced to Cloud!</h3>
           <div class="cred-grid">
-            <div class="cred-item"><small>Name / Role</small><strong id="showNameRole">-</strong></div>
+            <div class="cred-item"><small>Name / Role / Serial</small><strong id="showNameRole">-</strong></div>
             <div class="cred-item"><small>Verified Phone</small><strong id="showPhone">-</strong></div>
             <div class="cred-item"><small>Username</small><strong id="showUsername">-</strong></div>
             <div class="cred-item"><small>Password</small><strong id="showPassword">-</strong></div>
@@ -674,7 +712,7 @@
       <div class="dash-top">
         <div>
           <h2 id="dashHeading">Opened Account</h2>
-          <p id="dashMeta">Role: Admin Office • Account: TN-9441-OFF1</p>
+          <p id="dashMeta">Role: Admin Office • Account: TN-0001-OFF1</p>
         </div>
         <div class="dash-top-actions">
           <div id="adminPhotoTopControls" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -690,7 +728,7 @@
       <div class="form-body">
         <div class="photo-control-box hidden" id="adminPhotoControlBox">
           <div class="role-label" style="color:var(--navy); margin-bottom:4px;">🖼️ Admin: Tejesh (2×2 cm) Photo Control</div>
-          <p style="font-size:12.5px; color:var(--muted);">Upload, change, or remove the 2×2 cm Admin photo across all devices.</p>
+          <p style="font-size:12.5px; color:var(--muted);">Upload once — locked &amp; synced across all devices until manually removed.</p>
           <div class="photo-preview-row">
             <div class="photo-preview-slot" id="dashPhotoPreview">Tejesh<br />2x2cm</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -735,11 +773,11 @@
         <div class="tn-control-box hidden" id="adminTnControlBox">
           <div class="role-label" style="color:#166534; margin-bottom:6px;">🆔 TN Account Number Allocation (Self)</div>
           <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-            Current Allocated TN Account: <span class="tn-badge" id="currentAdminTnDisplay">TN-9441-OFF1</span>
+            Current Allocated TN Account: <span class="tn-badge" id="currentAdminTnDisplay">TN-0001-OFF1</span>
           </p>
           <div class="field" style="margin-bottom:10px;">
             <label for="adminTnInput">Self-Allocate / Edit Your TN Account Number</label>
-            <div class="input-wrap"><span>#</span><input id="adminTnInput" type="text" placeholder="e.g. TN-9441-OFF1" /></div>
+            <div class="input-wrap"><span>#</span><input id="adminTnInput" type="text" placeholder="e.g. TN-0001-OFF1" /></div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="submit-btn" id="saveAdminTnBtn" type="button" style="width:auto; padding:10px 18px; margin:0; background:#15803d;">Save / Allocate TN Number</button>
@@ -749,17 +787,15 @@
         </div>
 
         <div id="adminOnlyManagement" class="hidden">
-          <div class="perm-banner">
-            <div>
-              <div class="role-label" style="margin-bottom:4px;">Admin Creation Account Permission</div>
-              <span id="permBadge" class="pill-locked">Pending Admin Approval</span>
-            </div>
-            <button class="btn-secondary" id="grantPermBtn" type="button">Grant Admin Creation Permission</button>
+          <div class="role-dash-grid" id="adminSummaryGrid">
+            <div class="stat-card"><div class="stat-num" id="admStatDone">0</div><div class="stat-label">Completed Orders</div></div>
+            <div class="stat-card"><div class="stat-num" id="admStatAmount">₹0</div><div class="stat-label">Amount Received</div></div>
+            <div class="stat-card"><div class="stat-num" id="admStatExtra">₹0</div><div class="stat-label">Extra Charges</div></div>
           </div>
 
           <form id="createAdminForm">
-            <h3 class="form-title" style="font-size:17px;">Create SP Admin &amp; Delivery Boy Accounts</h3>
-            <p class="form-sub">Accounts sync immediately to Cloud for all devices.</p>
+            <h3 class="form-title" style="font-size:17px;">Create SP Admin, Delivery Boy, Customer &amp; Office Accounts</h3>
+            <p class="form-sub">Serial TN number auto-assigned (e.g. TN-0001-OFF1, TN-0002-SP1) &amp; synced to Cloud.</p>
 
             <div class="field">
               <label for="newAdminRole">Select Role</label>
@@ -769,6 +805,7 @@
                   <option value="SP Admin">SP Admin</option>
                   <option value="Delivery Boy">Delivery Boy</option>
                   <option value="Admin Office">Admin Office</option>
+                  <option value="Customer">Customer</option>
                 </select>
               </div>
             </div>
@@ -779,8 +816,8 @@
             </div>
 
             <div class="field">
-              <label for="newAdminAccount">Account / TN Number</label>
-              <div class="input-wrap"><span>#</span><input id="newAdminAccount" type="text" placeholder="e.g. TN-9441-SP1" required /></div>
+              <label for="newAdminAccount">Account / TN Number (Auto Serial if blank)</label>
+              <div class="input-wrap"><span>#</span><input id="newAdminAccount" type="text" placeholder="Auto: TN-0002-SP1" /></div>
             </div>
 
             <div class="field">
@@ -797,6 +834,16 @@
           </form>
 
           <div class="section-box">
+            <div class="role-label">Delivery Boys Desk (Admin Office)</div>
+            <div class="admin-list" id="adminDeliveryBoyList"></div>
+          </div>
+
+          <div class="section-box">
+            <div class="role-label">Live Orders, GPS Control &amp; Dispatch Queue</div>
+            <div id="adminOrderList"></div>
+          </div>
+
+          <div class="section-box">
             <div class="role-label">Provisioned Cloud Accounts (Click Preview to Inspect Dashboard)</div>
             <div class="admin-list" id="adminAccountList"></div>
           </div>
@@ -811,7 +858,7 @@
           <div class="perm-banner" style="background:#eff6ff; border-color:#bfdbfe;">
             <div>
               <div class="role-label" style="color:var(--navy); margin-bottom:2px;">🛡️ SP Admin Operations Desk</div>
-              <span id="spAdminTnBadge" class="tn-badge">TN-9441-SP1</span>
+              <span id="spAdminTnBadge" class="tn-badge">TN-0002-SP1</span>
             </div>
             <span class="pill-granted">Live Cloud Sync Active</span>
           </div>
@@ -820,6 +867,12 @@
             <div class="stat-card"><div class="stat-num" id="spStatBoys">0</div><div class="stat-label">Active Delivery Boys</div></div>
             <div class="stat-card"><div class="stat-num" id="spStatPending">0</div><div class="stat-label">Pending / Active Orders</div></div>
             <div class="stat-card"><div class="stat-num" id="spStatDone">0</div><div class="stat-label">Completed Today</div></div>
+          </div>
+
+          <div class="role-dash-grid">
+            <div class="stat-card"><div class="stat-num" id="spStatAmount">₹0</div><div class="stat-label">Amount Received</div></div>
+            <div class="stat-card"><div class="stat-num" id="spStatExtra">₹0</div><div class="stat-label">Extra Charges</div></div>
+            <div class="stat-card"><div class="stat-num" id="spStatTotal">₹0</div><div class="stat-label">Total Collection</div></div>
           </div>
 
           <div class="non-admin-card" style="margin-bottom:16px; background:#fef2f2; border-color:#fecaca;">
@@ -846,6 +899,12 @@
             <button class="duty-toggle duty-online" id="dutyToggleBtn" type="button">● Duty: ONLINE</button>
           </div>
 
+          <div class="role-dash-grid">
+            <div class="stat-card"><div class="stat-num" id="delStatDone">0</div><div class="stat-label">Completed Orders</div></div>
+            <div class="stat-card"><div class="stat-num" id="delStatAmount">₹0</div><div class="stat-label">Amount Received</div></div>
+            <div class="stat-card"><div class="stat-num" id="delStatExtra">₹0</div><div class="stat-label">Extra Charges</div></div>
+          </div>
+
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
             <a class="mini-btn amber" href="tel:9441127084" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
               📞 Call Helpline (9441127084)
@@ -870,11 +929,19 @@
 
           <form id="customerOrderForm" class="order-card" style="background:#fff; padding:18px; margin-bottom:20px;">
             <h3 class="form-title" style="font-size:16px; margin-bottom:4px;">Quick Order Request / Service Booking</h3>
-            <p class="form-sub" style="margin-bottom:14px;">Submit your request directly to SP Admin &amp; Delivery Boy in real time.</p>
+            <p class="form-sub" style="margin-bottom:14px;">Booking ID starts with TN01... &amp; routes to SP Admin, Admin Office &amp; Delivery Boy queue.</p>
 
             <div class="field">
               <label for="orderItemInput">Item / Service Description</label>
               <div class="input-wrap"><span>📦</span><input id="orderItemInput" type="text" placeholder="e.g. Monthly Groceries / Medicine Delivery" required /></div>
+            </div>
+
+            <div class="field">
+              <label for="orderAmountInput">Order Amount (₹) &amp; Extra (₹)</label>
+              <div class="inline-row">
+                <div class="input-wrap"><span>₹</span><input id="orderAmountInput" type="number" min="0" step="1" placeholder="Amount (e.g. 500)" required /></div>
+                <input id="orderExtraInput" type="number" min="0" step="1" placeholder="Extra ₹" style="padding:11px 12px; border:1px solid var(--border); border-radius:8px; width:120px;" />
+              </div>
             </div>
 
             <div class="field">
@@ -886,7 +953,7 @@
           </form>
 
           <div class="section-box" style="margin-top:0; padding-top:12px;">
-            <div class="role-label">My Live Orders &amp; Status</div>
+            <div class="role-label">My Live Orders, OTP &amp; Status</div>
             <div id="customerOrderList"></div>
           </div>
         </div>
@@ -922,14 +989,17 @@
 
     const DEFAULT_ALERT = "Welcome to Nanepalli Tejesh Kumar Command Portal • Helpline: 9441127084";
     const DEFAULT_VOICE_PASSCODE = "9441127084";
-    const DEFAULT_ADMIN_TN = "TN-9441-OFF1";
+    const DEFAULT_ADMIN_TN = "TN-0001-OFF1";
+    const PHOTO_LOCK_KEY = "ntk_locked_admin_photo_v1";
 
     let settings = {
       topAlert: DEFAULT_ALERT,
       voicePasscode: DEFAULT_VOICE_PASSCODE,
       adminTn: DEFAULT_ADMIN_TN,
-      adminPhoto: "",
-      deliveryDuty: "ONLINE"
+      adminPhoto: localStorage.getItem(PHOTO_LOCK_KEY) || "",
+      deliveryDuty: "ONLINE",
+      serialCounter: 1,
+      orderCounter: 0
     };
 
     let accounts = [
@@ -946,7 +1016,6 @@
 
     let orders = [];
     let selectedRole = "Admin Office";
-    let adminCreationPermitted = false;
     let generatedOtp = "";
     let isPhoneVerified = false;
     let verifiedPhone = "";
@@ -977,7 +1046,6 @@
     const topRemovePhotoBtn = document.getElementById("topRemovePhotoBtn");
     const cardUploadPhotoBtn = document.getElementById("cardUploadPhotoBtn");
     const cardRemovePhotoBtn = document.getElementById("cardRemovePhotoBtn");
-    const grantPermBtn = document.getElementById("grantPermBtn");
     const voiceStatus = document.getElementById("voiceStatus");
     const newVoicePassInput = document.getElementById("newVoicePassInput");
     const confirmVoicePassInput = document.getElementById("confirmVoicePassInput");
@@ -997,6 +1065,19 @@
 
     const settingsDocRef = doc(db, "portal_settings", "main");
 
+    function roleSuffix(role) {
+      if (role === "Admin Office") return "OFF";
+      if (role === "SP Admin") return "SP";
+      if (role === "Delivery Boy") return "DEL";
+      return "CUS";
+    }
+
+    function nextSerialTn(role) {
+      const nextNum = (Number(settings.serialCounter) || accounts.length) + 1;
+      const padded = String(nextNum).padStart(4, "0");
+      return { nextNum, tn: `TN-${padded}-${roleSuffix(role)}1` };
+    }
+
     async function safeSetDoc(ref, data) {
       try {
         await setDoc(ref, data, { merge: true });
@@ -1012,11 +1093,19 @@
     onSnapshot(settingsDocRef, (snap) => {
       cloudSyncStatus.textContent = "🟢 Live Cloud Synced";
       if (snap.exists()) {
-        settings = { ...settings, ...snap.data() };
+        const remote = snap.data();
+        const lockedPhoto = localStorage.getItem(PHOTO_LOCK_KEY);
+        settings = {
+          ...settings,
+          ...remote,
+          // Keep fixed photo unless explicitly removed by Admin
+          adminPhoto: lockedPhoto !== null ? lockedPhoto : (remote.adminPhoto || "")
+        };
       } else {
         safeSetDoc(settingsDocRef, settings);
       }
       applySettingsToUI();
+      refreshActiveDashboard();
     }, (err) => {
       cloudSyncStatus.textContent = "🔴 Rules / Network Check";
       console.error("Firestore settings error:", err);
@@ -1067,11 +1156,24 @@
       updateDutyButtonUI();
     }
 
+    function computeTotals(list = orders) {
+      const completed = list.filter((o) => o.status === "Delivered");
+      const amountReceived = completed.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+      const extraCharges = completed.reduce((sum, o) => sum + (Number(o.extraAmount) || 0), 0);
+      return {
+        completedCount: completed.length,
+        amountReceived,
+        extraCharges,
+        totalCollection: amountReceived + extraCharges
+      };
+    }
+
     function refreshActiveDashboard() {
       if (accountDashboard.classList.contains("hidden") || !currentSessionUser) return;
       renderAdminList();
       const role = currentSessionUser.role;
       const activeTn = role === "Admin Office" ? (settings.adminTn || DEFAULT_ADMIN_TN) : currentSessionUser.account;
+      if (role === "Admin Office") renderAdminOfficeStatsAndQueues();
       if (role === "SP Admin") renderSpAdminDashboard(activeTn);
       if (role === "Delivery Boy") renderDeliveryBoyDashboard(activeTn, currentSessionUser.username);
       if (role === "Customer") renderCustomerDashboard(currentSessionUser, currentSessionUser.username);
@@ -1083,8 +1185,10 @@
     }
 
     async function removeAdminPhoto() {
-      const ok = await safeSetDoc(settingsDocRef, { adminPhoto: "" });
-      if (!ok) return;
+      localStorage.setItem(PHOTO_LOCK_KEY, "");
+      settings.adminPhoto = "";
+      applySettingsToUI();
+      await safeSetDoc(settingsDocRef, { adminPhoto: "" });
       adminPhotoMsg.style.color = "var(--navy)";
       adminPhotoMsg.textContent = "Admin photo removed across all devices.";
       dashStatus.textContent = "Admin photo removed.";
@@ -1110,18 +1214,23 @@
       }
       const reader = new FileReader();
       reader.onload = async () => {
-        const ok = await safeSetDoc(settingsDocRef, { adminPhoto: reader.result });
-        if (!ok) return;
+        const dataUrl = reader.result;
+        localStorage.setItem(PHOTO_LOCK_KEY, dataUrl);
+        settings.adminPhoto = dataUrl;
+        applySettingsToUI();
+        await safeSetDoc(settingsDocRef, { adminPhoto: dataUrl });
         adminPhotoMsg.style.color = "var(--success)";
-        adminPhotoMsg.textContent = "✅ Admin photo uploaded & synced to all devices!";
-        dashStatus.textContent = "✅ Admin photo updated live.";
+        adminPhotoMsg.textContent = "✅ Admin photo fixed & synced across all devices!";
+        dashStatus.textContent = "✅ Admin photo locked permanently (until removed).";
       };
       reader.readAsDataURL(file);
     });
 
     function getStatusPillClass(status) {
+      if (status === "Accepted") return "status-picked";
       if (status === "Picked Up") return "status-picked";
       if (status === "Out for Delivery") return "status-out";
+      if (status === "Reached") return "status-out";
       if (status === "Delivered") return "status-delivered";
       return "status-pending";
     }
@@ -1235,6 +1344,7 @@
 
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const role = document.getElementById("regRole").value || "Customer";
       const name = document.getElementById("regName").value.trim();
       const username = document.getElementById("regUsername").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
@@ -1245,26 +1355,27 @@
         return;
       }
 
-      const newAccNum = `TN-${phone.slice(-4)}-${Math.floor(100 + Math.random() * 900)}`;
+      const { nextNum, tn } = nextSerialTn(role);
       const docId = `acc-${Date.now()}`;
       const ok = await safeSetDoc(doc(db, "portal_accounts", docId), {
-        role: "Customer",
+        role,
         name,
-        account: newAccNum,
+        account: tn,
         username,
         phone,
         password
       });
       if (!ok) return;
+      await safeSetDoc(settingsDocRef, { serialCounter: nextNum });
 
-      document.getElementById("showNameRole").textContent = `${name} (Customer)`;
+      document.getElementById("showNameRole").textContent = `${name} (${role}) • ${tn}`;
       document.getElementById("showPhone").textContent = `+91-${phone}`;
       document.getElementById("showUsername").textContent = username;
       document.getElementById("showPassword").textContent = password;
 
       registerForm.classList.add("hidden");
       createdCredBox.classList.remove("hidden");
-      statusMsg.textContent = "Account created & synced to Cloud! Sign in from any mobile.";
+      statusMsg.textContent = `Account created (${tn}) & synced to Cloud!`;
 
       document.getElementById("loginId").value = username;
       document.getElementById("password").value = password;
@@ -1287,6 +1398,24 @@
         .join("");
     }
 
+    function renderAdminOfficeStatsAndQueues() {
+      const totals = computeTotals(orders);
+      document.getElementById("admStatDone").textContent = totals.completedCount;
+      document.getElementById("admStatAmount").textContent = `₹${totals.amountReceived}`;
+      document.getElementById("admStatExtra").textContent = `₹${totals.extraCharges}`;
+
+      const boys = accounts.filter((a) => a.role === "Delivery Boy");
+      const boyEl = document.getElementById("adminDeliveryBoyList");
+      boyEl.innerHTML = boys.length
+        ? boys.map((b) => `<div class="admin-item"><strong>🛵 ${b.name || b.username}</strong><span>${b.account} • ${b.phone || b.username}</span></div>`).join("")
+        : `<div class="non-admin-card" style="padding:10px;">No Delivery Boys created yet.</div>`;
+
+      const orderEl = document.getElementById("adminOrderList");
+      orderEl.innerHTML = orders.length
+        ? orders.map((o) => renderOrderCardHtml(o, "admin")).join("")
+        : `<div class="non-admin-card">No live orders yet.</div>`;
+    }
+
     window.previewAccountDashboard = function(idx) {
       const target = accounts[idx];
       if (!target) return;
@@ -1297,15 +1426,80 @@
       openAccountDashboard("Admin Office", settings.adminTn || DEFAULT_ADMIN_TN, "9441127084", null, false);
     });
 
+    function renderOrderCardHtml(o, mode) {
+      const boys = accounts.filter((a) => a.role === "Delivery Boy");
+      const queueLabel = Array.isArray(o.dispatchQueue) && o.dispatchQueue.length
+        ? o.dispatchQueue.join(" → ")
+        : "No delivery boy queue";
+      const locText = o.locationText || "Location pending";
+      const amtText = `₹${Number(o.amount) || 0} (Extra: ₹${Number(o.extraAmount) || 0})`;
+
+      let actions = "";
+      if (mode === "sp" || mode === "admin") {
+        actions += boys.length
+          ? `<select class="mini-btn" onchange="assignOrderBoy('${o.id}', this.value)">
+              <option value="">Assign Delivery Boy...</option>
+              ${boys.map((b) => `<option value="${b.username}" ${o.assignedTo === b.username ? "selected" : ""}>${b.name || b.username}</option>`).join("")}
+            </select>`
+          : "";
+        actions += `<button class="mini-btn" type="button" onclick="dispatchNextBoy('${o.id}')">⏭️ Auto Next Boy</button>`;
+        if (mode === "admin") {
+          actions += `<button class="mini-btn amber" type="button" onclick="captureOrderLocation('${o.id}')">📍 Update GPS</button>`;
+        }
+      }
+
+      if (mode === "delivery" || mode === "admin") {
+        actions += `<button class="mini-btn" type="button" onclick="advanceDeliveryStep('${o.id}', 'Accepted')">Accept</button>`;
+        actions += `<button class="mini-btn" type="button" onclick="advanceDeliveryStep('${o.id}', 'Picked Up')">Pick Up</button>`;
+        actions += `<button class="mini-btn primary" type="button" onclick="advanceDeliveryStep('${o.id}', 'Out for Delivery')">Out for Delivery</button>`;
+        actions += `<button class="mini-btn amber" type="button" onclick="advanceDeliveryStep('${o.id}', 'Reached')">Reached</button>`;
+      }
+
+      let otpBlock = "";
+      if (mode === "delivery" || mode === "admin") {
+        otpBlock = `
+          <div class="otp-box">
+            <strong>🔐 Delivery OTP Control:</strong> Generated OTP: <code>${o.deliveryOtp || "Pending"}</code>
+            <div class="otp-inline">
+              <button class="mini-btn" type="button" onclick="generateAndSendOtp('${o.id}')">Generate &amp; Send OTP to Customer</button>
+              <input id="verifyOtpInput-${o.id}" type="text" maxlength="6" placeholder="Customer OTP" />
+              <button class="mini-btn success" type="button" onclick="completeDeliveryWithOtp('${o.id}')">Received Items &amp; Complete</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="order-card">
+          <div class="order-head">
+            <strong>${o.orderCode || o.id}: ${o.item}</strong>
+            <span class="status-pill ${getStatusPillClass(o.status)}">${o.status}</span>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted);">
+            Customer: <strong>${o.customerName}</strong> (${o.customerPhone}) • Address: ${o.address} • ${amtText}
+          </div>
+          <div style="font-size:12px; color:var(--navy); margin-top:4px;">
+            Assigned: <strong>${o.assignedTo || "Unassigned"}</strong> • Queue: ${queueLabel}<br/>
+            📍 GPS: ${locText}
+          </div>
+          <div class="order-actions">${actions}</div>
+          ${otpBlock}
+        </div>
+      `;
+    }
+
     function renderSpAdminDashboard(accountNo) {
-      document.getElementById("spAdminTnBadge").textContent = accountNo || `${settings.adminTn}-SP`;
+      document.getElementById("spAdminTnBadge").textContent = accountNo || "TN-0002-SP1";
       const deliveryBoys = accounts.filter((a) => a.role === "Delivery Boy");
       const activeOrders = orders.filter((o) => o.status !== "Delivered").length;
-      const doneOrders = orders.filter((o) => o.status === "Delivered").length;
+      const totals = computeTotals(orders);
 
       document.getElementById("spStatBoys").textContent = deliveryBoys.length;
       document.getElementById("spStatPending").textContent = activeOrders;
-      document.getElementById("spStatDone").textContent = doneOrders;
+      document.getElementById("spStatDone").textContent = totals.completedCount;
+      document.getElementById("spStatAmount").textContent = `₹${totals.amountReceived}`;
+      document.getElementById("spStatExtra").textContent = `₹${totals.extraCharges}`;
+      document.getElementById("spStatTotal").textContent = `₹${totals.totalCollection}`;
 
       const boyListEl = document.getElementById("spDeliveryBoyList");
       boyListEl.innerHTML = deliveryBoys.length
@@ -1314,35 +1508,7 @@
 
       const orderListEl = document.getElementById("spOrderList");
       orderListEl.innerHTML = orders.length
-        ? orders
-            .map(
-              (o) => `<div class="order-card">
-                <div class="order-head">
-                  <strong>${o.orderCode || o.id}: ${o.item}</strong>
-                  <span class="status-pill ${getStatusPillClass(o.status)}">${o.status}</span>
-                </div>
-                <div style="font-size:12.5px; color:var(--muted);">
-                  Customer: <strong>${o.customerName}</strong> (${o.customerPhone}) • Address: ${o.address}
-                </div>
-                <div style="font-size:12px; color:var(--navy); margin-top:4px;">
-                  Assigned Delivery Boy: <strong>${o.assignedTo || "Unassigned"}</strong>
-                </div>
-                <div class="order-actions">
-                  ${
-                    deliveryBoys.length
-                      ? `<select class="mini-btn" onchange="assignOrderBoy('${o.id}', this.value)">
-                          <option value="">Assign Delivery Boy...</option>
-                          ${deliveryBoys.map((b) => `<option value="${b.username}" ${o.assignedTo === b.username ? "selected" : ""}>${b.name || b.username}</option>`).join("")}
-                        </select>`
-                      : ""
-                  }
-                  <button class="mini-btn" type="button" onclick="updateOrderStatus('${o.id}', 'Picked Up')">Picked Up</button>
-                  <button class="mini-btn primary" type="button" onclick="updateOrderStatus('${o.id}', 'Out for Delivery')">Out for Delivery</button>
-                  <button class="mini-btn success" type="button" onclick="updateOrderStatus('${o.id}', 'Delivered')">Delivered</button>
-                </div>
-              </div>`
-            )
-            .join("")
+        ? orders.map((o) => renderOrderCardHtml(o, "sp")).join("")
         : `<div class="non-admin-card">No orders yet.</div>`;
     }
 
@@ -1351,28 +1517,15 @@
       document.getElementById("deliveryTnBadge").textContent = `TN / ID: ${accountNo || shortId}`;
       updateDutyButtonUI();
 
+      const myOrders = orders.filter((o) => !o.assignedTo || o.assignedTo === loginId || o.assignedTo === "Unassigned");
+      const totals = computeTotals(orders.filter((o) => o.assignedTo === loginId || o.status === "Delivered"));
+      document.getElementById("delStatDone").textContent = totals.completedCount;
+      document.getElementById("delStatAmount").textContent = `₹${totals.amountReceived}`;
+      document.getElementById("delStatExtra").textContent = `₹${totals.extraCharges}`;
+
       const taskListEl = document.getElementById("deliveryTaskList");
-      taskListEl.innerHTML = orders.length
-        ? orders
-            .map(
-              (o) => `<div class="order-card">
-                <div class="order-head">
-                  <strong>${o.orderCode || o.id}: ${o.item}</strong>
-                  <span class="status-pill ${getStatusPillClass(o.status)}">${o.status}</span>
-                </div>
-                <div style="font-size:12.5px; color:var(--muted);">
-                  📍 ${o.address}<br/>
-                  👤 ${o.customerName} • 📱 ${o.customerPhone}
-                </div>
-                <div class="order-actions">
-                  <a class="mini-btn amber" href="tel:${o.customerPhone}" style="text-decoration:none;">📞 Call Customer</a>
-                  <button class="mini-btn" type="button" onclick="updateOrderStatus('${o.id}', 'Picked Up')">Picked Up</button>
-                  <button class="mini-btn primary" type="button" onclick="updateOrderStatus('${o.id}', 'Out for Delivery')">Out for Delivery</button>
-                  <button class="mini-btn success" type="button" onclick="updateOrderStatus('${o.id}', 'Delivered')">Delivered</button>
-                </div>
-              </div>`
-            )
-            .join("")
+      taskListEl.innerHTML = myOrders.length
+        ? myOrders.map((o) => renderOrderCardHtml(o, "delivery")).join("")
         : `<div class="non-admin-card">No delivery tasks assigned right now.</div>`;
     }
 
@@ -1395,7 +1548,11 @@
                   <span class="status-pill ${getStatusPillClass(o.status)}">${o.status}</span>
                 </div>
                 <div style="font-size:12.5px; color:var(--muted);">
-                  📍 ${o.address} • <small>${o.createdAt || ""}</small>
+                  📍 ${o.address} • ₹${Number(o.amount) || 0} (Extra: ₹${Number(o.extraAmount) || 0}) • <small>${o.createdAt || ""}</small>
+                </div>
+                <div class="otp-box">
+                  <strong>🔑 Delivery OTP (Share with Delivery Boy at doorstep):</strong>
+                  <span class="tn-badge" style="margin-left:6px;">${o.deliveryOtp || "Waiting for Delivery Boy"}</span>
                 </div>
               </div>`
             )
@@ -1403,9 +1560,77 @@
         : `<div class="non-admin-card">You haven't placed any orders yet. Use the form above to book a delivery or service!</div>`;
     }
 
-    window.updateOrderStatus = async function(docId, newStatus) {
-      const ok = await safeSetDoc(doc(db, "portal_orders", docId), { status: newStatus });
-      if (ok) dashStatus.textContent = `✅ Order updated live to "${newStatus}" across all mobiles!`;
+    function getCurrentLocationText() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve("GPS unavailable (Manual check)");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve(`${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`),
+          () => resolve("GPS permission denied"),
+          { timeout: 4000 }
+        );
+      });
+    }
+
+    window.captureOrderLocation = async function(docId) {
+      const locText = await getCurrentLocationText();
+      const ok = await safeSetDoc(doc(db, "portal_orders", docId), { locationText: locText });
+      if (ok) dashStatus.textContent = `📍 Location updated: ${locText}`;
+    };
+
+    window.advanceDeliveryStep = async function(docId, newStatus) {
+      const locText = await getCurrentLocationText();
+      const patch = { status: newStatus, locationText: locText };
+      const orderObj = orders.find((o) => o.id === docId);
+      if (newStatus === "Reached" && (!orderObj || !orderObj.deliveryOtp)) {
+        patch.deliveryOtp = String(Math.floor(100000 + Math.random() * 900000));
+      }
+      const ok = await safeSetDoc(doc(db, "portal_orders", docId), patch);
+      if (ok) dashStatus.textContent = `✅ Step updated to "${newStatus}" with GPS (${locText}).`;
+    };
+
+    window.generateAndSendOtp = async function(docId) {
+      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      const ok = await safeSetDoc(doc(db, "portal_orders", docId), { deliveryOtp: otp });
+      if (ok) dashStatus.textContent = `🔐 OTP ${otp} sent to Customer dashboard!`;
+    };
+
+    window.completeDeliveryWithOtp = async function(docId) {
+      const input = document.getElementById(`verifyOtpInput-${docId}`);
+      const entered = input ? input.value.trim() : "";
+      const orderObj = orders.find((o) => o.id === docId);
+      if (!orderObj || !orderObj.deliveryOtp) {
+        dashStatus.textContent = "Generate & send OTP first.";
+        return;
+      }
+      if (entered !== String(orderObj.deliveryOtp)) {
+        dashStatus.textContent = "❌ OTP mismatch! Ask Customer for the OTP shown on their dashboard.";
+        return;
+      }
+      const ok = await safeSetDoc(doc(db, "portal_orders", docId), {
+        status: "Delivered",
+        otpVerified: true,
+        deliveredAt: new Date().toLocaleString()
+      });
+      if (ok) dashStatus.textContent = `✅ OTP verified! Order ${orderObj.orderCode} marked Delivered & totals updated.`;
+    };
+
+    window.dispatchNextBoy = async function(docId) {
+      const boys = accounts.filter((a) => a.role === "Delivery Boy");
+      if (!boys.length) {
+        dashStatus.textContent = "No Delivery Boys available in queue.";
+        return;
+      }
+      const orderObj = orders.find((o) => o.id === docId);
+      const currentIdx = boys.findIndex((b) => b.username === orderObj?.assignedTo);
+      const nextBoy = boys[(currentIdx + 1) % boys.length];
+      const ok = await safeSetDoc(doc(db, "portal_orders", docId), {
+        assignedTo: nextBoy.username,
+        dispatchQueue: boys.map((b) => b.username)
+      });
+      if (ok) dashStatus.textContent = `⏭️ Automatically dispatched to ${nextBoy.name || nextBoy.username}!`;
     };
 
     window.assignOrderBoy = async function(docId, boyUsername) {
@@ -1416,47 +1641,45 @@
     document.getElementById("customerOrderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const item = document.getElementById("orderItemInput").value.trim();
+      const amount = Number(document.getElementById("orderAmountInput").value) || 0;
+      const extraAmount = Number(document.getElementById("orderExtraInput").value) || 0;
       const address = document.getElementById("orderAddressInput").value.trim();
       if (!item || !address) return;
 
-      const orderCode = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+      const nextOrderNum = (Number(settings.orderCounter) || orders.length) + 1;
+      const orderCode = `TN${String(nextOrderNum).padStart(2, "0")}`;
       const docId = `ord-${Date.now()}`;
+      const boys = accounts.filter((a) => a.role === "Delivery Boy");
+      const firstBoy = boys.length ? boys[0].username : "Unassigned";
+      const locText = await getCurrentLocationText();
+
       const ok = await safeSetDoc(doc(db, "portal_orders", docId), {
         orderCode,
         item,
+        amount,
+        extraAmount,
         address,
+        locationText: locText,
+        routedTo: ["SP Admin", "Admin Office"],
+        dispatchQueue: boys.map((b) => b.username),
         customerName: currentSessionUser?.name || currentSessionUser?.username || "Customer",
         customerUsername: currentSessionUser?.username || "customer",
         customerPhone: currentSessionUser?.phone || "9441127084",
-        assignedTo: "Unassigned",
+        assignedTo: firstBoy,
         status: "Pending",
         createdAt: new Date().toLocaleString(),
         timestamp: Date.now()
       });
       if (!ok) return;
+      await safeSetDoc(settingsDocRef, { orderCounter: nextOrderNum });
       e.target.reset();
-      dashStatus.textContent = `✅ Order ${orderCode} submitted! SP Admin & Delivery Boy can see it live right now.`;
+      dashStatus.textContent = `✅ Booking ${orderCode} routed to SP Admin, Admin Office & Delivery Boy queue!`;
     });
-
-    function updatePermissionUI() {
-      if (adminCreationPermitted) {
-        permBadge.textContent = "Permitted (Admin Creation Enabled)";
-        permBadge.className = "pill-granted";
-        createAdminBtn.disabled = false;
-        createAdminBtn.style.opacity = "1";
-      } else {
-        permBadge.textContent = "Pending Admin Approval";
-        permBadge.className = "pill-locked";
-        createAdminBtn.disabled = true;
-        createAdminBtn.style.opacity = "0.6";
-      }
-    }
 
     function openAccountDashboard(role, accountNo, loginId, userObj = null, previewMode = false) {
       const isAdminOffice = role === "Admin Office";
       isAdminPreviewMode = Boolean(previewMode);
       currentSessionUser = userObj || { role, account: accountNo, username: loginId, name: loginId, phone: loginId };
-      adminCreationPermitted = isAdminOffice;
       const activeTn = isAdminOffice ? (settings.adminTn || DEFAULT_ADMIN_TN) : (accountNo || DEFAULT_ADMIN_TN);
 
       document.getElementById("dashHeading").textContent = `Account Opened — ${loginId}`;
@@ -1479,7 +1702,6 @@
       customerDashboard.classList.toggle("hidden", role !== "Customer");
 
       applySettingsToUI();
-      updatePermissionUI();
       refreshActiveDashboard();
 
       authCard.classList.add("hidden");
@@ -1594,23 +1816,16 @@
       adminTnMsg.textContent = `📋 Copied ${currentAdminTnDisplay.textContent.trim()}!`;
     });
 
-    grantPermBtn.addEventListener("click", () => {
-      adminCreationPermitted = true;
-      updatePermissionUI();
-      dashStatus.textContent = "Admin Creation Account Permission granted.";
-    });
-
     document.getElementById("createAdminForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!adminCreationPermitted) {
-        dashStatus.textContent = "Please grant Admin Creation Permission first.";
-        return;
-      }
       const role = document.getElementById("newAdminRole").value;
       const name = document.getElementById("newAdminName").value.trim();
-      const account = document.getElementById("newAdminAccount").value.trim().toUpperCase();
+      const manualTn = document.getElementById("newAdminAccount").value.trim().toUpperCase();
       const user = document.getElementById("newAdminUser").value.trim();
       const pass = document.getElementById("newAdminPass").value;
+
+      const { nextNum, tn } = nextSerialTn(role);
+      const account = manualTn || tn;
 
       const docId = `acc-${Date.now()}`;
       const ok = await safeSetDoc(doc(db, "portal_accounts", docId), {
@@ -1622,6 +1837,7 @@
         password: pass
       });
       if (!ok) return;
+      await safeSetDoc(settingsDocRef, { serialCounter: nextNum });
       e.target.reset();
       dashStatus.textContent = `✅ Created ${role} account (${account}) — Now live on all devices!`;
     });
