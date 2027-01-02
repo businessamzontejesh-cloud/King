@@ -121,7 +121,7 @@
           </div>
           <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
             <div class="text-lg">⚡</div>
-            <div class="font-bold text-orange-100 mt-1">5 Roles</div>
+            <div class="font-bold text-orange-100 mt-1">4 Roles</div>
           </div>
         </div>
       </div>
@@ -179,7 +179,6 @@
               <select id="regRole" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm bg-white font-semibold">
                 <option value="customer">Customer Login Admin (కస్టమర్)</option>
                 <option value="delivery">Delivery Boy Portal (డెలివరీ బాయ్)</option>
-                <option value="delivery_admin">Delivery Boy Admin (డెలివరీ అడ్మిన్)</option>
                 <option value="admin">Admin Office (అడ్మిన్ ఆఫీస్)</option>
                 <option value="super_admin">SP Admin / Super Admin (ఎస్‌పి అడ్మిన్)</option>
               </select>
@@ -482,7 +481,6 @@
     const ROLE_META = {
       customer: { label: 'Customer Login Admin', portal: 'customer', canSwitch: false, showCart: true },
       delivery: { label: 'Delivery Boy Portal', portal: 'delivery', canSwitch: false, showCart: false },
-      delivery_admin: { label: 'Delivery Boy Admin', portal: 'delivery', canSwitch: 'delivery_only', showCart: true },
       admin: { label: 'Admin Office', portal: 'admin', canSwitch: 'all', showCart: true },
       super_admin: { label: 'SP Admin (Super Admin)', portal: 'admin', canSwitch: 'all', showCart: true }
     };
@@ -521,6 +519,7 @@
       try {
         const raw = localStorage.getItem(ACCOUNTS_KEY);
         accounts = raw ? JSON.parse(raw) : [];
+        accounts = accounts.map(acc => acc.role === 'delivery_admin' ? { ...acc, role: 'delivery' } : acc);
       } catch (e) {
         accounts = [];
       }
@@ -600,7 +599,7 @@
       document.getElementById('appMain').classList.remove('hidden');
       document.getElementById('sessionBar').classList.remove('hidden');
 
-      document.getElementById('sessionUserBadge').textContent = `${account.name} • ${meta.label}`;
+      document.getElementById('sessionUserBadge').textContent = `${account.name} •${meta.label}`;
 
       const switcher = document.getElementById('roleSwitcherNav');
       const btnCustomer = document.getElementById('role-customer');
@@ -612,11 +611,6 @@
         btnCustomer.classList.remove('hidden');
         btnDelivery.classList.remove('hidden');
         btnAdmin.classList.remove('hidden');
-      } else if (meta.canSwitch === 'delivery_only') {
-        switcher.classList.remove('hidden');
-        btnCustomer.classList.remove('hidden');
-        btnDelivery.classList.remove('hidden');
-        btnAdmin.classList.add('hidden');
       } else {
         switcher.classList.add('hidden');
       }
@@ -700,368 +694,4 @@
               <p class="text-sm font-extrabold text-slate-900 mt-1">₹${item.price}</p>
             </div>
           </div>
-          <button onclick="addToCart(${item.id})" class="mt-4 w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">
-            + Add to Cart
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function addToCart(id) {
-      const dish = menuItems.find(m => m.id === id);
-      if (!dish) return;
-      const existing = cart.find(c => c.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...dish, qty: 1 });
-      updateCartBadge();
-      showToast(`Added ${dish.name} to cart`);
-    }
-
-    function updateCartBadge() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cartBadge').textContent = count;
-    }
-
-    function openCheckoutModal() {
-      const list = document.getElementById('cartItemsList');
-      if (cart.length === 0) {
-        list.innerHTML = '<p class="py-4 text-center text-slate-500">Your cart is empty.</p>';
-      } else {
-        list.innerHTML = cart.map((item, idx) => `
-          <div class="py-2 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-semibold text-slate-900">${item.name}</div>
-              <div class="text-xs text-slate-500">₹${item.price} × ${item.qty}</div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded bg-orange-100 text-orange-800 font-bold">-</button>
-              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded bg-orange-100 text-orange-800 font-bold">+</button>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
-      document.getElementById('cartTotal').textContent = `₹${subtotal > 0 ? subtotal + 30 : 0}`;
-      document.getElementById('checkoutModal').classList.remove('hidden');
-    }
-
-    function closeCheckoutModal() {
-      document.getElementById('checkoutModal').classList.add('hidden');
-    }
-
-    function changeQty(idx, delta) {
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      updateCartBadge();
-      openCheckoutModal();
-    }
-
-    function selectPayMethod(method) {
-      selectedPayment = method;
-      document.querySelectorAll('.pay-opt').forEach(btn => {
-        const active = btn.textContent === method;
-        btn.className = active
-          ? 'pay-opt py-2 rounded-xl border-2 border-orange-600 bg-orange-50 text-orange-700'
-          : 'pay-opt py-2 rounded-xl border border-slate-200 text-slate-700';
-      });
-    }
-
-    function completePayment() {
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const total = subtotal > 0 ? subtotal + 30 : 30;
-      revenueTotal += total;
-      orderCount += 1;
-      currentStepIndex = 0;
-      const newId = '#OB-' + Math.floor(4100 + Math.random() * 899);
-      document.getElementById('orderIdLabel').textContent = newId;
-      ordersLog.unshift({
-        id: newId,
-        customer: currentUser ? currentUser.name : 'Guest Customer',
-        rider: 'Suresh',
-        payment: `${selectedPayment} • Paid`,
-        status: ORDER_STEPS[0].key
-      });
-      cart = [];
-      updateCartBadge();
-      renderSteps();
-      renderAdminStats();
-      closeCheckoutModal();
-      showToast(`Payment via ${selectedPayment} successful! Order ${newId} placed.`);
-    }
-
-    function renderSteps() {
-      const container = document.getElementById('stepsContainer');
-      const current = ORDER_STEPS[currentStepIndex];
-      document.getElementById('orderStatusLabel').textContent = `${current.key} (${current.te})`;
-      document.getElementById('etaLabel').textContent = currentStepIndex === 4 ? 'Arrived' : `${Math.max(4, (4 - currentStepIndex) * 6)} mins`;
-
-      container.innerHTML = ORDER_STEPS.map((step, i) => {
-        const done = i <= currentStepIndex;
-        return `
-          <div class="rounded-xl p-3 border text-center transition ${done ? 'bg-orange-600 text-white border-orange-600 shadow-sm' : 'bg-orange-50 text-slate-500 border-orange-200'}">
-            <div class="text-lg">${step.icon}</div>
-            <div class="text-xs font-bold mt-1">${step.key}</div>
-            <div class="text-[11px] opacity-90">${step.te}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function advanceOrderStep() {
-      if (currentStepIndex < ORDER_STEPS.length - 1) {
-        currentStepIndex += 1;
-        renderSteps();
-        showToast(`Order moved to: ${ORDER_STEPS[currentStepIndex].key}`);
-      } else {
-        showToast('Order is already Delivered!');
-      }
-    }
-
-    function resetDemoOrder() {
-      currentStepIndex = 0;
-      photoLockVerified = false;
-      riderPos = [customerPos[0] + 0.022, customerPos[1] + 0.024];
-      document.getElementById('photoLockBadge').className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold';
-      document.getElementById('photoLockBadge').textContent = '🔒 Photo Lock: Pending';
-      renderSteps();
-      updateMapTelemetry(true);
-      showToast('Demo order reset.');
-    }
-
-    function handlePhotoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        photoProofDataUrl = reader.result;
-        document.getElementById('riderProofImg').src = photoProofDataUrl;
-        document.getElementById('riderPhotoPreview').classList.remove('hidden');
-        document.getElementById('customerPhotoProof').innerHTML = `
-          <img src="${photoProofDataUrl}" alt="Proof" class="w-full h-36 object-cover rounded-lg mb-2" />
-          <div class="font-semibold text-orange-800">Photo uploaded — waiting for OTP lock verification.</div>
-        `;
-        showToast('Delivery proof photo attached.');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function verifyPhotoLock() {
-      const entered = document.getElementById('lockOtpInput').value.trim();
-      if (entered !== lockCode) {
-        showToast(`Invalid lock code. Use ${lockCode} to verify.`);
-        return;
-      }
-      photoLockVerified = true;
-      currentStepIndex = ORDER_STEPS.length - 1;
-      renderSteps();
-      const badge = document.getElementById('photoLockBadge');
-      badge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold';
-      badge.textContent = '🔓 Photo Lock: Verified';
-      if (photoProofDataUrl) {
-        document.getElementById('customerPhotoProof').innerHTML = `
-          <img src="${photoProofDataUrl}" alt="Verified Proof" class="w-full h-36 object-cover rounded-lg mb-2" />
-          <div class="font-bold text-emerald-700">✅ Photo-Lock Verified & Delivered</div>
-        `;
-      }
-      showToast('Photo-Lock verified! Order marked Delivered.');
-    }
-
-    // Haversine Distance in km
-    function haversineKm(a, b) {
-      const R = 6371;
-      const toRad = d => (d * Math.PI) / 180;
-      const dLat = toRad(b[0] - a[0]);
-      const dLon = toRad(b[1] - a[1]);
-      const h = Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
-      return (2 * R * Math.asin(Math.sqrt(h))).toFixed(2);
-    }
-
-    function initMap() {
-      try {
-        map = L.map('liveMap').setView(customerPos, 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(map);
-
-        customerMarker = L.circleMarker(customerPos, {
-          radius: 10, color: '#ffffff', weight: 2.5, fillColor: '#16a34a', fillOpacity: 1
-        }).addTo(map).bindPopup('Customer / కస్టమర్');
-
-        riderMarker = L.circleMarker(riderPos, {
-          radius: 10, color: '#ffffff', weight: 2.5, fillColor: '#ea580c', fillOpacity: 1
-        }).addTo(map).bindPopup('Delivery Boy / డెలివరీ బాయ్');
-
-        routeLine = L.polyline([customerPos, riderPos], {
-          color: '#f97316', weight: 4, dashArray: '8, 8'
-        }).addTo(map);
-
-        updateMapTelemetry(true);
-      } catch (err) {
-        console.error('Map init error:', err);
-      }
-    }
-
-    function updateMapTelemetry(fit = false) {
-      const dist = haversineKm(customerPos, riderPos);
-      document.getElementById('custCoordText').textContent = `${customerPos[0].toFixed(3)}, ${customerPos[1].toFixed(3)}`;
-      document.getElementById('riderCoordText').textContent = `${riderPos[0].toFixed(3)}, ${riderPos[1].toFixed(3)}`;
-      document.getElementById('distanceText').textContent = `${dist} km`;
-      document.getElementById('riderTripDist').textContent = `${dist} km`;
-
-      if (map && customerMarker && riderMarker && routeLine) {
-        customerMarker.setLatLng(customerPos);
-        riderMarker.setLatLng(riderPos);
-        routeLine.setLatLngs([customerPos, riderPos]);
-        if (fit) fitMapBounds();
-      }
-    }
-
-    function fitMapBounds() {
-      if (!map) return;
-      map.fitBounds(L.latLngBounds([customerPos, riderPos]), { padding: [50, 50] });
-    }
-
-    function toggleSimulation() {
-      simRunning = !simRunning;
-      document.getElementById('simToggleBtn').textContent = simRunning ? 'Pause Sim' : 'Resume Sim';
-      showToast(simRunning ? 'Live GPS simulation resumed' : 'Live GPS simulation paused');
-    }
-
-    function useBrowserGPS(role) {
-      if (!navigator.geolocation) {
-        showToast('Geolocation not supported in this browser.');
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const coords = [pos.coords.latitude, pos.coords.longitude];
-          if (role === 'customer') customerPos = coords;
-          else riderPos = coords;
-          updateMapTelemetry(true);
-          showToast(`Updated ${role} GPS location.`);
-        },
-        err => showToast(`GPS error (HTTPS/permission required): ${err.message}`)
-      );
-    }
-
-    function renderAdminStats() {
-      document.getElementById('adminOrderCount').textContent = orderCount;
-      document.getElementById('adminRevenue').textContent = '₹' + revenueTotal.toLocaleString('en-IN');
-    }
-
-    function updateAccountRole(idx, newRole) {
-      if (!accounts[idx]) return;
-      accounts[idx].role = newRole;
-      saveAccounts();
-      if (currentUser && currentUser.username === accounts[idx].username) {
-        activateSession(accounts[idx]);
-      } else {
-        renderAdminTable();
-      }
-      showToast(`Updated ${accounts[idx].username} → ${ROLE_META[newRole].label}`);
-    }
-
-    function renderAdminTable() {
-      const tbody = document.getElementById('adminOrdersTable');
-      tbody.innerHTML = ordersLog.map((o, i) => `
-        <tr>
-          <td class="py-2.5 pr-4 font-mono font-bold text-orange-700">${o.id}</td>
-          <td class="py-2.5 pr-4">${o.customer}</td>
-          <td class="py-2.5 pr-4">${o.rider}</td>
-          <td class="py-2.5 pr-4">${o.payment}</td>
-          <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">${o.status}</span></td>
-          <td class="py-2.5">
-            <button onclick="cycleLogStatus(${i})" class="text-xs font-bold text-orange-600 hover:underline">Next Stage</button>
-          </td>
-        </tr>
-      `).join('');
-
-      const accBody = document.getElementById('adminAccountsTable');
-      if (accBody) {
-        accBody.innerHTML = accounts.map((a, idx) => `
-          <tr>
-            <td class="py-2 pr-4 font-semibold text-slate-900">${a.name}</td>
-            <td class="py-2 pr-4 font-mono text-xs text-orange-700">${a.username}</td>
-            <td class="py-2 pr-4">
-              <select onchange="updateAccountRole(${idx}, this.value)" class="px-2.5 py-1 rounded-lg border border-orange-200 bg-orange-50 text-xs font-bold text-orange-900">
-                ${Object.entries(ROLE_META).map(([key, meta]) => `
-                  <option value="${key}" ${a.role === key ? 'selected' : ''}>${meta.label}</option>
-                `).join('')}
-              </select>
-            </td>
-          </tr>
-        `).join('');
-      }
-    }
-
-    function cycleLogStatus(i) {
-      const currIdx = ORDER_STEPS.findIndex(s => s.key === ordersLog[i].status);
-      const nextIdx = (currIdx + 1) % ORDER_STEPS.length;
-      ordersLog[i].status = ORDER_STEPS[nextIdx].key;
-      renderAdminTable();
-      showToast(`${ordersLog[i].id} → ${ordersLog[i].status}`);
-    }
-
-    function addCustomDish() {
-      const id = menuItems.length + 1;
-      menuItems.push({
-        id,
-        name: `Chef Special Combo #${id}`,
-        te: 'చెఫ్ స్పెషల్ కాంబో',
-        cat: 'biryani',
-        price: 320,
-        emoji: '🍲'
-      });
-      renderMenu();
-      showToast('Added new special dish to Customer menu.');
-    }
-
-    function exportOrdersJSON() {
-      const json = JSON.stringify(ordersLog, null, 2);
-      const ta = document.createElement('textarea');
-      ta.value = json;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Order log copied to clipboard.');
-      } catch (e) {
-        showToast('Copy failed.');
-      }
-      document.body.removeChild(ta);
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadAccounts();
-      renderMenu();
-      renderSteps();
-      renderAdminStats();
-      updateCartBadge();
-
-      try {
-        const savedSession = localStorage.getItem(SESSION_KEY);
-        if (savedSession) {
-          const parsed = JSON.parse(savedSession);
-          const valid = accounts.find(a => a.username === parsed.username && a.role === parsed.role);
-          if (valid) {
-            activateSession(valid);
-          }
-        }
-      } catch (e) {}
-
-      simTimer = setInterval(() => {
-        if (!simRunning || currentStepIndex === ORDER_STEPS.length - 1) return;
-        const dLat = customerPos[0] - riderPos[0];
-        const dLng = customerPos[1] - riderPos[1];
-        if (Math.hypot(dLat, dLng) > 0.0012) {
-          riderPos = [riderPos[0] + dLat * 0.06, riderPos[1] + dLng * 0.06];
-          updateMapTelemetry(false);
-        }
-      }, 2000);
-    });
-  </script>
-</body>
-</html>
+          <button onclick
