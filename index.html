@@ -1,661 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nanepalli Tejesh Kumar — Command Portal</title>
-  <style>
-    :root {
-      --navy: #0c1f3d;
-      --navy-2: #122a52;
-      --amber: #f5a600;
-      --amber-hover: #e09600;
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --border: #dfe4ec;
-      --text: #1c2430;
-      --muted: #667387;
-      --accent-purple: #5b3df5;
-      --danger: #991b1b;
-      --success: #15803d;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    .top-alert-bar {
-      background: var(--danger);
-      color: #fff;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      text-align: center;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .top-alert-badge {
-      background: var(--amber);
-      color: var(--navy);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .speaker-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      color: #fff;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .header { background: var(--navy); color: #fff; padding: 18px 24px 22px; }
-    .header-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
-    .badge-box { justify-self: start; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-
-    .photo-slot {
-      width: 68px;
-      height: 68px;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 12px;
-      line-height: 1.25;
-      color: #f3f5f8;
-      background: rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-    }
-
-    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .dash-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .photo-top-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .photo-top-btn.danger { background: rgba(220, 38, 38, 0.85); border-color: rgba(255, 255, 255, 0.25); }
-    .badge-label { font-size: 11px; color: #cbd5e1; white-space: nowrap; }
-    .brand-center { text-align: center; }
-
-    .ntk-ring {
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      border: 3px solid var(--amber);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      background: var(--navy-2);
-    }
-
-    .brand-title { font-size: clamp(20px, 3vw, 30px); font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; }
-    .brand-tagline { margin-top: 6px; font-size: 13px; color: #f6d37a; }
-    .header-actions { justify-self: end; display: flex; flex-direction: column; gap: 8px; min-width: 175px; }
-
-    .helpline-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 8px;
-      padding: 8px 12px;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    .helpline-card strong { display: block; font-size: 13px; color: #fff; }
-    .ticker { background: var(--amber); color: var(--navy); padding: 7px 16px; font-size: 12.5px; font-weight: 700; text-align: center; }
-    .wrap { max-width: 860px; margin: 26px auto 48px; padding: 0 14px; }
-
-    .info-strip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      margin-bottom: 18px;
-    }
-
-    .sync-badge { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(12, 31, 61, 0.06); margin-bottom: 20px; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
-    .tab { padding: 15px; background: #fafbfd; border: none; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
-    .tab.active { background: #fff; color: var(--navy); border-bottom-color: var(--navy); }
-    .form-body { padding: 26px 28px 30px; }
-    .form-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
-    .role-label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
-    .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
-    .role-btn { border: 1.5px solid var(--border); background: #fff; border-radius: 8px; padding: 12px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; }
-    .role-btn.active { border-color: var(--navy); background: #f0f4fa; color: var(--navy); }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
-    .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap span { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
-    .input-wrap input, .input-wrap select, .field textarea { width: 100%; padding: 11px 12px 11px 36px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; font-family: inherit; }
-    .field textarea { padding: 11px 12px; min-height: 70px; resize: vertical; }
-    .inline-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
-    .sms-btn { padding: 11px 14px; border: none; border-radius: 8px; background: var(--amber); color: var(--navy); font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .submit-btn { width: 100%; margin-top: 6px; padding: 13px; border: none; border-radius: 8px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .hidden { display: none !important; }
-
-    .dash-top { background: var(--navy); color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .dash-top p { font-size: 12px; color: #f6d37a; margin-top: 2px; }
-    .logout-btn { background: var(--amber); color: var(--navy); border: none; border-radius: 6px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-
-    .dash-switcher {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 12px;
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 18px;
-    }
-
-    .dash-switch-btn {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .dash-switch-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .dash-switch-btn.danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-
-    .perm-banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; margin-bottom: 16px; }
-    .pill-granted { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .section-box { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px; }
-    .tn-badge { display: inline-block; background: var(--navy); color: var(--amber); padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 13px; }
-    .admin-list { margin-top: 12px; display: grid; gap: 8px; }
-    .admin-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #fafbfd; }
-    .admin-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .non-admin-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 13.5px; }
-    .role-dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-    .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
-    .stat-card .stat-num { font-size: 22px; font-weight: 800; color: var(--navy); }
-    .stat-card .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-    .order-card { background: #fafbfd; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
-    .order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-    .status-pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; background: #fef3c7; color: #92400e; }
-    .mini-btn { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .mini-btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .mini-btn.amber { background: var(--amber); color: var(--navy); border-color: var(--amber); }
-    .mini-btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
-    .msg { margin-top: 12px; font-size: 13px; color: var(--navy); min-height: 18px; font-weight: 600; }
-
-    @media (max-width: 720px) {
-      .header-inner { grid-template-columns: 1fr; text-align: center; }
-      .badge-box, .header-actions { justify-self: center; }
-      .roles { grid-template-columns: repeat(2, 1fr); }
-      .role-dash-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <div class="top-alert-bar" role="alert">
-    <span class="top-alert-badge">Alert</span>
-    <span id="topAlertText">Welcome to Nanepalli Tejesh Kumar Command Portal • Helpline: 9441127084</span>
-    <button class="speaker-btn" id="speakAlertBtn" type="button">🔊 Speak</button>
-  </div>
-
-  <header class="header">
-    <div class="header-inner">
-      <div class="badge-box">
-        <div class="photo-slot" id="headerPhotoSlot">Tejesh<br />2x2cm</div>
-        <div class="badge-label">Admin: Tejesh (2×2 cm)</div>
-      </div>
-      <div class="brand-center">
-        <div class="ntk-ring">NTK</div>
-        <h1 class="brand-title">Nanepalli Tejesh Kumar</h1>
-        <p class="brand-tagline">My duty is your responsibility • old age Sweety</p>
-      </div>
-      <div class="header-actions">
-        <div class="helpline-card">Customer Help Line <strong>9441127084</strong></div>
-      </div>
-    </div>
-  </header>
-
-  <div class="ticker">Admin Office • SP Admin • Delivery Boy • Customer Portal • 9441127084</div>
-
-  <main class="wrap">
-    <div class="info-strip">
-      <span>📞 <strong>CUSTOMER HELP NUMBERS: 9441127084</strong></span>
-      <span class="sync-badge" id="cloudSyncStatus">☁️ Connecting Live Cloud...</span>
-    </div>
-
-    <section class="card" id="authCard">
-      <div class="tabs">
-        <button class="tab active" id="tabLogin" type="button">🔒 Login</button>
-        <button class="tab" id="tabRegister" type="button">👤+ Create Account</button>
-      </div>
-      <div class="form-body">
-        <h2 class="form-title" id="formTitle">Portal Login (4-Role Hierarchy)</h2>
-        <p class="form-sub">Admin Office → SP Admin → Delivery Boy • Customer under Admin Office.</p>
-
-        <form id="loginForm">
-          <div class="role-label">Select Login Role</div>
-          <div class="roles" id="roleGroup">
-            <button class="role-btn active" type="button" data-role="Admin Office">🏢<span>Admin Office</span></button>
-            <button class="role-btn" type="button" data-role="SP Admin">🛡️<span>SP Admin</span></button>
-            <button class="role-btn" type="button" data-role="Delivery Boy">🛵<span>Delivery Boy</span></button>
-            <button class="role-btn" type="button" data-role="Customer">👤<span>Customer</span></button>
-          </div>
-          <div class="field">
-            <label for="loginId">Mobile Number / Username</label>
-            <div class="input-wrap"><span>📞</span><input id="loginId" type="text" placeholder="9441127084" required /></div>
-          </div>
-          <div class="field">
-            <label for="password">Password</label>
-            <div class="input-wrap"><span>🔑</span><input id="password" type="password" placeholder="9441127084" required /></div>
-          </div>
-          <button class="submit-btn" type="submit">→] Sign In</button>
-        </form>
-
-        <form id="registerForm" class="hidden">
-          <div class="field">
-            <label for="regRole">Account Role</label>
-            <div class="input-wrap">
-              <span>🛡️</span>
-              <select id="regRole">
-                <option value="Customer">Customer</option>
-                <option value="Delivery Boy">Delivery Boy</option>
-                <option value="SP Admin">SP Admin</option>
-                <option value="Admin Office">Admin Office</option>
-              </select>
-            </div>
-          </div>
-          <div class="field"><label for="regName">Full Name</label><div class="input-wrap"><span>👤</span><input id="regName" type="text" required /></div></div>
-          <div class="field"><label for="regUsername">Username</label><div class="input-wrap"><span>@</span><input id="regUsername" type="text" required /></div></div>
-          <div class="field">
-            <label for="regPhone">10-Digit Phone</label>
-            <div class="inline-row">
-              <div class="input-wrap"><span>📱</span><input id="regPhone" type="tel" maxlength="10" required /></div>
-              <button class="sms-btn" id="sendSmsBtn" type="button">Send OTP</button>
-            </div>
-          </div>
-          <div class="field"><label for="regPassword">Password</label><div class="input-wrap"><span>🔑</span><input id="regPassword" type="password" required /></div></div>
-          <button class="submit-btn" type="submit">Create Account</button>
-        </form>
-        <div class="msg" id="statusMsg"></div>
-      </div>
-    </section>
-
-    <section class="card hidden" id="accountDashboard">
-      <div class="dash-top">
-        <div>
-          <h2 id="dashHeading">Opened Account</h2>
-          <p id="dashMeta">Role: Admin Office • TN-0001-OFF1</p>
-        </div>
-        <div class="dash-top-actions">
-          <button class="photo-top-btn" id="uploadPhotoBtn" type="button">📷 Photo</button>
-          <button class="photo-top-btn danger" id="removePhotoBtn" type="button">🗑️ Photo</button>
-          <button class="logout-btn" id="logoutBtn" type="button">Sign Out</button>
-        </div>
-      </div>
-      <input type="file" id="adminPhotoFileInput" accept="image/*" class="hidden" />
-
-      <div class="form-body">
-        <!-- All 4 Dashboards Quick Switcher (for Admin Office) -->
-        <div class="dash-switcher hidden" id="adminDashSwitcher">
-          <button class="dash-switch-btn active" type="button" data-view="Admin Office">🏢 Admin Office</button>
-          <button class="dash-switch-btn" type="button" data-view="SP Admin">🛡️ SP Dashboard</button>
-          <button class="dash-switch-btn" type="button" data-view="Delivery Boy">🛵 Delivery Boy</button>
-          <button class="dash-switch-btn" type="button" data-view="Customer">👤 Customer</button>
-          <button class="dash-switch-btn danger" type="button" id="deleteAllAccountsBtn">🗑️ Delete All Accounts</button>
-          <button class="dash-switch-btn danger" type="button" id="deleteAllOrdersBtn">🧹 Delete All Orders</button>
-        </div>
-
-        <div id="adminOfficeView" class="hidden">
-          <div class="role-dash-grid">
-            <div class="stat-card"><div class="stat-num" id="admStatAccounts">0</div><div class="stat-label">Total Accounts</div></div>
-            <div class="stat-card"><div class="stat-num" id="admStatDone">0</div><div class="stat-label">Completed Orders</div></div>
-            <div class="stat-card"><div class="stat-num" id="admStatAmount">₹0</div><div class="stat-label">Amount Received</div></div>
-          </div>
-
-          <form id="createAdminForm">
-            <h3 class="form-title" style="font-size:17px;">Create Account (Admin / SP / Delivery Boy / Customer)</h3>
-            <div class="field">
-              <label for="newAdminRole">Role</label>
-              <div class="input-wrap">
-                <span>🛡️</span>
-                <select id="newAdminRole">
-                  <option value="SP Admin">SP Admin</option>
-                  <option value="Delivery Boy">Delivery Boy</option>
-                  <option value="Customer">Customer</option>
-                  <option value="Admin Office">Admin Office</option>
-                </select>
-              </div>
-            </div>
-            <div class="field"><label for="newAdminName">Full Name</label><div class="input-wrap"><span>👤</span><input id="newAdminName" type="text" required /></div></div>
-            <div class="field"><label for="newAdminUser">Username / Mobile</label><div class="input-wrap"><span>📞</span><input id="newAdminUser" type="text" required /></div></div>
-            <div class="field"><label for="newAdminPass">Password</label><div class="input-wrap"><span>🔑</span><input id="newAdminPass" type="password" required /></div></div>
-            <button class="submit-btn" type="submit">Create Live Account</button>
-          </form>
-
-          <div class="section-box">
-            <div class="role-label">All Cloud Accounts (Open / Delete)</div>
-            <div class="admin-list" id="adminAccountList"></div>
-          </div>
-
-          <div class="section-box">
-            <div class="role-label">All Live Orders</div>
-            <div id="adminOrderList"></div>
-          </div>
-        </div>
-
-        <div id="spAdminDashboard" class="hidden">
-          <div class="perm-banner">
-            <div><div class="role-label">🛡️ SP Dashboard</div><span class="tn-badge">TN-0002-SP1</span></div>
-            <span class="pill-granted">Live Sync</span>
-          </div>
-          <div class="role-dash-grid">
-            <div class="stat-card"><div class="stat-num" id="spStatBoys">0</div><div class="stat-label">Delivery Boys</div></div>
-            <div class="stat-card"><div class="stat-num" id="spStatPending">0</div><div class="stat-label">Active Orders</div></div>
-            <div class="stat-card"><div class="stat-num" id="spStatDone">0</div><div class="stat-label">Completed</div></div>
-          </div>
-          <div id="spOrderList"></div>
-        </div>
-
-        <div id="deliveryBoyDashboard" class="hidden">
-          <div class="perm-banner">
-            <div><div class="role-label">🛵 Delivery Boy Dashboard</div><span class="tn-badge">DEL-DESK</span></div>
-            <span class="pill-granted">Duty Ready</span>
-          </div>
-          <div id="deliveryTaskList"></div>
-        </div>
-
-        <div id="customerDashboard" class="hidden">
-          <div class="perm-banner">
-            <div><div class="role-label">👤 Customer Dashboard</div><strong id="customerWelcomeName">Customer</strong></div>
-            <span class="pill-granted">Helpline: 9441127084</span>
-          </div>
-          <div id="customerOrderList"></div>
-        </div>
-
-        <div class="msg" id="dashStatus"></div>
-      </div>
-    </section>
-  </main>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot, getDocs
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCKM4ZZPGOIRbk4pcMxaBcke3fQQWtd__w",
-      authDomain: "ntk-command-portal.firebaseapp.com",
-      projectId: "ntk-command-portal",
-      storageBucket: "ntk-command-portal.firebasestorage.app",
-      messagingSenderId: "972821123496",
-      appId: "1:972821123496:web:a95ff0f30145464f888d9d",
-      measurementId: "G-PZH54EYDVY"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const settingsDocRef = doc(db, "portal_settings", "main");
-
-    const DEFAULT_ADMIN_ID = "admin-default";
-    let accounts = [{
-      id: DEFAULT_ADMIN_ID,
-      role: "Admin Office",
-      name: "Nanepalli Tejesh Kumar",
-      account: "TN-0001-OFF1",
-      username: "9441127084",
-      phone: "9441127084",
-      password: "9441127084"
-    }];
-    let orders = [];
-    let selectedRole = "Admin Office";
-    let currentSessionUser = null;
-    let activeAdminView = "Admin Office";
-
-    const cloudSyncStatus = document.getElementById("cloudSyncStatus");
-    const authCard = document.getElementById("authCard");
-    const accountDashboard = document.getElementById("accountDashboard");
-    const dashStatus = document.getElementById("dashStatus");
-    const statusMsg = document.getElementById("statusMsg");
-
-    onSnapshot(settingsDocRef, (snap) => {
-      cloudSyncStatus.textContent = "🟢 Live Cloud Synced";
-      if (snap.exists() && snap.data().adminPhoto) {
-        document.getElementById("headerPhotoSlot").innerHTML = `<img src="${snap.data().adminPhoto}" alt="Admin" />`;
-      }
-    });
-
-    onSnapshot(collection(db, "portal_accounts"), (snapshot) => {
-      const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      accounts = list.length ? list : [{
-        id: DEFAULT_ADMIN_ID,
-        role: "Admin Office",
-        name: "Nanepalli Tejesh Kumar",
-        account: "TN-0001-OFF1",
-        username: "9441127084",
-        phone: "9441127084",
-        password: "9441127084"
-      }];
-      renderAll();
-    });
-
-    onSnapshot(collection(db, "portal_orders"), (snapshot) => {
-      orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      renderAll();
-    });
-
-    document.querySelectorAll(".role-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".role-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedRole = btn.dataset.role;
-      });
-    });
-
-    tabLogin.addEventListener("click", () => {
-      tabLogin.classList.add("active"); tabRegister.classList.remove("active");
-      loginForm.classList.remove("hidden"); registerForm.classList.add("hidden");
-    });
-    tabRegister.addEventListener("click", () => {
-      tabRegister.classList.add("active"); tabLogin.classList.remove("active");
-      registerForm.classList.remove("hidden"); loginForm.classList.add("hidden");
-    });
-
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const loginId = document.getElementById("loginId").value.trim();
-      const pass = document.getElementById("password").value;
-      const match = accounts.find((a) => a.role === selectedRole && (a.username === loginId || a.phone === loginId) && a.password === pass);
-      if (!match) {
-        statusMsg.textContent = "Invalid credentials (Default Admin: 9441127084 / 9441127084).";
-        return;
-      }
-      openDashboard(match, match.role);
-    });
-
-    registerForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const role = document.getElementById("regRole").value;
-      const name = document.getElementById("regName").value.trim();
-      const username = document.getElementById("regUsername").value.trim();
-      const phone = document.getElementById("regPhone").value.trim();
-      const password = document.getElementById("regPassword").value;
-      const id = `acc-${Date.now()}`;
-      await setDoc(doc(db, "portal_accounts", id), { role, name, username, phone, password, account: `TN-${Date.now().toString().slice(-4)}` });
-      registerForm.reset();
-      statusMsg.textContent = "✅ Account created & synced!";
-    });
-
-    createAdminForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const role = document.getElementById("newAdminRole").value;
-      const name = document.getElementById("newAdminName").value.trim();
-      const user = document.getElementById("newAdminUser").value.trim();
-      const pass = document.getElementById("newAdminPass").value;
-      const id = `acc-${Date.now()}`;
-      await setDoc(doc(db, "portal_accounts", id), { role, name, username: user, phone: user, password: pass, account: `TN-${Date.now().toString().slice(-4)}` });
-      createAdminForm.reset();
-      dashStatus.textContent = `✅ Created ${role}: ${name}`;
-    });
-
-    document.querySelectorAll(".dash-switch-btn[data-view]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".dash-switch-btn[data-view]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeAdminView = btn.dataset.view;
-        setVisibleDashboard(activeAdminView, true);
-      });
-    });
-
-    deleteAllAccountsBtn.addEventListener("click", async () => {
-      if (!confirm("Delete ALL non-default accounts from Cloud?")) return;
-      const snap = await getDocs(collection(db, "portal_accounts"));
-      for (const d of snap.docs) {
-        if (d.id !== DEFAULT_ADMIN_ID) await deleteDoc(doc(db, "portal_accounts", d.id));
-      }
-      dashStatus.textContent = "🗑️ All non-admin accounts deleted.";
-    });
-
-    deleteAllOrdersBtn.addEventListener("click", async () => {
-      if (!confirm("Delete ALL orders from Cloud?")) return;
-      const snap = await getDocs(collection(db, "portal_orders"));
-      for (const d of snap.docs) {
-        await deleteDoc(doc(db, "portal_orders", d.id));
-      }
-      dashStatus.textContent = "🧹 All orders deleted.";
-    });
-
-    window.deleteSingleAccount = async function(id) {
-      if (id === DEFAULT_ADMIN_ID) {
-        dashStatus.textContent = "Default Admin Office account cannot be deleted.";
-        return;
-      }
-      await deleteDoc(doc(db, "portal_accounts", id));
-      dashStatus.textContent = "🗑️ Account deleted.";
-    };
-
-    window.openAccountById = function(id) {
-      const acc = accounts.find((a) => a.id === id);
-      if (acc) openDashboard(acc, acc.role);
-    };
-
-    function setVisibleDashboard(role, isAdminSwitcher = false) {
-      adminDashSwitcher.classList.toggle("hidden", !(currentSessionUser?.role === "Admin Office" || isAdminSwitcher));
-      adminOfficeView.classList.toggle("hidden", role !== "Admin Office");
-      spAdminDashboard.classList.toggle("hidden", role !== "SP Admin");
-      deliveryBoyDashboard.classList.toggle("hidden", role !== "Delivery Boy");
-      customerDashboard.classList.toggle("hidden", role !== "Customer");
-      renderAll();
-    }
-
-    function openDashboard(user, role) {
-      currentSessionUser = user;
-      activeAdminView = role;
-      document.getElementById("dashHeading").textContent = `Account — ${user.name || user.username}`;
-      document.getElementById("dashMeta").textContent = `Role: ${role} • ${user.account || user.phone || ""}`;
-      document.querySelectorAll(".dash-switch-btn[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === role));
-      setVisibleDashboard(role, role === "Admin Office");
-      authCard.classList.add("hidden");
-      accountDashboard.classList.remove("hidden");
-    }
-
-    function renderAll() {
-      const completed = orders.filter((o) => o.status === "Delivered");
-      const totalAmt = completed.reduce((s, o) => s + (Number(o.amount) || 0), 0);
-      document.getElementById("admStatAccounts").textContent = accounts.length;
-      document.getElementById("admStatDone").textContent = completed.length;
-      document.getElementById("admStatAmount").textContent = `₹${totalAmt}`;
-
-      document.getElementById("adminAccountList").innerHTML = accounts.map((a) => `
-        <div class="admin-item">
-          <div><strong>${a.role}</strong> — ${a.name || a.username} (${a.username})</div>
-          <div class="admin-item-actions">
-            <button class="mini-btn amber" type="button" onclick="openAccountById('${a.id}')">Open</button>
-            ${a.id !== DEFAULT_ADMIN_ID ? `<button class="mini-btn danger" type="button" onclick="deleteSingleAccount('${a.id}')">Delete</button>` : ""}
-          </div>
-        </div>
-      `).join("");
-
-      const orderHtml = orders.length
-        ? orders.map((o) => `<div class="order-card"><div class="order-head"><strong>${o.orderCode || o.id}: ${o.item || "Order"}</strong><span class="status-pill">${o.status || "Pending"}</span></div><div>₹${Number(o.amount) || 0} • ${o.address || ""}</div></div>`).join("")
-        : `<div class="non-admin-card">No orders.</div>`;
-
-      document.getElementById("adminOrderList").innerHTML = orderHtml;
-      document.getElementById("spOrderList").innerHTML = orderHtml;
-      document.getElementById("deliveryTaskList").innerHTML = orderHtml;
-      document.getElementById("customerOrderList").innerHTML = orderHtml;
-
-      document.getElementById("spStatBoys").textContent = accounts.filter((a) => a.role === "Delivery Boy").length;
-      document.getElementById("spStatPending").textContent = orders.filter((o) => o.status !== "Delivered").length;
-      document.getElementById("spStatDone").textContent = completed.length;
-      document.getElementById("customerWelcomeName").textContent = currentSessionUser?.name || "Customer";
-    }
-
-    uploadPhotoBtn.addEventListener("click", () => adminPhotoFileInput.click());
-    adminPhotoFileInput.addEventListener("change", (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = async () => {
-        await setDoc(settingsDocRef, { adminPhoto: r.result }, { merge: true });
-        document.getElementById("headerPhotoSlot").innerHTML = `<img src="${r.result}" alt="Admin" />`;
-      };
-      r.readAsDataURL(f);
-    });
-    removePhotoBtn.addEventListener("click", async () => {
-      await setDoc(settingsDocRef, { adminPhoto: "" }, { merge: true });
-      document.getElementById("headerPhotoSlot").innerHTML = "Tejesh<br />2x2cm";
-    });
-    speakAlertBtn.addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(topAlertText.textContent));
-    });
-    logoutBtn.addEventListener("click", () => {
-      currentSessionUser = null;
-      accountDashboard.classList.add("hidden");
-      authCard.classList.remove("hidden");
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... const STORAGE_KEYS = { USERS: 'ntk_portal_users_v5', DELETED: 'ntk_portal_deleted_v5', ORDERS: 'ntk_portal_orders_v5', SESSION: 'ntk_portal_session_v5', RESTAURANTS: 'ntk_restaurants_v1', CUSTOMER_HIDDEN: 'ntk_customer_hidden_restaurants_v1', EVENING_SYNC: 'ntk_evening_sync_day_v1', }; // ... existing code ... const DEFAULT_RESTAURANTS = [ { id: 'rest-1', name: 'S.Kota Spice Kitchen', cuisine: 'Biryani, Andhra Meals, Starters', zone: 'S.Kota Main Road', rating: '4.6', eta: '25-35 mins', badge: '50% OFF up to ₹100', accent: 'from-orange-500 to-amber-500', assignedDeliveryIds: [], items: [ { id: 'i-101', name: 'Chicken Dum Biryani', price: 240, category: 'Biryani', desc: 'Aromatic basmati rice slow-cooked with spices & raita.' }, { id: 'i-102', name: 'Paneer 65 Bowl', price: 180, category: 'Starters', desc: 'Crispy spiced cottage cheese cubes with curry leaf glaze.' }, { id: 'i-103', name: 'Gongura Mutton Pulao', price: 320, category: 'Biryani', desc: 'Tangy sorrel leaf rice paired with tender mutton.' } ] }, { id: 'rest-2', name: 'Orange Orchard Cafe', cuisine: 'Juices, Bowls, Wood-Fired Pizza', zone: 'Clock Tower Circle', rating: '4.8', eta: '15-25 mins', badge: 'Fresh Citrus Pick', accent: 'from-amber-500 to-orange-600', assignedDeliveryIds: [], items: [ { id: 'i-201', name: 'Fresh Nagpur Orange Juice', price: 95, category: 'Beverages', desc: 'Cold-pressed orchard oranges, zero added sugar.' }, { id: 'i-202', name: 'Margherita Sourdough Pizza', price: 260, category: 'Mains', desc: 'San Marzano tomato sauce, basil, mozzarella.' }, { id: 'i-203', name: 'Citrus Berry Smoothie', price: 130, category: 'Beverages', desc: 'Orange, strawberry, yogurt & chia seeds.' } ] }, { id: 'rest-3', name: 'Krishna Tiffin House', cuisine: 'South Indian, Dosa, Filter Coffee', zone: 'Temple Street', rating: '4.7', eta: '20-30 mins', badge: 'Top Rated', accent: 'from-orange-600 to-red-500', assignedDeliveryIds: [], items: [ { id: 'i-301', name: 'Ghee Karam Podi Dosa', price: 110, category: 'Tiffins', desc: 'Crisp dosa with homemade podi, chutneys & sambar.' }, { id: 'i-302', name: 'Idli Vada Combo (4 pcs)', price: 85, category: 'Tiffins', desc: 'Steamed fluffy idlis & crispy medu vadas.' }, { id: 'i-303', name: 'Kumbakonam Filter Coffee', price: 55, category: 'Beverages', desc: 'Frothy decoction brewed in brass davara.' } ] } ]; // UI Runtime State let uiState = { authMode: 'login', // 'login' | 'signup' loginPortal: 'Admin', // 'Admin' | 'Customer' | 'Delivery' adminTab: 'users', // 'users' | 'restaurants' | 'orders' | 'deleted' customerRestaurantId: null, customerTab: 'menu', // 'menu' | 'orders' cart: {}, // itemId -> { item, restaurantId, restaurantName, qty } showPasswordInHeader: false }; // ... existing code ... function getSession() { return readStorage(STORAGE_KEYS.SESSION, null); } function setSession(user) { writeStorage(STORAGE_KEYS.SESSION, user); } function clearSession() { localStorage.removeItem(STORAGE_KEYS.SESSION); } // Shared Restaurant Catalog Helpers (synced across all Customer accounts) function getRestaurants() { let list = readStorage(STORAGE_KEYS.RESTAURANTS, null); if (!Array.isArray(list)) { list = DEFAULT_RESTAURANTS; writeStorage(STORAGE_KEYS.RESTAURANTS, list); } return list; } function saveRestaurants(list) { writeStorage(STORAGE_KEYS.RESTAURANTS, list); } function getDeliveryBoys() { return getUsers().filter(u => u.role === 'Delivery'); } // Per-Customer Hidden Restaurants + Automatic Evening Restoration (17:00+ IST) function getEveningSyncKey() { const now = new Date(); const yyyy = now.getFullYear(); const mm = String(now.getMonth() + 1).padStart(2, '0'); const dd = String(now.getDate()).padStart(2, '0'); return `${yyyy}-${mm}-${dd}-evening`; } function checkAndApplyEveningReset(force = false) { const now = new Date(); const isEvening = now.getHours() >= 17; const syncKey = getEveningSyncKey(); const lastSync = readStorage(STORAGE_KEYS.EVENING_SYNC, null); if (force || (isEvening && lastSync !== syncKey)) { writeStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, {}); writeStorage(STORAGE_KEYS.EVENING_SYNC, syncKey); return true; } return false; } function getHiddenRestaurantIds(customerId) { checkAndApplyEveningReset(false); const map = readStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, {}); return Array.isArray(map[customerId]) ? map[customerId] : []; } function setHiddenRestaurantIds(customerId, ids) { const map = readStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, {}); map[customerId] = Array.from(new Set(ids)); writeStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, map); } function hideRestaurantForCustomer(customerId, restaurantId) { const current = getHiddenRestaurantIds(customerId); current.push(restaurantId); setHiddenRestaurantIds(customerId, current); } function restoreAllRestaurantsForCustomer(customerId, simulateEvening = false) { if (simulateEvening) { writeStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, {}); writeStorage(STORAGE_KEYS.EVENING_SYNC, getEveningSyncKey()); showToast('Evening Reset applied: All Admin-published restaurants are now visible to all customers!', 'success'); } else { setHiddenRestaurantIds(customerId, []); showToast('All restaurants restored to your view.', 'success'); } renderApp(); } // ... existing code ... // Admin Dashboard function renderAdminDashboard(session) { const users = getUsers(); const deleted = getDeletedAccounts(); const orders = getOrders(); const restaurants = getRestaurants(); const revenue = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0); return ` ${renderTopBar(session)}
+Active Accounts
+
+${users.length}
+
+Restaurants
+
+${restaurants.length}
+
+Delivery Riders
+
+${users.filter(u => u.role === 'Delivery').length}
+
+Live Orders
+
+${orders.length}
+
+Order Volume
+
+₹${revenue}
+
+Accounts Directory (${users.length}) Restaurants & Menus (${restaurants.length}) Live Orders Monitor (${orders.length}) Deleted Log (${deleted.length})
+Evening Reset All Add Restaurant Create Account
+${uiState.adminTab === 'users' ? renderAdminUsersTab(users, session) : ''} ${uiState.adminTab === 'restaurants' ? renderAdminRestaurantsTab(restaurants) : ''} ${uiState.adminTab === 'orders' ? renderAdminOrdersTab(orders) : ''} ${uiState.adminTab === 'deleted' ? renderAdminDeletedTab(deleted) : ''}
+`; } // ... existing code ... function renderAdminRestaurantsTab(restaurants) { const riders = getDeliveryBoys(); const riderMap = Object.fromEntries(riders.map(r => [r.id, r.name])); return `
+${restaurants.length === 0 ? `
+No restaurants published yet. Click "Add Restaurant" to sync with all Customer accounts.
+` : restaurants.map(rest => { const assignedNames = (rest.assignedDeliveryIds || []).map(id => riderMap[id] || id); return `
+${escapeHtml(rest.name)}
+★ ${escapeHtml(rest.rating)} ${escapeHtml(rest.eta)} • ${escapeHtml(rest.zone || 'All Zones')}
+${escapeHtml(rest.cuisine)}
+
+Linked Delivery Boys: ${assignedNames.length ? escapeHtml(assignedNames.join(', ')) : 'All Delivery Boys (Open Queue)'}
+
+Add Dish Edit Restaurant Delete Restaurant
+${(rest.items || []).map(item => `
+${escapeHtml(item.name)}
+₹${escapeHtml(item.price)} • ${escapeHtml(item.category || 'Dish')}
+${escapeHtml(item.desc || '')}
+
+Edit Del
+`).join('')}
+`; })}
+`; } function openAdminRestaurantModal(restaurantId = null) { const restaurants = getRestaurants(); const existing = restaurantId ? restaurants.find(r => r.id === restaurantId) : null; const riders = getDeliveryBoys(); const selectedRiders = new Set(existing?.assignedDeliveryIds || []); openModal(existing ? 'Edit Restaurant' : 'Add Restaurant (Syncs to All Customers)', `
+Restaurant Name 
+${escapeHtml(existing?.name || '')}
+Cuisine 
+${escapeHtml(existing?.cuisine || '')}
+Area / Zone 
+${escapeHtml(existing?.zone || 'S.Kota')}
+Rating 
+${escapeHtml(existing?.rating || '4.5')}
+Delivery Time 
+${escapeHtml(existing?.eta || '25-35 mins')}
+Assign Delivery Boys (Optional — leave unchecked for all riders) ${riders.length === 0 ? `
+No Delivery Boy accounts yet. Create them via "Create Account" in Admin.
+
+` : `
+${riders.map(r => `  ${escapeHtml(r.name)} (${escapeHtml(r.id)}) `).join('')}
+`}
+${existing ? 'Update Restaurant' : 'Publish to All Customer Accounts'}
+`); } function submitAdminRestaurant(e, existingId) { e.preventDefault(); const name = document.getElementById('ar-name').value.trim(); const cuisine = document.getElementById('ar-cuisine').value.trim(); const zone = document.getElementById('ar-zone').value.trim(); const rating = document.getElementById('ar-rating').value.trim(); const eta = document.getElementById('ar-eta').value.trim(); const assignedDeliveryIds = Array.from(document.querySelectorAll('input[name="ar-riders"]:checked')).map(el => el.value); const restaurants = getRestaurants(); if (existingId) { const idx = restaurants.findIndex(r => r.id === existingId); if (idx !== -1) { restaurants[idx] = { ...restaurants[idx], name, cuisine, zone, rating, eta, assignedDeliveryIds }; } showToast(`Restaurant "${name}" updated across all Customer accounts.`, 'success'); } else { restaurants.unshift({ id: 'rest-' + Date.now(), name, cuisine, zone, rating, eta, badge: 'New on NTK', accent: 'from-swiggyOrange to-amber-500', assignedDeliveryIds, items: [] }); showToast(`Restaurant "${name}" added and synced to all Customer accounts!`, 'success'); } saveRestaurants(restaurants); closeModal(); renderApp(); } function confirmDeleteRestaurant(restaurantId) { const rest = getRestaurants().find(r => r.id === restaurantId); if (!rest) return; openModal('Delete Restaurant From All Accounts?', `
+Are you sure you want to permanently remove ${escapeHtml(rest.name)} and its menu from every Customer account?
+
+Cancel Delete Now
+`); } function deleteAdminRestaurant(restaurantId) { const restaurants = getRestaurants().filter(r => r.id !== restaurantId); saveRestaurants(restaurants); closeModal(); showToast('Restaurant deleted from all Customer accounts.', 'info'); renderApp(); } function openAdminDishModal(restaurantId, itemId = null) { const restaurants = getRestaurants(); const rest = restaurants.find(r => r.id === restaurantId); if (!rest) return; const existing = itemId ? (rest.items || []).find(i => i.id === itemId) : null; openModal(existing ? `Edit Dish (${rest.name})` : `Add Dish to ${rest.name}`, `
+Dish Name 
+${escapeHtml(existing?.name || '')}
+Rate / Price (₹) 
+Category 
+${escapeHtml(existing?.category || 'Mains')}
+Description 
+${escapeHtml(existing?.desc || '')}
+${existing ? 'Save Dish' : 'Add Dish to Menu'}
+`); } function submitAdminDish(e, restaurantId, existingItemId) { e.preventDefault(); const name = document.getElementById('ad-name').value.trim(); const price = Math.max(1, Number(document.getElementById('ad-price').value) || 0); const category = document.getElementById('ad-category').value.trim(); const desc = document.getElementById('ad-desc').value.trim(); const restaurants = getRestaurants(); const rIdx = restaurants.findIndex(r => r.id === restaurantId); if (rIdx === -1) return; restaurants[rIdx].items = restaurants[rIdx].items || []; if (existingItemId) { const iIdx = restaurants[rIdx].items.findIndex(i => i.id === existingItemId); if (iIdx !== -1) { restaurants[rIdx].items[iIdx] = { ...restaurants[rIdx].items[iIdx], name, price, category, desc }; } } else { restaurants[rIdx].items.push({ id: 'i-' + Date.now(), name, price, category, desc }); } saveRestaurants(restaurants); closeModal(); showToast('Menu synced to all Customer accounts.', 'success'); renderApp(); } function deleteAdminDish(restaurantId, itemId) { const restaurants = getRestaurants(); const rIdx = restaurants.findIndex(r => r.id === restaurantId); if (rIdx === -1) return; restaurants[rIdx].items = (restaurants[rIdx].items || []).filter(i => i.id !== itemId); saveRestaurants(restaurants); showToast('Dish removed from menu.', 'info'); renderApp(); } // ... existing code ... // Customer Dashboard function renderCustomerDashboard(session) { checkAndApplyEveningReset(false); const orders = getOrders().filter(o => o.customerId === session.id); const allRestaurants = getRestaurants(); const hiddenIds = getHiddenRestaurantIds(session.id); const visibleRestaurants = allRestaurants.filter(r => !hiddenIds.includes(r.id)); const activeRestaurant = visibleRestaurants.find(r => r.id === uiState.customerRestaurantId) || visibleRestaurants[0] || null; const cartItems = Object.values(uiState.cart); const cartTotal = cartItems.reduce((sum, entry) => sum + entry.item.price * entry.qty, 0); return ` ${renderTopBar(session)}
+Restaurants & Menu (${visibleRestaurants.length}) My Orders (${orders.length}) ${hiddenIds.length > 0 ? ` Restore Hidden (${hiddenIds.length}) ` : ''} Evening Reset
+${escapeHtml(session.address || 'Address not set')}
+
+${uiState.customerTab === 'menu' ? ` ${visibleRestaurants.length === 0 ? `
+All restaurants are hidden from your current view.
+
+They also return automatically for all customers every evening (5:00 PM+).
+
+Restore All Restaurants
+` : `
+${visibleRestaurants.map(r => `
+ ${escapeHtml(r.badge || 'NTK Pick')}
+${escapeHtml(r.name)}
+${escapeHtml(r.eta)} • ★ ${escapeHtml(r.rating)}
+`).join('')}
+${activeRestaurant ? `
+${escapeHtml(activeRestaurant.name)}
+${escapeHtml(activeRestaurant.cuisine)} • ${escapeHtml(activeRestaurant.zone || '')}
+
+${(activeRestaurant.items || []).map(item => { const inCart = uiState.cart[item.id]?.qty || 0; return `
+${escapeHtml(item.name)}
+₹${item.price}
+${escapeHtml(item.desc || '')}
+
+${inCart === 0 ? ` ADD ` : `
+- ${inCart} +
+`}
+`; }).join('')}
+` : ''}
+Your Cart ${cartItems.reduce((s, e) => s + e.qty, 0)} items
+${cartItems.length === 0 ? `
+Add dishes from a restaurant to route an order directly to Delivery Boys.
+
+` : `
+${cartItems.map(entry => `
+${escapeHtml(entry.item.name)}
+${entry.qty} × ₹${entry.item.price}
+₹${entry.qty * entry.item.price}
+`).join('')}
+Total ₹${cartTotal}
+Place Order → Delivery Queue `}
+`} ` : `
+${orders.length === 0 ? `
+You haven't placed any orders yet.
+` : orders.map(o => `
+#${escapeHtml(o.id)} ${escapeHtml(o.status)}
+${escapeHtml(o.restaurantName)} • ₹${o.total}
+${o.items.map(i => `${escapeHtml(i.name)} ×${i.qty}`).join(', ')}
+Rider: ${escapeHtml(o.assignedRiderName || 'Waiting for acceptance')}
+`).join('')}
+`}
+`; } function addToCart(restaurantId, itemId) { const rest = getRestaurants().find(r => r.id === restaurantId); const item = rest?.items?.find(i => i.id === itemId); if (!rest || !item) return; // ... existing code ... window.addEventListener('DOMContentLoaded', () => { getUsers(); getRestaurants(); checkAndApplyEveningReset(false); renderApp(); });
