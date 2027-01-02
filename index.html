@@ -1,18 +1,18 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrangeBite — Multi-Role Food Delivery & Live GPS</title>
+  <title>NTK Bites — Multi-Role Food Delivery & Admin Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .leaflet-map-box { height: 260px; width: 100%; border-radius: 0.75rem; z-index: 1; }
     .ntk-wordmark {
       letter-spacing: 0.14em;
       font-weight: 900;
@@ -22,28 +22,15 @@
       -webkit-text-fill-color: transparent;
       text-shadow: 0 2px 12px rgba(124, 45, 18, 0.35);
     }
-    .ntk-badge {
-      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45), 0 8px 20px -6px rgba(154, 52, 18, 0.55);
-    }
-    #liveMap {
-      width: 100%;
-      height: 360px;
-      border-radius: 0.75rem;
-      z-index: 1;
-    }
-    @media (min-width: 768px) {
-      #liveMap {
-        height: 420px;
-      }
-    }
   </style>
 </head>
 <body class="bg-orange-50 text-slate-900 min-h-screen flex flex-col">
-  <!-- Top Navigation & Session Controls -->
+
+  <!-- Top Navigation Header -->
   <header class="bg-gradient-to-r from-orange-700 via-orange-600 to-amber-500 text-white shadow-lg sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="ntk-badge w-11 h-11 rounded-xl bg-slate-950/90 flex items-center justify-center font-black text-sm tracking-widest text-orange-400">
+        <div class="w-11 h-11 rounded-xl bg-slate-950/90 flex items-center justify-center font-black text-sm tracking-widest text-orange-400 shadow-inner">
           NTK
         </div>
         <div>
@@ -51,32 +38,31 @@
             <h1 class="ntk-wordmark text-xl sm:text-2xl leading-none">NTK</h1>
             <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/20 text-white">Bites</span>
           </div>
-          <p class="text-xs text-orange-100 mt-0.5">ఫుడ్ డెలివరీ • Multi-Role Login & GPS</p>
+          <p class="text-xs text-orange-100 mt-0.5">Build: Jan 2, 2027 • 2:50 PM IST • Live GPS & Admin Portal</p>
         </div>
       </div>
 
-      <!-- Active Session & Role Switcher (shown when logged in) -->
       <div id="sessionBar" class="hidden flex flex-wrap items-center gap-2">
-        <nav id="roleSwitcherNav" class="flex items-center bg-orange-950/30 p-1 rounded-xl gap-1" aria-label="Role Switcher">
-          <button id="role-customer" onclick="switchRole('customer')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-orange-700 shadow">
-            Customer <span class="hidden sm:inline">/ కస్టమర్</span>
+        <nav id="roleSwitcherNav" class="flex items-center bg-orange-950/30 p-1 rounded-xl gap-1">
+          <button id="role-customer" type="button" onclick="switchRole('customer')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-orange-700 shadow">
+            Customer
           </button>
-          <button id="role-delivery" onclick="switchRole('delivery')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/15">
-            Delivery <span class="hidden sm:inline">/ డెలివరీ</span>
+          <button id="role-delivery" type="button" onclick="switchRole('delivery')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/15">
+            Delivery Boy
           </button>
-          <button id="role-admin" onclick="switchRole('admin')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/15">
-            Admin <span class="hidden sm:inline">/ అడ్మిన్</span>
+          <button id="role-admin" type="button" onclick="switchRole('admin')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/15">
+            Admin Office
           </button>
         </nav>
 
         <div class="flex items-center gap-2 bg-orange-950/30 px-3 py-1.5 rounded-xl text-xs">
           <span id="sessionUserBadge" class="font-bold text-orange-100">Guest</span>
-          <button onclick="logoutUser()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white transition">
+          <button type="button" onclick="logoutUser()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white transition">
             Logout
           </button>
         </div>
 
-        <button id="headerCartBtn" onclick="openCheckoutModal()" class="relative flex items-center gap-2 bg-white text-orange-700 hover:bg-orange-50 px-3.5 py-2 rounded-xl font-bold text-sm shadow transition">
+        <button id="headerCartBtn" type="button" onclick="openCheckoutModal()" class="relative flex items-center gap-2 bg-white text-orange-700 hover:bg-orange-50 px-3.5 py-2 rounded-xl font-bold text-sm shadow transition">
           <span>🛒 Cart</span>
           <span id="cartBadge" class="bg-orange-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
         </button>
@@ -84,453 +70,697 @@
     </div>
   </header>
 
-  <!-- Toast / Status Banner -->
+  <!-- Toast Banner -->
   <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-orange-400/40 text-sm flex items-center gap-2.5">
     <span class="text-orange-400 text-base">🔔</span>
-    <span id="toastText">Updated</span>
+    <span id="toastText"></span>
   </div>
 
-  <!-- Dedicated Login & Account Creation Portal -->
+  <!-- Auth Portal -->
   <section id="authPortal" class="max-w-5xl w-full mx-auto px-4 py-8 flex-1 flex items-center">
     <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-      <!-- NTK Brand Hero Card -->
       <div class="bg-gradient-to-br from-slate-950 via-orange-950 to-orange-700 text-white rounded-3xl p-7 sm:p-8 shadow-xl flex flex-col justify-between border border-orange-400/30">
         <div class="space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-200 text-xs font-bold tracking-wider uppercase">
-            <span>⚡ NTK Signature Portal</span>
+            <span>⚡ NTK Bites Delivery Suite</span>
           </div>
           <div>
             <h2 class="ntk-wordmark text-5xl sm:text-6xl tracking-widest">NTK</h2>
             <p class="text-lg sm:text-xl font-bold text-orange-100 mt-2">
-              Customer, Delivery Boy & Admin Portals
+              Customer, Delivery Boy & Admin Office Portals
             </p>
             <p class="text-sm text-orange-200/90 mt-1">
-              లాగిన్ లేదా కొత్త అకౌంట్ క్రియేట్ చేసి లైవ్ GPS, పేమెంట్ మరియు ఫోటో-లాక్ డెలివరీని ఉపయోగించండి.
+              Live Leaflet GPS tracking, mutual OTP verification, camera pickup proofs, order cancellations, and 24h order-only auto-retention.
             </p>
           </div>
         </div>
 
         <div class="mt-8 grid grid-cols-3 gap-2.5 text-center text-xs">
           <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
-            <div class="text-lg">🛵</div>
+            <div class="text-lg">🗺️</div>
             <div class="font-bold text-orange-100 mt-1">Live GPS</div>
           </div>
           <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
-            <div class="text-lg">🔒</div>
-            <div class="font-bold text-orange-100 mt-1">Photo Lock</div>
+            <div class="text-lg">📷</div>
+            <div class="font-bold text-orange-100 mt-1">Camera Proof</div>
           </div>
           <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
-            <div class="text-lg">⚡</div>
-            <div class="font-bold text-orange-100 mt-1">4 Roles</div>
+            <div class="text-lg">⏳</div>
+            <div class="font-bold text-orange-100 mt-1">24h Order TTL</div>
           </div>
         </div>
       </div>
 
-      <!-- Auth Card: Login & Account Creation Tabs -->
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-orange-200 flex flex-col justify-center">
-        <div class="flex bg-orange-100 p-1 rounded-2xl mb-6">
+        <div class="flex bg-orange-100 p-1 rounded-2xl mb-5">
           <button id="tabLoginBtn" type="button" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl text-sm font-extrabold bg-orange-600 text-white shadow transition">
-            Login / లాగిన్
+            Login
           </button>
           <button id="tabRegisterBtn" type="button" onclick="switchAuthTab('register')" class="flex-1 py-2.5 rounded-xl text-sm font-extrabold text-orange-900 hover:bg-orange-200/70 transition">
-            Create Account / ఖాతా
+            Create Account
           </button>
+        </div>
+
+        <!-- Demo Quick-Fill -->
+        <div class="mb-4 p-3 rounded-2xl bg-orange-50 border border-orange-200 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-orange-800">Demo Credentials (Click to Fill)</div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="fillDemo('ravi_cust','123')" class="px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-orange-800 font-semibold hover:bg-orange-100">
+              Customer (ravi_cust / 123)
+            </button>
+            <button type="button" onclick="fillDemo('suresh_db','123')" class="px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-orange-800 font-semibold hover:bg-orange-100">
+              Delivery (suresh_db / 123)
+            </button>
+            <button type="button" onclick="fillDemo('admin','admin')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800">
+              Admin (admin / admin)
+            </button>
+          </div>
         </div>
 
         <!-- Login Form -->
         <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
           <div>
-            <label for="loginUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Username / యూజర్ పేరు
-            </label>
-            <input id="loginUsername" type="text" required placeholder="Enter your username" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username</label>
+            <input id="loginUsername" type="text" required placeholder="ravi_cust, suresh_db, or admin" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-500 text-sm" />
           </div>
           <div>
-            <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Password / పాస్‌వర్డ్
-            </label>
-            <input id="loginPassword" type="password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password</label>
+            <input id="loginPassword" type="password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-500 text-sm" />
           </div>
-          <p id="authErrorMsg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+          <div id="authErrorMsg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></div>
           <button type="submit" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm shadow-lg transition">
-            Enter NTK Portal →
+            Enter Portal →
           </button>
         </form>
 
-        <!-- Create Account Form -->
+        <!-- Register Form -->
         <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4">
           <div>
-            <label for="regFullName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Full Name / పూర్తి పేరు
-            </label>
-            <input id="regFullName" type="text" required placeholder="e.g. Ramesh Babu" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
+            <input id="regFullName" type="text" required placeholder="e.g. Ramesh Babu" class="w-full px-4 py-3 rounded-xl border border-orange-200 text-sm" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="regUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Username
-              </label>
-              <input id="regUsername" type="text" required placeholder="ramesh_ntk" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username</label>
+              <input id="regUsername" type="text" required placeholder="ramesh_ntk" class="w-full px-4 py-3 rounded-xl border border-orange-200 text-sm" />
             </div>
             <div>
-              <label for="regRole" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Account Role / విభాగం
-              </label>
-              <select id="regRole" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm bg-white font-semibold">
-                <option value="customer">Customer Login Admin (కస్టమర్)</option>
-                <option value="delivery">Delivery Boy Portal (డెలివరీ బాయ్)</option>
-                <option value="admin">Admin Office (అడ్మిన్ ఆఫీస్)</option>
-                <option value="super_admin">SP Admin / Super Admin (ఎస్‌పి అడ్మిన్)</option>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Account Role</label>
+              <select id="regRole" class="w-full px-4 py-3 rounded-xl border border-orange-200 text-sm bg-white font-semibold">
+                <option value="customer">Customer</option>
+                <option value="delivery">Delivery Boy</option>
               </select>
             </div>
           </div>
           <div>
-            <label for="regPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Password (min 4 chars)
-            </label>
-            <input id="regPassword" type="password" minlength="4" required placeholder="Create password" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password (min 3 chars)</label>
+            <input id="regPassword" type="password" minlength="3" required placeholder="Create password" class="w-full px-4 py-3 rounded-xl border border-orange-200 text-sm" />
           </div>
-          <p id="regErrorMsg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+          <p class="text-[11px] text-slate-500">
+            SP Admin accounts are restricted to creation inside the Admin Office portal.
+          </p>
           <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-orange-700 text-white font-extrabold text-sm shadow-lg transition">
-            Create Account & Login
+            Register & Login
           </button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Main Content (Protected by Login Session) -->
+  <!-- Main Workspace -->
   <main id="appMain" class="hidden max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-    <!-- Order Summary & 5-Step Status Tracker -->
+    <!-- Active Order Tracker Bar -->
     <section class="bg-white rounded-2xl shadow-sm border border-orange-200 p-4 sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Active Order • ఆర్డర్ ట్రాకింగ్</span>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900">
-            Order <span id="orderIdLabel">#OB-4092</span> — <span id="orderStatusLabel" class="text-orange-600">Confirmed</span>
-          </h2>
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Active Order Tracker</span>
+          <div class="flex flex-wrap items-center gap-3 mt-1">
+            <select id="activeOrderSelect" onchange="selectActiveOrder(this.value)" class="px-3 py-1.5 rounded-xl border border-orange-300 bg-orange-50 font-bold text-sm text-slate-900"></select>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+              Status: <span id="orderStatusLabel" class="text-orange-600">Picked Up</span>
+            </h2>
+          </div>
+          <p id="orderDistanceInfo" class="text-xs text-slate-600 mt-1">Distance & route telemetry ready.</p>
         </div>
-        <div class="flex items-center gap-2 text-xs sm:text-sm">
-          <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 font-semibold">
-            ETA: <strong id="etaLabel">18 mins</strong>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span class="px-3 py-1.5 rounded-full bg-orange-100 text-orange-800">
+            OTP: <strong id="orderOtpLabel" class="font-mono">5192</strong>
           </span>
-          <span id="photoLockBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">
-            🔒 Photo Lock: Pending
+          <span id="deliveryOtpBadge" class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">
+            🔒 Mutual OTP: Pending
           </span>
         </div>
       </div>
-
-      <!-- 5-Step Progress Bar -->
-      <div id="stepsContainer" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
     </section>
 
-    <!-- Role Views -->
-    <!-- 1. CUSTOMER VIEW -->
+    <!-- CUSTOMER VIEW -->
     <section id="view-customer" class="role-view space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Menu Catalog -->
-        <div class="lg:col-span-2 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-xl font-bold text-slate-900">Popular Dishes <span class="text-orange-600 font-semibold text-base">/ రుచికరమైన వంటకాలు</span></h3>
-              <p class="text-sm text-slate-500">Tap items to add to your cart and test secure checkout.</p>
+        <div class="lg:col-span-2 space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xl font-bold text-slate-900">Restaurants & Menu</h3>
+              <select id="restaurantFilter" onchange="renderMenuCatalog()" class="px-3 py-1.5 rounded-xl border border-orange-200 bg-white text-sm font-semibold"></select>
             </div>
-            <div class="flex gap-1.5" id="categoryFilters">
-              <button onclick="filterMenu('all')" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white">All</button>
-              <button onclick="filterMenu('biryani')" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200">Biryani</button>
-              <button onclick="filterMenu('snacks')" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200">Snacks</button>
-              <button onclick="filterMenu('drinks')" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200">Drinks</button>
-            </div>
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
           </div>
 
-          <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div class="bg-white rounded-2xl border border-orange-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-lg font-bold text-slate-900">My Orders & Cancellation</h4>
+                <p id="cancelPolicyNote" class="text-xs text-slate-500">Cancel active orders before delivery.</p>
+              </div>
+              <span id="customerCancelBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-100 text-orange-800">Instant Cancel</span>
+            </div>
+            <div id="customerOrdersList" class="space-y-3"></div>
+          </div>
         </div>
 
-        <!-- Live GPS & Mutual Tracking Panel -->
         <div class="space-y-4">
-          <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-bold text-slate-900">Live GPS Map <span class="text-xs text-orange-600">/ లైవ్ మ్యాప్</span></h3>
-              <button id="simToggleBtn" onclick="toggleSimulation()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-600 text-white hover:bg-orange-700">
-                Pause Sim
-              </button>
-            </div>
-
-            <div id="liveMap"></div>
-
-            <div class="grid grid-cols-3 gap-2 text-center bg-orange-50 p-2.5 rounded-xl border border-orange-100">
-              <div>
-                <div class="text-[11px] text-slate-500">Customer</div>
-                <div id="custCoordText" class="text-xs font-bold text-emerald-700">17.785, 83.145</div>
-              </div>
-              <div>
-                <div class="text-[11px] text-slate-500">Rider</div>
-                <div id="riderCoordText" class="text-xs font-bold text-sky-700">17.805, 83.168</div>
-              </div>
-              <div>
-                <div class="text-[11px] text-slate-500">Distance</div>
-                <div id="distanceText" class="text-xs font-bold text-orange-700">-- km</div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="useBrowserGPS('customer')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                📍 My GPS (Customer)
-              </button>
-              <button onclick="fitMapBounds()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
-                🎯 Center Both
-              </button>
-            </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-200 space-y-3">
+            <h4 class="font-bold text-slate-900">Delivery Details & Mutual OTP</h4>
+            <div id="customerProofBox" class="space-y-3 p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-xs"></div>
           </div>
 
-          <!-- Photo-Lock Verification Preview -->
-          <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-4 space-y-2">
-            <h4 class="font-bold text-sm text-slate-900">Delivery Photo-Lock Proof <span class="text-orange-600">/ ఫోటో లాక్</span></h4>
-            <div id="customerPhotoProof" class="rounded-xl bg-orange-50 border border-dashed border-orange-300 p-4 text-center text-xs text-slate-600">
-              No delivery photo uploaded yet. Switch to <strong>Delivery</strong> role to capture & lock proof.
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-slate-900 text-sm">Live GPS Map</h4>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="startLiveGps('customer')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Share GPS</button>
+                <button type="button" onclick="stepSimulation('customer')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold">Simulate Move</button>
+              </div>
             </div>
+            <div id="customerMap" class="leaflet-map-box border border-orange-200"></div>
+            <div id="customerGpsTelemetry" class="text-xs text-slate-700 bg-orange-50 p-2.5 rounded-xl space-y-1"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. DELIVERY BOY VIEW -->
+    <!-- DELIVERY BOY VIEW -->
     <section id="view-delivery" class="role-view hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-orange-200 p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-xl font-bold text-slate-900">Delivery Partner Console <span class="text-orange-600 text-base">/ డెలివరీ బాయ్</span></h3>
-              <p class="text-sm text-slate-500">Share live GPS, advance order steps, and complete Photo-Lock verification.</p>
-            </div>
-            <button onclick="useBrowserGPS('rider')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold">
-              📡 Sync My Live GPS
-            </button>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Delivery Boy Live Route Map</h3>
+            <p id="deliveryDirectionSummary" class="text-xs text-slate-600">Pickup → Customer route tracking active.</p>
           </div>
-
-          <div class="flex flex-wrap gap-2">
-            <button onclick="advanceOrderStep()" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold">
-              ⏭️ Advance Order Stage
-            </button>
-            <button onclick="resetDemoOrder()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold">
-              ↺ Reset Demo Order
-            </button>
-          </div>
-
-          <!-- Photo-Lock Upload & Verification -->
-          <div class="border border-orange-200 rounded-2xl p-4 bg-orange-50/60 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-slate-900">🔒 Photo-Lock Delivery Verification</h4>
-              <span class="text-xs font-mono bg-white px-2.5 py-1 rounded-lg border border-orange-200">
-                OTP Lock: <strong id="lockCodeDisplay">7842</strong>
-              </span>
-            </div>
-            <p class="text-xs text-slate-600">Upload a parcel drop-off photo (or use quick sample proof) and enter the 4-digit lock code to mark Delivered.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="photoLockInput" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-orange-600 file:text-white hover:file:bg-orange-700" />
-              <div class="flex gap-2">
-                <input id="lockOtpInput" type="text" maxlength="4" placeholder="Enter 4-digit code (7842)" class="flex-1 px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm font-mono" />
-                <button onclick="verifyPhotoLock()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">
-                  Unlock & Deliver
-                </button>
-              </div>
-            </div>
-            <div id="riderPhotoPreview" class="hidden mt-2">
-              <img id="riderProofImg" src="" alt="Delivery proof" class="w-full max-h-52 object-cover rounded-xl border border-orange-200" onerror="this.src='https://placehold.co/600x240/ffedd5/9a3412?text=Delivery+Proof'" />
-            </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="startLiveGps('delivery')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Share GPS</button>
+            <button type="button" onclick="stepSimulation('delivery')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Next Turn</button>
           </div>
         </div>
-
-        <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-5 space-y-3">
-          <h4 class="font-bold text-slate-900">Active Trip Telemetry</h4>
-          <div class="space-y-2 text-sm">
-            <div class="flex justify-between py-1.5 border-b border-orange-100">
-              <span class="text-slate-500">Rider Status</span>
-              <span class="font-bold text-emerald-600">Online • Active</span>
-            </div>
-            <div class="flex justify-between py-1.5 border-b border-orange-100">
-              <span class="text-slate-500">Remaining Distance</span>
-              <span id="riderTripDist" class="font-bold text-orange-600">-- km</span>
-            </div>
-            <div class="flex justify-between py-1.5 border-b border-orange-100">
-              <span class="text-slate-500">Payout</span>
-              <span class="font-bold text-slate-900">₹65 + ₹15 Tip</span>
-            </div>
-          </div>
-          <button onclick="switchRole('customer')" class="w-full py-2.5 rounded-xl bg-orange-100 hover:bg-orange-200 text-orange-900 font-bold text-sm">
-            View Customer Live Map →
-          </button>
-        </div>
+        <div id="deliveryMap" class="leaflet-map-box border border-emerald-200"></div>
       </div>
+      <div id="deliveryOrdersContainer" class="space-y-4"></div>
     </section>
 
-    <!-- 3. ADMIN VIEW -->
+    <!-- ADMIN OFFICE VIEW -->
     <section id="view-admin" class="role-view hidden space-y-6">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-6 gap-4">
         <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
-          <div class="text-xs text-slate-500">Today's Orders</div>
-          <div id="adminOrderCount" class="text-2xl font-extrabold text-orange-600 mt-1">128</div>
+          <div class="text-xs text-slate-500">Orders</div>
+          <div id="kpiOrders" class="text-2xl font-extrabold text-orange-600">1</div>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
-          <div class="text-xs text-slate-500">Gross Revenue</div>
-          <div id="adminRevenue" class="text-2xl font-extrabold text-slate-900 mt-1">₹48,920</div>
+          <div class="text-xs text-slate-500">Restaurants</div>
+          <div id="kpiRestaurants" class="text-2xl font-extrabold text-slate-900">2</div>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
-          <div class="text-xs text-slate-500">Active Riders</div>
-          <div class="text-2xl font-extrabold text-emerald-600 mt-1">14 / 18</div>
+          <div class="text-xs text-slate-500">Staff</div>
+          <div id="kpiStaff" class="text-2xl font-extrabold text-emerald-600">2</div>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
-          <div class="text-xs text-slate-500">Photo-Lock Rate</div>
-          <div class="text-2xl font-extrabold text-sky-600 mt-1">99.2%</div>
+          <div class="text-xs text-slate-500">Phone OK</div>
+          <div id="kpiPhones" class="text-2xl font-extrabold text-sky-600">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
+          <div class="text-xs text-slate-500">Cancellations</div>
+          <div id="kpiCancellations" class="text-2xl font-extrabold text-rose-600">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+          <div class="text-xs text-slate-500">Orders Purged (24h)</div>
+          <div id="kpiPurged" class="text-2xl font-extrabold text-amber-700">0</div>
         </div>
       </div>
 
+      <!-- 24h Order-Only Auto-Retention & Cleanup Controls -->
+      <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Order-Only 24h Auto-Retention & Cleanup</h3>
+            <p class="text-xs text-slate-500">Automatically deletes expired order records, proofs, OTPs, and GPS trails after 24 hours. Customer, Delivery Boy & Admin accounts are permanent.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="retentionTtlSelect" onchange="updateOrderRetentionTtl(this.value)" class="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-950">
+              <option value="86400000">TTL: 24 Hours (1 Day)</option>
+              <option value="3600000">TTL: 1 Hour (Demo)</option>
+              <option value="300000">TTL: 5 Minutes (Test)</option>
+            </select>
+            <button type="button" onclick="runOrderRetentionCleanup(true)" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow">
+              Run Order Cleanup Now
+            </button>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input id="adminRequirePickupProofToggle" type="checkbox" onchange="togglePickupProofPolicy(this.checked)" class="rounded accent-orange-600" />
+          <span>Require Pickup Proof photo before marking order as Picked Up</span>
+        </label>
+
+        <div id="orderExpiryList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+        <div id="retentionAuditLog" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Cancellation Requests & Audit Queue -->
+      <div class="bg-white rounded-2xl border border-rose-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Cancellation Requests & Audit Queue</h3>
+            <p class="text-xs text-slate-500">Approve customer cancellations, restore orders, or force cancel.</p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-900 cursor-pointer">
+            <input id="adminRequireCancelApprovalToggle" type="checkbox" onchange="toggleCancelApprovalPolicy(this.checked)" class="rounded accent-rose-600" />
+            <span>Require Admin Approval for Cancel</span>
+          </label>
+        </div>
+        <div id="adminCancellationQueue" class="space-y-3"></div>
+      </div>
+
+      <!-- Side-by-Side Live GPS -->
       <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-lg font-bold text-slate-900">Live Dispatch & Menu Control <span class="text-orange-600 text-sm">/ అడ్మిన్ కంట్రోల్</span></h3>
-          <div class="flex gap-2">
-            <button onclick="addCustomDish()" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">
-              + Add Special Dish
-            </button>
-            <button onclick="exportOrdersJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
-              Copy Order Log
-            </button>
+          <h3 class="text-lg font-bold text-slate-900">Side-by-Side GPS Monitoring</h3>
+          <button type="button" onclick="stepSimulation('delivery')" class="px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold">
+            Advance Route Simulation
+          </button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="border border-blue-200 bg-blue-50/40 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-blue-900">
+              <span>Customer GPS</span>
+              <a id="adminCustomerMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="underline text-blue-700">Google Maps</a>
+            </div>
+            <div id="adminCustomerMap" class="leaflet-map-box"></div>
+            <div id="adminCustomerTelemetry" class="text-xs text-slate-700"></div>
+          </div>
+          <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-emerald-900">
+              <span>Delivery Boy GPS</span>
+              <a id="adminDeliveryMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="underline text-emerald-700">Google Maps Route</a>
+            </div>
+            <div id="adminDeliveryMap" class="leaflet-map-box"></div>
+            <div id="adminDeliveryTelemetry" class="text-xs text-slate-700"></div>
           </div>
         </div>
+      </div>
 
+      <!-- Restaurant & Menu Creation -->
+      <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Restaurants & Menu Management</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <form onsubmit="handleAddRestaurant(event)" class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
+            <div class="text-xs font-bold uppercase text-orange-800">Add Restaurant</div>
+            <input id="newRestName" type="text" required placeholder="Restaurant Name" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white text-sm" />
+            <input id="newRestArea" type="text" required placeholder="Area / Pickup Address" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white text-sm" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold">+ Add Restaurant</button>
+          </form>
+
+          <form onsubmit="handleAddMenuItem(event)" class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
+            <div class="text-xs font-bold uppercase text-orange-800">Add Menu Item</div>
+            <select id="newItemRestId" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white text-sm font-semibold"></select>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newItemName" type="text" required placeholder="Dish Name" class="px-3 py-2 rounded-xl border border-orange-200 bg-white text-sm" />
+              <input id="newItemPrice" type="number" min="1" required placeholder="Price (₹)" class="px-3 py-2 rounded-xl border border-orange-200 bg-white text-sm" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">+ Add Menu Item</button>
+          </form>
+        </div>
+        <div id="adminRestaurantsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
+      <!-- SP Admin & Delivery Boy Account Creation -->
+      <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">SP Admin & Delivery Boy Accounts</h3>
+        <form onsubmit="handleAddStaffAccount(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+          <input type="text" id="newStaffName" placeholder="Full Name" required class="px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm bg-white" />
+          <input type="text" id="newStaffUsername" placeholder="Username" required class="px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm bg-white" />
+          <input type="password" id="newStaffPass" placeholder="Password (min 3)" required minlength="3" class="px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm bg-white" />
+          <select id="newStaffRole" class="px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm bg-white font-semibold">
+            <option value="delivery">Delivery Boy</option>
+            <option value="admin">SP Admin</option>
+          </select>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow">
+            + Create Account
+          </button>
+        </form>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
             <thead>
               <tr class="border-b border-orange-100 text-slate-500 text-xs uppercase">
-                <th class="py-2.5 pr-4">Order ID</th>
+                <th class="py-2.5">Name</th>
+                <th class="py-2.5">Username</th>
+                <th class="py-2.5">Role</th>
+                <th class="py-2.5">Retention</th>
+                <th class="py-2.5 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="staffAccountsTable" class="divide-y divide-orange-50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Live Dispatch & Phone Approval Table -->
+      <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Live Dispatch, Assignment & Phone Approval</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-orange-100 text-slate-500 text-xs uppercase">
+                <th class="py-2.5 pr-4">Order</th>
                 <th class="py-2.5 pr-4">Customer</th>
-                <th class="py-2.5 pr-4">Rider</th>
-                <th class="py-2.5 pr-4">Payment</th>
+                <th class="py-2.5 pr-4">Delivery Boy</th>
+                <th class="py-2.5 pr-4">OTP</th>
                 <th class="py-2.5 pr-4">Status</th>
-                <th class="py-2.5">Action</th>
+                <th class="py-2.5">Phone Access & Actions</th>
               </tr>
             </thead>
             <tbody id="adminOrdersTable" class="divide-y divide-orange-50"></tbody>
           </table>
         </div>
       </div>
-
-      <!-- Registered Accounts Directory (Admin) -->
-      <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-3">
-        <h3 class="text-lg font-bold text-slate-900">Registered Accounts & Role Admin <span class="text-orange-600 text-sm">/ నమోదైన ఖాతాలు</span></h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead>
-              <tr class="border-b border-orange-100 text-slate-500 text-xs uppercase">
-                <th class="py-2 pr-4">Name</th>
-                <th class="py-2 pr-4">Username</th>
-                <th class="py-2 pr-4">Portal Role</th>
-              </tr>
-            </thead>
-            <tbody id="adminAccountsTable" class="divide-y divide-orange-50"></tbody>
-          </table>
-        </div>
-      </div>
     </section>
   </main>
 
-  <!-- Secure Payment Checkout Modal -->
+  <!-- Checkout Modal -->
   <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-orange-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-slate-900">Secure Checkout <span class="text-orange-600 text-sm">/ పేమెంట్</span></h3>
-        <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+        <h3 class="text-lg font-extrabold text-slate-900">Checkout & Payment</h3>
+        <button type="button" onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
       </div>
-
-      <div id="cartItemsList" class="max-h-48 overflow-y-auto divide-y divide-orange-100 text-sm"></div>
-
-      <div class="bg-orange-50 rounded-xl p-3 space-y-1 text-sm">
-        <div class="flex justify-between"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
-        <div class="flex justify-between"><span>Delivery Fee</span><span>₹30</span></div>
-        <div class="flex justify-between font-extrabold text-orange-700 text-base pt-1 border-t border-orange-200">
-          <span>Total Payable</span><span id="cartTotal">₹30</span>
-        </div>
+      <div id="cartItemsSummary" class="p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs space-y-1"></div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Home Delivery Address</label>
+        <input id="checkoutAddressInput" type="text" value="Home #12, SR Puram, Srungavarapu Kota" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
       </div>
-
+      <div>
+        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Customer Phone</label>
+        <input id="checkoutPhoneInput" type="tel" value="9876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+      </div>
       <div class="space-y-2">
         <label class="block text-xs font-bold text-slate-600 uppercase">Payment Method</label>
         <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-          <button type="button" onclick="selectPayMethod('UPI')" class="pay-opt py-2 rounded-xl border-2 border-orange-600 bg-orange-50 text-orange-700">UPI</button>
-          <button type="button" onclick="selectPayMethod('Card')" class="pay-opt py-2 rounded-xl border border-slate-200 text-slate-700">Card</button>
-          <button type="button" onclick="selectPayMethod('COD')" class="pay-opt py-2 rounded-xl border border-slate-200 text-slate-700">COD</button>
+          <button type="button" onclick="selectPayMethod('UPI')" id="btnUPI" class="pay-opt py-2 rounded-xl border-2 border-orange-600 bg-orange-50 text-orange-700">UPI</button>
+          <button type="button" onclick="selectPayMethod('Card')" id="btnCard" class="pay-opt py-2 rounded-xl border border-slate-200 text-slate-700">Card</button>
+          <button type="button" onclick="selectPayMethod('COD')" id="btnCOD" class="pay-opt py-2 rounded-xl border border-slate-200 text-slate-700">COD</button>
         </div>
       </div>
-
-      <button onclick="completePayment()" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-lg transition">
-        🔒 Pay & Place Order
+      <button type="button" onclick="completePayment()" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-lg transition">
+        Place Order & Generate OTP
       </button>
+    </div>
+  </div>
+
+  <!-- Cancel Order Modal -->
+  <div id="cancelOrderModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-rose-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Cancel Order <span id="cancelModalOrderId" class="text-rose-600 font-mono"></span></h3>
+        <button type="button" onclick="closeCancelOrderModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p id="cancelModalPolicyDesc" class="text-xs text-slate-600 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="setCancelReasonChip('Changed my mind')" class="px-2.5 py-1.5 rounded-xl border border-rose-200 text-xs font-semibold hover:bg-rose-50">Changed my mind</button>
+        <button type="button" onclick="setCancelReasonChip('Delayed ETA')" class="px-2.5 py-1.5 rounded-xl border border-rose-200 text-xs font-semibold hover:bg-rose-50">Delayed ETA</button>
+        <button type="button" onclick="setCancelReasonChip('Wrong item / address')" class="px-2.5 py-1.5 rounded-xl border border-rose-200 text-xs font-semibold hover:bg-rose-50">Wrong item / address</button>
+        <button type="button" onclick="setCancelReasonChip('Duplicate order')" class="px-2.5 py-1.5 rounded-xl border border-rose-200 text-xs font-semibold hover:bg-rose-50">Duplicate order</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Reason (Required)</label>
+        <textarea id="cancelReasonInput" rows="2" placeholder="Enter cancellation reason..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeCancelOrderModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm">Keep Order</button>
+        <button type="button" onclick="confirmCustomerCancelOrder()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow">
+          Confirm Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Camera Capture Modal -->
+  <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-orange-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="cameraModalTitle" class="text-lg font-extrabold text-slate-900">Capture Pickup Proof</h3>
+          <p id="cameraModalSubtitle" class="text-xs text-slate-500">Use rear/front camera or fall back to gallery upload.</p>
+        </div>
+        <button type="button" onclick="closeCameraModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="relative rounded-xl overflow-hidden bg-slate-950 aspect-video flex items-center justify-center border border-slate-800">
+        <video id="cameraVideoEl" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <img id="cameraPreviewImg" alt="Captured Proof Preview" class="hidden w-full h-full object-contain bg-slate-950" />
+        <canvas id="cameraCanvasEl" class="hidden"></canvas>
+      </div>
+
+      <div id="cameraStatusMsg" class="text-xs text-slate-600 bg-orange-50 border border-orange-200 rounded-xl px-3 py-2">
+        Initializing camera...
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="flipCameraBtn" onclick="flipCameraFacing()" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-50">
+          🔄 Flip Camera
+        </button>
+        <button type="button" id="capturePhotoBtn" onclick="capturePhotoFromStream()" class="flex-1 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow">
+          📸 Capture Photo
+        </button>
+        <button type="button" id="retakePhotoBtn" onclick="retakeCameraPhoto()" class="hidden flex-1 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">
+          🔁 Retake
+        </button>
+        <button type="button" id="useCapturedPhotoBtn" onclick="saveCapturedPhoto()" class="hidden flex-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+          ✓ Save Proof
+        </button>
+        <button type="button" onclick="triggerFallbackFilePicker()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+          📁 File Picker
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photoLightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoLightbox()">
+    <div class="bg-slate-900 text-white rounded-2xl max-w-2xl w-full p-4 shadow-2xl border border-slate-700 space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h4 id="lightboxTitle" class="text-sm font-extrabold">Proof Photo</h4>
+          <p id="lightboxMeta" class="text-[11px] text-slate-300"></p>
+        </div>
+        <button type="button" onclick="closePhotoLightbox()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">Close ✕</button>
+      </div>
+      <img id="lightboxImg" alt="Proof Full View" class="w-full max-h-[70vh] object-contain rounded-xl bg-black" />
     </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // Application State
-    const ORDER_STEPS = [
-      { key: 'Confirmed', te: 'నిర్ధారించబడింది', icon: '✅' },
-      { key: 'Preparing', te: 'సిద్ధమవుతోంది', icon: '👨‍🍳' },
-      { key: 'Picked Up', te: 'తీసుకున్నారు', icon: '📦' },
-      { key: 'On the Way', te: 'దారిలో ఉంది', icon: '🛵' },
-      { key: 'Delivered', te: 'డెలివరీ అయింది', icon: '🏠' }
-    ];
+    const STORAGE_KEY = 'ntk_bites_portal_state_v1';
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+    const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('ntk_bites_portal_channel_v1') : null;
 
-    const ROLE_META = {
-      customer: { label: 'Customer Login Admin', portal: 'customer', canSwitch: false, showCart: true },
-      delivery: { label: 'Delivery Boy Portal', portal: 'delivery', canSwitch: false, showCart: false },
-      admin: { label: 'Admin Office', portal: 'admin', canSwitch: 'all', showCart: true },
-      super_admin: { label: 'SP Admin (Super Admin)', portal: 'admin', canSwitch: 'all', showCart: true }
+    const nowInit = Date.now();
+    const defaultState = {
+      settings: {
+        requireAdminApprovalForCancel: false,
+        requirePickupProofBeforePickup: false,
+        orderTtlMs: ONE_DAY_MS
+      },
+      retentionLog: [],
+      restaurants: [
+        {
+          id: 'r1',
+          name: 'Deccan Spice Kitchen',
+          area: 'Main Road, S. Kota',
+          coords: [18.1165, 83.1408],
+          items: [
+            { id: 'm1', name: 'Chicken Dum Biryani', price: 240, desc: 'Spiced basmati rice with tender chicken' },
+            { id: 'm2', name: 'Paneer 65 Bowl', price: 190, desc: 'Crispy paneer tossed with herbs' }
+          ]
+        },
+        {
+          id: 'r2',
+          name: 'Coastal Tiffin & Grill',
+          area: 'RTC Complex Road',
+          coords: [18.1192, 83.1442],
+          items: [
+            { id: 'm3', name: 'Ghee Karam Dosa', price: 110, desc: 'Crisp dosa with spicy karam podi' }
+          ]
+        }
+      ],
+      accounts: [
+        { name: 'Ravi Kumar', username: 'ravi_cust', password: '123', role: 'customer', permanent: true },
+        { name: 'Suresh Kumar', username: 'suresh_db', password: '123', role: 'delivery', permanent: true },
+        { name: 'SP Admin Office', username: 'admin', password: 'admin', role: 'admin', permanent: true }
+      ],
+      cart: [
+        { restaurantId: 'r1', itemId: 'm1', name: 'Chicken Dum Biryani', price: 240, qty: 1 }
+      ],
+      orders: [
+        {
+          id: '#OB-4092',
+          customer: 'Ravi Kumar',
+          customerUsername: 'ravi_cust',
+          customerPhone: '9876543210',
+          phoneApproved: false,
+          deliveryBoy: 'suresh_db',
+          restaurantId: 'r1',
+          payment: 'UPI • Paid',
+          status: 'Picked Up',
+          otp: '5192',
+          createdAt: nowInit,
+          expiresAt: nowInit + ONE_DAY_MS,
+          deliveryAddress: 'Home #12, SR Puram, Srungavarapu Kota',
+          pickupPhoto: '',
+          pickupMeta: null,
+          deliveryPhoto: '',
+          deliveryMeta: null,
+          riderVerified: false,
+          customerVerified: false,
+          cancellation: null,
+          gps: {
+            customer: { lat: 18.1142, lng: 83.1489, updatedAt: 'Live' },
+            delivery: { lat: 18.1174, lng: 83.1431, direction: 'Heading East toward SR Puram', step: 0, updatedAt: 'Live' }
+          }
+        }
+      ],
+      activeOrderId: '#OB-4092'
     };
 
-    let menuItems = [
-      { id: 1, name: 'Hyderabadi Chicken Biryani', te: 'హైదరాబాద్ చికెన్ బిర్యానీ', cat: 'biryani', price: 280, emoji: '🍗' },
-      { id: 2, name: 'Paneer Tikka Dum Biryani', te: 'పనీర్ టిక్కా బిర్యానీ', cat: 'biryani', price: 240, emoji: '🍛' },
-      { id: 3, name: 'Crispy Masala Samosa (2 pcs)', te: 'క్రిస్పీ మసాలా సమోసా', cat: 'snacks', price: 70, emoji: '🥟' },
-      { id: 4, name: 'Mango Lassi Chilled', te: 'మామిడి లస్సీ', cat: 'drinks', price: 90, emoji: '🥭' }
-    ];
-
-    let activeCategory = 'all';
-    let cart = [{ ...menuItems[0], qty: 1 }];
-    let currentStepIndex = 1;
-    let selectedPayment = 'UPI';
-    let photoProofDataUrl = '';
-    let photoLockVerified = false;
-    let lockCode = '7842';
-    let revenueTotal = 48920;
-    let orderCount = 128;
-
-    let ordersLog = [
-      { id: '#OB-4092', customer: 'Ravi Kumar', rider: 'Suresh', payment: 'UPI • Paid', status: 'Preparing' },
-      { id: '#OB-4091', customer: 'Ananya Rao', rider: 'Kiran', payment: 'Card • Paid', status: 'On the Way' },
-      { id: '#OB-4090', customer: 'Meena Devi', rider: 'Suresh', payment: 'COD', status: 'Delivered' }
-    ];
-
-    // Auth & Accounts (localStorage persisted)
-    const ACCOUNTS_KEY = 'ntk_food_accounts_v1';
-    const SESSION_KEY = 'ntk_food_session_v1';
-
-    let accounts = [];
-    let currentUser = null;
-
-    function loadAccounts() {
+    function loadState() {
       try {
-        const raw = localStorage.getItem(ACCOUNTS_KEY);
-        accounts = raw ? JSON.parse(raw) : [];
-        accounts = accounts.map(acc => acc.role === 'delivery_admin' ? { ...acc, role: 'delivery' } : acc);
-      } catch (e) {
-        accounts = [];
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          settings: { ...structuredClone(defaultState.settings), ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(defaultState);
       }
     }
 
-    function saveAccounts() {
-      try {
-        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
-      } catch (e) {
-        console.error('Failed to save accounts:', e);
+    let state = loadState();
+    let currentUser = null;
+    let selectedPayment = 'UPI';
+    let pendingCancelOrderId = null;
+    const gpsWatchers = { customer: null, delivery: null };
+    const maps = {};
+    const layers = {};
+
+    // Camera Modal State
+    let cameraStream = null;
+    let cameraFacingMode = 'environment';
+    let cameraTargetOrderId = null;
+    let cameraTargetKind = 'pickup';
+    let capturedDataUrl = null;
+    let capturedMeta = null;
+
+    function formatOrderRemaining(expiresAt) {
+      if (!expiresAt) return 'Pending TTL';
+      const diff = expiresAt - Date.now();
+      if (diff <= 0) return 'Expired';
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      return hrs > 0 ? `${hrs}h ${mins}m left` : `${mins}m ${secs}s left`;
+    }
+
+    function normalizeOrdersTtl() {
+      const ttl = Number(state.settings?.orderTtlMs) || ONE_DAY_MS;
+      const now = Date.now();
+      state.orders = (state.orders || []).map(ord => {
+        const createdAt = ord.createdAt || now;
+        const expiresAt = ord.expiresAt || (createdAt + ttl);
+        return { ...ord, createdAt, expiresAt };
+      });
+    }
+
+    function renewOrderTtl(orderId) {
+      const ttl = Number(state.settings?.orderTtlMs) || ONE_DAY_MS;
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.expiresAt = Date.now() + ttl;
+      saveState();
+      renderAll();
+      showToast(`Renewed order ${ord.id} retention window.`);
+    }
+
+    function updateOrderRetentionTtl(val) {
+      const ttl = Number(val) || ONE_DAY_MS;
+      state.settings.orderTtlMs = ttl;
+      const now = Date.now();
+      state.orders.forEach(ord => { ord.expiresAt = now + ttl; });
+      saveState();
+      renderAll();
+      showToast('Updated Order TTL and refreshed active order expiry windows.');
+    }
+
+    function runOrderRetentionCleanup(manual = false) {
+      normalizeOrdersTtl();
+      const now = Date.now();
+      const expiredOrders = state.orders.filter(o => o.expiresAt && o.expiresAt <= now);
+      if (!expiredOrders.length) {
+        if (manual) showToast('No expired orders to purge. All accounts remain intact.');
+        return 0;
       }
+
+      const expiredIds = new Set(expiredOrders.map(o => o.id));
+      const proofsCleared = expiredOrders.reduce(
+        (sum, o) => sum + (o.pickupPhoto ? 1 : 0) + (o.deliveryPhoto ? 1 : 0),
+        0
+      );
+
+      state.orders = state.orders.filter(o => !expiredIds.has(o.id));
+      if (!state.orders.some(o => o.id === state.activeOrderId)) {
+        state.activeOrderId = state.orders[0]?.id || null;
+      }
+
+      state.retentionLog = state.retentionLog || [];
+      state.retentionLog.unshift({
+        purgedAt: new Date().toLocaleString('en-IN'),
+        orderIds: [...expiredIds],
+        proofsCleared,
+        accountsPreserved: true
+      });
+      state.retentionLog = state.retentionLog.slice(0, 25);
+
+      saveState();
+      if (currentUser) renderAll();
+      showToast(`Purged ${expiredOrders.length} expired order(s) & ${proofsCleared} proof(s). Accounts preserved.`);
+      return expiredOrders.length;
+    }
+
+    function saveState(broadcast = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (broadcast && channel) channel.postMessage({ type: 'SYNC' });
+      } catch (err) {
+        showToast('Storage warning: ' + err.message);
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => banner.classList.add('hidden'), 3000);
     }
 
     function switchAuthTab(tab) {
@@ -543,19 +773,23 @@
       document.getElementById('tabRegisterBtn').className = !isLogin
         ? 'flex-1 py-2.5 rounded-xl text-sm font-extrabold bg-orange-600 text-white shadow transition'
         : 'flex-1 py-2.5 rounded-xl text-sm font-extrabold text-orange-900 hover:bg-orange-200/70 transition';
-      document.getElementById('authErrorMsg').classList.add('hidden');
-      document.getElementById('regErrorMsg').classList.add('hidden');
     }
 
-    function handleLoginSubmit(event) {
-      event.preventDefault();
-      const username = document.getElementById('loginUsername').value.trim().toLowerCase();
-      const password = document.getElementById('loginPassword').value;
-      const errEl = document.getElementById('authErrorMsg');
+    function fillDemo(username, password) {
+      switchAuthTab('login');
+      document.getElementById('loginUsername').value = username;
+      document.getElementById('loginPassword').value = password;
+      document.getElementById('authErrorMsg').classList.add('hidden');
+    }
 
-      const found = accounts.find(a => a.username.toLowerCase() === username && a.password === password);
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const p = document.getElementById('loginPassword').value;
+      const found = state.accounts.find(a => a.username.toLowerCase() === u && a.password === p);
+      const errEl = document.getElementById('authErrorMsg');
       if (!found) {
-        errEl.textContent = 'Invalid username or password. Please create an account first.';
+        errEl.textContent = 'Invalid credentials. Use one of the demo buttons above.';
         errEl.classList.remove('hidden');
         return;
       }
@@ -563,135 +797,936 @@
       activateSession(found);
     }
 
-    function handleRegisterSubmit(event) {
-      event.preventDefault();
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
       const name = document.getElementById('regFullName').value.trim();
       const username = document.getElementById('regUsername').value.trim().toLowerCase();
-      const role = document.getElementById('regRole').value;
+      const role = document.getElementById('regRole').value === 'delivery' ? 'delivery' : 'customer';
       const password = document.getElementById('regPassword').value;
-      const errEl = document.getElementById('regErrorMsg');
-
-      if (accounts.some(a => a.username.toLowerCase() === username)) {
-        errEl.textContent = 'Username already exists. Please choose another.';
-        errEl.classList.remove('hidden');
+      if (state.accounts.some(a => a.username.toLowerCase() === username)) {
+        showToast('Username already exists.');
         return;
       }
-      const newAccount = { name, username, password, role };
-      accounts.push(newAccount);
-      saveAccounts();
-      errEl.classList.add('hidden');
-      const meta = ROLE_META[role] || ROLE_META.customer;
-      showToast(`Account created for ${name} (${meta.label})`);
-      activateSession(newAccount);
+      const user = { name, username, password, role, createdAt: Date.now(), permanent: true };
+      state.accounts.push(user);
+      saveState();
+      activateSession(user);
     }
 
-    function activateSession(account) {
-      const role = ROLE_META[account.role] ? account.role : 'customer';
-      const meta = ROLE_META[role];
-      currentUser = { name: account.name, username: account.username, role };
-      try {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
-      } catch (e) {
-        console.error('Session save error:', e);
+    function handleAddStaffAccount(e) {
+      e.preventDefault();
+      const name = document.getElementById('newStaffName').value.trim();
+      const username = document.getElementById('newStaffUsername').value.trim().toLowerCase();
+      const password = document.getElementById('newStaffPass').value;
+      const role = document.getElementById('newStaffRole').value === 'admin' ? 'admin' : 'delivery';
+      if (state.accounts.some(a => a.username.toLowerCase() === username)) {
+        showToast('Username already exists.');
+        return;
       }
+      state.accounts.push({ name, username, password, role, createdAt: Date.now(), permanent: true });
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast(`Created ${role} account: ${username}`);
+    }
 
+    function handleAddRestaurant(e) {
+      e.preventDefault();
+      const name = document.getElementById('newRestName').value.trim();
+      const area = document.getElementById('newRestArea').value.trim();
+      if (!name || !area) return;
+      state.restaurants.push({ id: 'r' + Date.now(), name, area, coords: [18.1175, 83.1425], items: [] });
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast(`Added restaurant: ${name}`);
+    }
+
+    function handleAddMenuItem(e) {
+      e.preventDefault();
+      const restId = document.getElementById('newItemRestId').value;
+      const name = document.getElementById('newItemName').value.trim();
+      const price = Number(document.getElementById('newItemPrice').value);
+      const rest = state.restaurants.find(r => r.id === restId);
+      if (!rest || !name || !price) return;
+      rest.items.push({ id: 'm' + Date.now(), name, price, desc: 'Freshly prepared at ' + rest.name });
+      e.target.reset();
+      saveState();
+      renderAll();
+      showToast(`Added ${name} to ${rest.name}`);
+    }
+
+    function togglePhoneAuth(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.phoneApproved = !order.phoneApproved;
+      saveState();
+      renderAll();
+      showToast(`Phone access ${order.phoneApproved ? 'approved' : 'locked'} for ${orderId}`);
+    }
+
+    function assignDeliveryBoy(orderId, username) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.deliveryBoy = username;
+      saveState();
+      renderAll();
+      showToast(`Assigned ${orderId} to ${username}`);
+    }
+
+    function approveCancelRequest(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = 'Cancelled';
+      order.deliveryBoy = 'Unassigned';
+      order.cancellation = {
+        ...(order.cancellation || { cancelledBy: 'customer', reason: 'Approved by Admin' }),
+        approvedByAdmin: true,
+        updatedAt: new Date().toLocaleString('en-IN')
+      };
+      saveState();
+      renderAll();
+      showToast(`Approved cancellation for ${orderId}`);
+    }
+
+    function restoreOrder(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = 'Confirmed';
+      if (!order.deliveryBoy || order.deliveryBoy === 'Unassigned') {
+        order.deliveryBoy = state.accounts.find(a => a.role === 'delivery')?.username || 'suresh_db';
+      }
+      order.cancellation = null;
+      saveState();
+      renderAll();
+      showToast(`Restored order ${orderId}`);
+    }
+
+    function adminForceCancel(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = 'Cancelled';
+      order.deliveryBoy = 'Unassigned';
+      order.cancellation = {
+        cancelledBy: 'admin',
+        reason: 'Force cancelled by Admin Office',
+        approvedByAdmin: true,
+        updatedAt: new Date().toLocaleString('en-IN')
+      };
+      saveState();
+      renderAll();
+      showToast(`Force cancelled ${orderId}`);
+    }
+
+    function activateSession(user) {
+      currentUser = user;
       document.getElementById('authPortal').classList.add('hidden');
       document.getElementById('appMain').classList.remove('hidden');
       document.getElementById('sessionBar').classList.remove('hidden');
-
-      document.getElementById('sessionUserBadge').textContent = `${account.name} •${meta.label}`;
-
-      const switcher = document.getElementById('roleSwitcherNav');
-      const btnCustomer = document.getElementById('role-customer');
-      const btnDelivery = document.getElementById('role-delivery');
-      const btnAdmin = document.getElementById('role-admin');
-
-      if (meta.canSwitch === 'all') {
-        switcher.classList.remove('hidden');
-        btnCustomer.classList.remove('hidden');
-        btnDelivery.classList.remove('hidden');
-        btnAdmin.classList.remove('hidden');
-      } else {
-        switcher.classList.add('hidden');
-      }
-
-      document.getElementById('headerCartBtn').classList.toggle('hidden', !meta.showCart);
-
-      switchRole(meta.portal);
-      if (!map) initMap();
-      else setTimeout(() => map.invalidateSize(), 150);
-      showToast(`Welcome to ${meta.label}!`);
+      document.getElementById('sessionUserBadge').textContent = `${user.name} (${user.role.toUpperCase()})`;
+      switchRole(user.role);
+      renderAll();
     }
 
     function logoutUser() {
       currentUser = null;
-      try {
-        localStorage.removeItem(SESSION_KEY);
-      } catch (e) {}
       document.getElementById('sessionBar').classList.add('hidden');
       document.getElementById('appMain').classList.add('hidden');
       document.getElementById('authPortal').classList.remove('hidden');
-      document.getElementById('loginPassword').value = '';
-      showToast('Logged out of NTK Portal');
-    }
-
-    // GPS Coordinates (Srungavarapu Kota area default)
-    let customerPos = [17.785, 83.145];
-    let riderPos = [17.805, 83.168];
-    let simRunning = true;
-    let simTimer = null;
-
-    let map, customerMarker, riderMarker, routeLine;
-
-    function showToast(message) {
-      const banner = document.getElementById('toastBanner');
-      const text = document.getElementById('toastText');
-      text.textContent = message;
-      banner.classList.remove('hidden');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => banner.classList.add('hidden'), 3200);
     }
 
     function switchRole(role) {
       document.querySelectorAll('.role-view').forEach(el => el.classList.add('hidden'));
       document.getElementById('view-' + role).classList.remove('hidden');
-
       document.querySelectorAll('.role-btn').forEach(btn => {
         btn.className = 'role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/15';
       });
-      const activeBtn = document.getElementById('role-' + role);
-      activeBtn.className = 'role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-orange-700 shadow';
-
-      if (role === 'customer' && map) {
-        setTimeout(() => map.invalidateSize(), 120);
-      }
-      if (role === 'admin') {
-        renderAdminTable();
-      }
+      document.getElementById('role-' + role).className = 'role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-orange-700 shadow';
+      setTimeout(updateMaps, 80);
     }
 
-    function filterMenu(cat) {
-      activeCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        const match = btn.textContent.toLowerCase() === cat || (cat === 'all' && btn.textContent === 'All');
-        btn.className = match
-          ? 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white'
-          : 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200';
+    function getActiveOrder() {
+      return state.orders.find(o => o.id === state.activeOrderId) || state.orders[0];
+    }
+
+    function selectActiveOrder(id) {
+      state.activeOrderId = id;
+      saveState();
+      renderAll();
+    }
+
+    function haversineKm(a, b) {
+      const R = 6371;
+      const dLat = (b.lat - a.lat) * Math.PI / 180;
+      const dLng = (b.lng - a.lng) * Math.PI / 180;
+      const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+      return (2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x))).toFixed(2);
+    }
+
+    function startLiveGps(role) {
+      if (!navigator.geolocation) { stepSimulation(role); return; }
+      if (gpsWatchers[role] !== null) navigator.geolocation.clearWatch(gpsWatchers[role]);
+      gpsWatchers[role] = navigator.geolocation.watchPosition(
+        pos => {
+          const order = getActiveOrder();
+          if (!order) return;
+          order.gps[role] = {
+            ...(order.gps[role] || {}),
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            direction: role === 'delivery' ? 'Live GPS Active' : undefined,
+            updatedAt: new Date().toLocaleTimeString('en-IN')
+          };
+          saveState();
+          renderAll();
+        },
+        () => stepSimulation(role),
+        { enableHighAccuracy: true, maximumAge: 5000 }
+      );
+      showToast(`Live GPS started for ${role}.`);
+    }
+
+    function stepSimulation(role) {
+      const order = getActiveOrder();
+      if (!order) return;
+      const turns = [
+        { dLat: -0.0008, dLng: 0.0014, dir: 'Heading East from Restaurant' },
+        { dLat: -0.0010, dLng: 0.0015, dir: 'Turned Right at Junction' },
+        { dLat: -0.0006, dLng: 0.0017, dir: 'Approaching Customer Colony' }
+      ];
+      if (role === 'delivery') {
+        const cur = order.gps.delivery;
+        const step = ((cur.step || 0) + 1) % turns.length;
+        const t = turns[step];
+        order.gps.delivery = {
+          lat: Number((cur.lat + t.dLat).toFixed(6)),
+          lng: Number((cur.lng + t.dLng).toFixed(6)),
+          direction: t.dir,
+          step,
+          updatedAt: new Date().toLocaleTimeString('en-IN')
+        };
+      } else {
+        const cur = order.gps.customer;
+        order.gps.customer = {
+          lat: Number((cur.lat + 0.0002).toFixed(6)),
+          lng: Number((cur.lng - 0.0002).toFixed(6)),
+          updatedAt: new Date().toLocaleTimeString('en-IN')
+        };
+      }
+      saveState();
+      renderAll();
+      showToast(`Simulated ${role} movement.`);
+    }
+
+    function addToCart(restaurantId, itemId) {
+      const rest = state.restaurants.find(r => r.id === restaurantId);
+      const item = rest?.items.find(i => i.id === itemId);
+      if (!item) return;
+      const existing = state.cart.find(c => c.itemId === itemId);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ restaurantId, itemId, name: item.name, price: item.price, qty: 1 });
+      saveState();
+      renderCartBadge();
+      showToast(`Added ${item.name} to cart.`);
+    }
+
+    function renderCartBadge() {
+      document.getElementById('cartBadge').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function selectPayMethod(method) {
+      selectedPayment = method;
+      ['UPI', 'Card', 'COD'].forEach(k => {
+        const btn = document.getElementById('btn' + k);
+        btn.className = k === method
+          ? 'pay-opt py-2 rounded-xl border-2 border-orange-600 bg-orange-50 text-orange-700'
+          : 'pay-opt py-2 rounded-xl border border-slate-200 text-slate-700';
       });
-      renderMenu();
     }
 
-    function renderMenu() {
-      const grid = document.getElementById('menuGrid');
-      const items = activeCategory === 'all' ? menuItems : menuItems.filter(m => m.cat === activeCategory);
-      grid.innerHTML = items.map(item => `
-        <div class="bg-white rounded-2xl border border-orange-200 p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-          <div class="flex items-start gap-3">
-            <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-2xl shrink-0">${item.emoji}</div>
-            <div>
-              <h4 class="font-bold text-slate-900">${item.name}</h4>
-              <p class="text-xs text-orange-700 font-medium">${item.te}</p>
-              <p class="text-sm font-extrabold text-slate-900 mt-1">₹${item.price}</p>
+    function openCheckoutModal() {
+      const box = document.getElementById('cartItemsSummary');
+      if (!state.cart.length) {
+        box.innerHTML = '<div class="text-slate-500">Cart is empty — default order item will be used.</div>';
+      } else {
+        const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+        box.innerHTML = state.cart.map(i => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><strong>₹${i.price * i.qty}</strong></div>`).join('')
+          + `<div class="border-t border-orange-200 pt-1 mt-1 flex justify-between font-bold"><span>Total</span><span>₹${total}</span></div>`;
+      }
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function completePayment() {
+      const addr = document.getElementById('checkoutAddressInput').value.trim() || 'Home #12, SR Puram, Srungavarapu Kota';
+      const phone = document.getElementById('checkoutPhoneInput').value.trim() || '9876543210';
+      const otp = Math.floor(1000 + Math.random() * 9000).toString();
+      const ttl = Number(state.settings?.orderTtlMs) || ONE_DAY_MS;
+      const now = Date.now();
+      const newOrder = {
+        id: '#OB-' + Math.floor(4100 + Math.random() * 899),
+        customer: currentUser ? currentUser.name : 'Ravi Kumar',
+        customerUsername: currentUser?.username || 'ravi_cust',
+        customerPhone: phone,
+        phoneApproved: false,
+        deliveryBoy: state.accounts.find(a => a.role === 'delivery')?.username || 'suresh_db',
+        restaurantId: state.restaurants[0]?.id || 'r1',
+        payment: `${selectedPayment} • Paid`,
+        status: 'Confirmed',
+        otp,
+        createdAt: now,
+        expiresAt: now + ttl,
+        deliveryAddress: addr,
+        pickupPhoto: '',
+        pickupMeta: null,
+        deliveryPhoto: '',
+        deliveryMeta: null,
+        riderVerified: false,
+        customerVerified: false,
+        cancellation: null,
+        gps: {
+          customer: { lat: 18.1145, lng: 83.1482, updatedAt: 'Just now' },
+          delivery: { lat: 18.1168, lng: 83.1415, direction: 'Heading to Restaurant', step: 0, updatedAt: 'Just now' }
+        }
+      };
+      state.orders.unshift(newOrder);
+      state.activeOrderId = newOrder.id;
+      state.cart = [];
+      saveState();
+      closeCheckoutModal();
+      renderAll();
+      showToast(`Order ${newOrder.id} placed! OTP: ${otp}`);
+    }
+
+    function openCancelOrderModal(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order || order.status === 'Delivered' || order.status === 'Cancelled') return;
+      pendingCancelOrderId = orderId;
+      document.getElementById('cancelModalOrderId').textContent = orderId;
+      document.getElementById('cancelReasonInput').value = order.cancellation?.reason || '';
+      document.getElementById('cancelModalPolicyDesc').textContent = state.settings.requireAdminApprovalForCancel
+        ? 'Admin Approval Policy is ON: Request will be sent to Admin Office.'
+        : 'Instant Cancel Policy is ON: Order cancels immediately and releases the rider.';
+      document.getElementById('cancelOrderModal').classList.remove('hidden');
+    }
+
+    function closeCancelOrderModal() {
+      pendingCancelOrderId = null;
+      document.getElementById('cancelOrderModal').classList.add('hidden');
+    }
+
+    function setCancelReasonChip(reason) {
+      document.getElementById('cancelReasonInput').value = reason;
+    }
+
+    function confirmCustomerCancelOrder() {
+      const order = state.orders.find(o => o.id === pendingCancelOrderId);
+      if (!order) return;
+      const reason = document.getElementById('cancelReasonInput').value.trim();
+      if (!reason) { showToast('Please enter a cancellation reason.'); return; }
+      const needsApproval = Boolean(state.settings.requireAdminApprovalForCancel);
+      order.status = needsApproval ? 'Cancel Requested' : 'Cancelled';
+      order.cancellation = {
+        cancelledBy: 'customer',
+        reason,
+        approvedByAdmin: !needsApproval,
+        updatedAt: new Date().toLocaleString('en-IN')
+      };
+      if (!needsApproval) order.deliveryBoy = 'Unassigned';
+      saveState();
+      closeCancelOrderModal();
+      renderAll();
+      showToast(needsApproval ? `Cancel requested for ${order.id}.` : `Order ${order.id} cancelled.`);
+    }
+
+    function toggleCancelApprovalPolicy(checked) {
+      state.settings.requireAdminApprovalForCancel = Boolean(checked);
+      saveState();
+      renderAll();
+    }
+
+    function togglePickupProofPolicy(checked) {
+      state.settings.requirePickupProofBeforePickup = Boolean(checked);
+      saveState();
+      renderAll();
+      showToast(checked ? 'Pickup proof now required before Picked Up.' : 'Pickup proof warning mode enabled.');
+    }
+
+    function markOrderPickedUp(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      if (!order.pickupPhoto && state.settings.requirePickupProofBeforePickup) {
+        showToast('Upload or capture Pickup Proof photo first (or disable strict requirement).');
+        return;
+      }
+      if (!order.pickupPhoto) showToast('Marking Picked Up without Pickup Proof photo (warning).');
+      order.status = 'Picked Up';
+      saveState();
+      renderAll();
+    }
+
+    function compressImageFile(file, maxWidth = 1024, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image format'));
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const approxBytes = Math.round((dataUrl.length * 3) / 4);
+            resolve({
+              dataUrl,
+              meta: {
+                name: file.name || 'camera-pickup.jpg',
+                sizeKb: Math.max(1, Math.round(approxBytes / 1024)),
+                dimensions: `${canvas.width}×${canvas.height}`,
+                source: 'file/camera',
+                uploadedAt: new Date().toLocaleTimeString('en-IN')
+              }
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(orderId, kind, event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const { dataUrl, meta } = await compressImageFile(file);
+        const order = state.orders.find(o => o.id === orderId);
+        if (!order) return;
+        if (kind === 'pickup') { order.pickupPhoto = dataUrl; order.pickupMeta = { ...meta, source: 'camera/file' }; }
+        else { order.deliveryPhoto = dataUrl; order.deliveryMeta = { ...meta, source: 'camera/file' }; }
+        saveState();
+        renderAll();
+        showToast(`${kind === 'pickup' ? 'Pickup' : 'Delivery'} proof uploaded (${meta.sizeKb} KB).`);
+      } catch (err) {
+        showToast(err.message || 'Image upload failed.');
+      }
+    }
+
+    function triggerFallbackFilePicker() {
+      if (!cameraTargetOrderId) return;
+      const inputId = cameraTargetKind === 'pickup' ? `pickupFile_${cameraTargetOrderId}` : `deliveryFile_${cameraTargetOrderId}`;
+      const input = document.getElementById(inputId);
+      closeCameraModal();
+      if (input) input.click();
+    }
+
+    async function openCameraModal(orderId, kind = 'pickup') {
+      cameraTargetOrderId = orderId;
+      cameraTargetKind = kind;
+      capturedDataUrl = null;
+      capturedMeta = null;
+      cameraFacingMode = 'environment';
+      document.getElementById('cameraModalTitle').textContent = kind === 'pickup' ? `Pickup Proof Camera — ${orderId}` : `Delivery Proof Camera — ${orderId}`;
+      document.getElementById('cameraModalSubtitle').textContent = 'Capture a clear photo of the sealed bag / handover.';
+      document.getElementById('cameraPreviewImg').classList.add('hidden');
+      document.getElementById('cameraVideoEl').classList.remove('hidden');
+      document.getElementById('capturePhotoBtn').classList.remove('hidden');
+      document.getElementById('retakePhotoBtn').classList.add('hidden');
+      document.getElementById('useCapturedPhotoBtn').classList.add('hidden');
+      document.getElementById('cameraModal').classList.remove('hidden');
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStream();
+      const statusEl = document.getElementById('cameraStatusMsg');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = 'Camera API unavailable in this browser. Use File Picker below.';
+        return;
+      }
+      try {
+        statusEl.textContent = `Opening ${cameraFacingMode === 'environment' ? 'rear' : 'front'} camera...`;
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: cameraFacingMode } }, audio: false });
+        document.getElementById('cameraVideoEl').srcObject = cameraStream;
+        statusEl.textContent = 'Camera live. Align the order bag and tap Capture Photo.';
+      } catch {
+        statusEl.textContent = 'Camera permission denied or unavailable. Use File Picker to upload.';
+      }
+    }
+
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+    }
+
+    async function flipCameraFacing() {
+      cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
+      await startCameraStream();
+    }
+
+    function capturePhotoFromStream() {
+      const video = document.getElementById('cameraVideoEl');
+      const canvas = document.getElementById('cameraCanvasEl');
+      if (!video.videoWidth || !video.videoHeight) { showToast('Camera frame not ready yet.'); return; }
+      const scale = Math.min(1, 1024 / video.videoWidth);
+      canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+      canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      capturedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      const approxBytes = Math.round((capturedDataUrl.length * 3) / 4);
+      capturedMeta = {
+        name: `ntk-${cameraTargetKind}-${Date.now()}.jpg`,
+        sizeKb: Math.max(1, Math.round(approxBytes / 1024)),
+        dimensions: `${canvas.width}×${canvas.height}`,
+        source: `camera (${cameraFacingMode})`,
+        uploadedAt: new Date().toLocaleTimeString('en-IN')
+      };
+      const preview = document.getElementById('cameraPreviewImg');
+      preview.src = capturedDataUrl;
+      preview.classList.remove('hidden');
+      video.classList.add('hidden');
+      document.getElementById('capturePhotoBtn').classList.add('hidden');
+      document.getElementById('retakePhotoBtn').classList.remove('hidden');
+      document.getElementById('useCapturedPhotoBtn').classList.remove('hidden');
+      document.getElementById('cameraStatusMsg').textContent = `Captured ${capturedMeta.dimensions} (~${capturedMeta.sizeKb} KB). Tap Save Proof.`;
+    }
+
+    function retakeCameraPhoto() {
+      capturedDataUrl = null;
+      capturedMeta = null;
+      document.getElementById('cameraPreviewImg').classList.add('hidden');
+      document.getElementById('cameraVideoEl').classList.remove('hidden');
+      document.getElementById('capturePhotoBtn').classList.remove('hidden');
+      document.getElementById('retakePhotoBtn').classList.add('hidden');
+      document.getElementById('useCapturedPhotoBtn').classList.add('hidden');
+    }
+
+    function saveCapturedPhoto() {
+      if (!capturedDataUrl || !cameraTargetOrderId) return;
+      const order = state.orders.find(o => o.id === cameraTargetOrderId);
+      if (!order) return;
+      if (cameraTargetKind === 'pickup') { order.pickupPhoto = capturedDataUrl; order.pickupMeta = capturedMeta; }
+      else { order.deliveryPhoto = capturedDataUrl; order.deliveryMeta = capturedMeta; }
+      saveState();
+      closeCameraModal();
+      renderAll();
+      showToast(`Saved ${cameraTargetKind} proof photo.`);
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      document.getElementById('cameraModal').classList.add('hidden');
+    }
+
+    function openPhotoLightbox(orderId, kind) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const src = kind === 'pickup' ? order.pickupPhoto : order.deliveryPhoto;
+      const meta = kind === 'pickup' ? order.pickupMeta : order.deliveryMeta;
+      if (!src) return;
+      document.getElementById('lightboxTitle').textContent = `${kind === 'pickup' ? 'Pickup Proof' : 'Delivery Proof'} — ${order.id}`;
+      document.getElementById('lightboxMeta').textContent = meta
+        ? `${meta.name} • ${meta.dimensions} • ${meta.sizeKb} KB • ${meta.source} • ${meta.uploadedAt}`
+        : 'Attached Proof';
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('photoLightboxModal').classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photoLightboxModal').classList.add('hidden');
+    }
+
+    function submitMutualOtp(orderId, role) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const riderVal = document.getElementById('riderOtp_' + orderId)?.value.trim();
+      const custVal = document.getElementById('custOtp_' + orderId)?.value.trim();
+      if (role === 'rider' && riderVal === order.otp) order.riderVerified = true;
+      if (role === 'customer' && custVal === order.otp) order.customerVerified = true;
+
+      if (order.riderVerified && order.customerVerified) {
+        if (order.deliveryPhoto) {
+          order.status = 'Delivered';
+          showToast(`Mutual OTP verified! ${orderId} marked Delivered.`);
+        } else {
+          showToast('Mutual OTP matched! Upload delivery photo to complete.');
+        }
+      } else {
+        showToast('OTP recorded. Waiting for counter-party OTP.');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderCartBadge();
+      const order = getActiveOrder();
+      const select = document.getElementById('activeOrderSelect');
+      if (!order) {
+        select.innerHTML = '<option value="">No Active Orders</option>';
+        document.getElementById('orderStatusLabel').textContent = 'Idle';
+        document.getElementById('orderOtpLabel').textContent = '----';
+        document.getElementById('orderDistanceInfo').textContent = 'All expired order records have been purged. Accounts remain intact.';
+        renderMenuCatalog();
+        renderAdminPanel(null);
+        return;
+      }
+      select.innerHTML = state.orders.map(o => `<option value="${o.id}" ${o.id === order.id ? 'selected' : ''}>${o.id} — ${o.customer}</option>`).join('');
+      document.getElementById('orderStatusLabel').textContent = order.status;
+      document.getElementById('orderOtpLabel').textContent = order.otp;
+
+      const badge = document.getElementById('deliveryOtpBadge');
+      if (order.riderVerified && order.customerVerified) {
+        badge.className = 'px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800';
+        badge.textContent = '🔒 Mutual OTP: Verified';
+      } else {
+        badge.className = 'px-3 py-1.5 rounded-full bg-amber-100 text-amber-900';
+        badge.textContent = `🔒 Mutual OTP: Rider ${order.riderVerified ? '✓' : '•'} / Cust ${order.customerVerified ? '✓' : '•'}`;
+      }
+
+      const dist = haversineKm(order.gps.delivery, order.gps.customer);
+      document.getElementById('orderDistanceInfo').textContent =
+        `Distance: ${dist} km • ${order.gps.delivery.direction || 'Active'} • Address: ${order.deliveryAddress}`;
+
+      renderMenuCatalog();
+      renderCustomerPanel(order);
+      renderDeliveryPanel(order);
+      renderAdminPanel(order);
+      updateMaps();
+    }
+
+    function renderMenuCatalog() {
+      const filter = document.getElementById('restaurantFilter');
+      const prev = filter.value;
+      filter.innerHTML = `<option value="all">All Restaurants</option>` +
+        state.restaurants.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+      if (prev) filter.value = prev;
+      const chosen = filter.value || 'all';
+      const cards = [];
+      state.restaurants
+        .filter(r => chosen === 'all' || r.id === chosen)
+        .forEach(r => r.items.forEach(item => {
+          cards.push(`
+            <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-sm flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-orange-600">${r.name} • ${r.area}</div>
+                <h4 class="text-base font-bold text-slate-900 mt-0.5">${item.name}</h4>
+                <p class="text-xs text-slate-500 mt-1">${item.desc}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-orange-50">
+                <span class="font-extrabold text-slate-900">₹${item.price}</span>
+                <button type="button" onclick="addToCart('${r.id}','${item.id}')" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">+ Add</button>
+              </div>
+            </div>
+          `);
+        }));
+      document.getElementById('menuGrid').innerHTML = cards.join('');
+    }
+
+    function renderCustomerPanel(order) {
+      const needsApproval = Boolean(state.settings.requireAdminApprovalForCancel);
+      document.getElementById('cancelPolicyNote').textContent = needsApproval
+        ? 'Admin approval is required before cancellation completes.'
+        : 'You can cancel active orders before delivery.';
+      document.getElementById('customerCancelBadge').textContent = needsApproval ? 'Approval Required' : 'Instant Cancel';
+
+      document.getElementById('customerOrdersList').innerHTML = state.orders.map(o => {
+        const canCancel = o.status !== 'Delivered' && o.status !== 'Cancelled';
+        const tone = o.status === 'Cancelled' ? 'bg-rose-100 text-rose-800'
+          : o.status === 'Cancel Requested' ? 'bg-amber-100 text-amber-900'
+          : o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-800'
+          : 'bg-orange-100 text-orange-800';
+        return `
+          <div class="p-3.5 rounded-xl border border-orange-200 bg-orange-50/40 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5 text-xs">
+              <div class="flex items-center gap-2">
+                <strong class="font-mono text-sm">${o.id}</strong>
+                <span class="px-2 py-0.5 rounded-full font-bold ${tone}">${o.status}</span>
+                <span class="text-slate-500">${o.payment}</span>
+              </div>
+              <div class="text-slate-600">Address: ${o.deliveryAddress} • Rider: ${o.deliveryBoy}</div>
+              ${o.cancellation ? `<div class="text-rose-700 font-semibold">Reason: ${o.cancellation.reason} (${o.cancellation.updatedAt})</div>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="selectActiveOrder('${o.id}')" class="px-2.5 py-1.5 rounded-lg border border-orange-300 bg-white text-xs font-bold text-orange-800">Track</button>
+              ${canCancel ? `<button type="button" onclick="openCancelOrderModal('${o.id}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Cancel Order</button>` : ''}
             </div>
           </div>
-          <button onclick
+        `;
+      }).join('');
+
+      document.getElementById('customerProofBox').innerHTML = `
+        <div><strong>Address:</strong> ${order.deliveryAddress}</div>
+        <div><strong>Phone:</strong> ${order.customerPhone} (${order.phoneApproved ? 'Approved for Rider' : 'Hidden until Admin approves'})</div>
+        <div>
+          <label class="block font-bold mb-1">Mutual OTP (Your OTP: ${order.otp})</label>
+          <div class="flex gap-2">
+            <input id="custOtp_${order.id}" type="text" placeholder="Enter OTP" class="flex-1 px-3 py-2 rounded-xl border border-orange-300 bg-white font-mono" />
+            <button type="button" onclick="submitMutualOtp('${order.id}','customer')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-bold">Verify</button>
+          </div>
+        </div>
+        ${order.deliveryPhoto ? `<img src="${order.deliveryPhoto}" alt="Delivery Proof" class="w-full h-32 object-cover rounded-xl border" />` : ''}
+      `;
+
+      document.getElementById('customerGpsTelemetry').innerHTML = `
+        <div><strong>Customer:</strong> ${order.gps.customer.lat.toFixed(5)}, ${order.gps.customer.lng.toFixed(5)}</div>
+        <div><strong>Delivery Boy:</strong> ${order.gps.delivery.lat.toFixed(5)}, ${order.gps.delivery.lng.toFixed(5)}</div>
+        <div><strong>Direction:</strong> ${order.gps.delivery.direction || 'Active'}</div>
+      `;
+    }
+
+    function renderDeliveryPanel(order) {
+      document.getElementById('deliveryDirectionSummary').textContent =
+        `${order.gps.delivery.direction || 'En route'} • Distance: ${haversineKm(order.gps.delivery, order.gps.customer)} km`;
+
+      const cancelBanner = (order.status === 'Cancelled' || order.status === 'Cancel Requested')
+        ? `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-semibold">Order ${order.status}: ${order.cancellation?.reason || ''}</div>`
+        : '';
+
+      const pickupMetaText = order.pickupMeta
+        ? `${order.pickupMeta.name} • ${order.pickupMeta.sizeKb} KB • ${order.pickupMeta.uploadedAt}`
+        : 'No pickup proof attached yet';
+
+      document.getElementById('deliveryOrdersContainer').innerHTML = `
+        <div class="bg-white rounded-2xl border border-orange-200 p-5 space-y-4 shadow-sm">
+          ${cancelBanner}
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-100 pb-3">
+            <div>
+              <div class="text-xs font-bold uppercase text-orange-600">Assigned Order</div>
+              <h4 class="text-lg font-bold">${order.id} — ${order.customer}</h4>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${order.pickupPhoto ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
+                ${order.pickupPhoto ? '📷 Pickup Proof Ready' : '⚠️ Pickup Proof Missing'}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800">${order.status}</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div><span class="text-xs font-bold text-slate-500 block">Address</span><span class="font-semibold">${order.deliveryAddress}</span></div>
+            <div>
+              <span class="text-xs font-bold text-slate-500 block">Customer Phone (Admin Gated)</span>
+              ${order.phoneApproved
+                ? `<a href="tel:${order.customerPhone}" class="font-bold text-emerald-700 underline">📞 ${order.customerPhone}</a>`
+                : `<span class="text-amber-700 font-semibold text-xs">🔒 Locked — Waiting for Admin approval</span>`}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 rounded-xl border border-orange-200 bg-orange-50/50 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="font-bold text-slate-800">Pickup Proof (Camera / File)</label>
+                <button type="button" onclick="openCameraModal('${order.id}','pickup')" class="px-2.5 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold">
+                  📷 Take Photo
+                </button>
+              </div>
+              <input id="pickupFile_${order.id}" type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload('${order.id}','pickup',event)" class="w-full text-[11px]" />
+              <div class="text-[11px] text-slate-500">${pickupMetaText}</div>
+              ${order.pickupPhoto
+                ? `<img src="${order.pickupPhoto}" onclick="openPhotoLightbox('${order.id}','pickup')" alt="Pickup Proof Thumbnail" class="w-full h-24 object-cover rounded-lg border border-orange-300 cursor-pointer" />`
+                : ''}
+              <button type="button" onclick="markOrderPickedUp('${order.id}')" class="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold">
+                Mark Picked Up
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="font-bold text-slate-800">Delivery Proof</label>
+                <button type="button" onclick="openCameraModal('${order.id}','delivery')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold">
+                  📷 Camera
+                </button>
+              </div>
+              <input id="deliveryFile_${order.id}" type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload('${order.id}','delivery',event)" class="w-full text-[11px]" />
+              ${order.deliveryPhoto
+                ? `<img src="${order.deliveryPhoto}" onclick="openPhotoLightbox('${order.id}','delivery')" alt="Delivery Proof Thumbnail" class="w-full h-24 object-cover rounded-lg border cursor-pointer" />`
+                : '<div class="text-[11px] text-slate-400">Optional handover photo</div>'}
+            </div>
+
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+              <label class="block font-bold text-slate-800">Mutual OTP Verification</label>
+              <div class="flex gap-1.5">
+                <input id="riderOtp_${order.id}" type="text" placeholder="OTP" class="flex-1 px-2.5 py-2 rounded-xl border font-mono bg-white" />
+                <button type="button" onclick="submitMutualOtp('${order.id}','rider')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-bold">Verify</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminPanel() {
+      const purgedCount = (state.retentionLog || []).reduce((sum, entry) => sum + (entry.orderIds?.length || 0), 0);
+      document.getElementById('kpiOrders').textContent = state.orders.length;
+      document.getElementById('kpiRestaurants').textContent = state.restaurants.length;
+      document.getElementById('kpiStaff').textContent = state.accounts.filter(a => a.role !== 'customer').length;
+      document.getElementById('kpiPhones').textContent = state.orders.filter(o => o.phoneApproved).length;
+      document.getElementById('kpiCancellations').textContent = state.orders.filter(o => o.status === 'Cancelled' || o.status === 'Cancel Requested').length;
+      document.getElementById('kpiPurged').textContent = purgedCount;
+      document.getElementById('retentionTtlSelect').value = String(state.settings?.orderTtlMs || ONE_DAY_MS);
+      document.getElementById('adminRequireCancelApprovalToggle').checked = Boolean(state.settings?.requireAdminApprovalForCancel);
+      document.getElementById('adminRequirePickupProofToggle').checked = Boolean(state.settings?.requirePickupProofBeforePickup);
+
+      const cancelQueue = state.orders.filter(o => o.cancellation || o.status === 'Cancel Requested' || o.status === 'Cancelled');
+      document.getElementById('adminCancellationQueue').innerHTML = cancelQueue.length
+        ? cancelQueue.map(o => `
+            <div class="p-3.5 rounded-xl border border-rose-200 bg-rose-50/50 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div>
+                <strong class="font-mono text-sm">${o.id}</strong> — <span class="font-bold">${o.customer}</span>
+                <span class="ml-2 px-2 py-0.5 rounded-full font-bold bg-white border border-rose-200 text-rose-800">${o.status}</span>
+                <div class="text-slate-600 mt-0.5">Reason: ${o.cancellation?.reason || 'N/A'} • ${o.cancellation?.updatedAt || ''}</div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${o.status === 'Cancel Requested' ? `<button type="button" onclick="approveCancelRequest('${o.id}')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">Approve Cancel</button>` : ''}
+                <button type="button" onclick="restoreOrder('${o.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Restore Order</button>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="text-xs text-slate-400">No cancellation requests or cancelled orders.</div>';
+
+      const itemRestSelect = document.getElementById('newItemRestId');
+      const prevRest = itemRestSelect.value;
+      itemRestSelect.innerHTML = state.restaurants.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+      if (prevRest) itemRestSelect.value = prevRest;
+
+      document.getElementById('adminRestaurantsList').innerHTML = state.restaurants.map(r => `
+        <div class="p-3 rounded-xl border border-orange-200 bg-orange-50/40">
+          <div class="font-bold text-slate-900">${r.name} <span class="text-slate-500 font-normal">(${r.area})</span></div>
+          <div class="text-slate-600 mt-1">${r.items.map(i => `${i.name} — ₹${i.price}`).join(' • ') || 'No items yet'}</div>
+        </div>
+      `).join('');
+
+      const riders = state.accounts.filter(a => a.role === 'delivery');
+      document.getElementById('adminOrdersTable').innerHTML = state.orders.map(o => `
+        <tr>
+          <td class="py-2.5 pr-4 font-mono font-bold">${o.id}</td>
+          <td class="py-2.5 pr-4">
+            <div class="font-semibold">${o.customer}</div>
+            <div class="text-xs text-slate-500">${o.deliveryAddress}</div>
+          </td>
+          <td class="py-2.5 pr-4">
+            <select onchange="assignDeliveryBoy('${o.id}', this.value)" class="px-2 py-1 rounded-lg border border-orange-200 text-xs font-semibold bg-white">
+              <option value="Unassigned" ${o.deliveryBoy === 'Unassigned' ? 'selected' : ''}>Unassigned</option>
+              ${riders.map(r => `<option value="${r.username}" ${o.deliveryBoy === r.username ? 'selected' : ''}>${r.name} (${r.username})</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-2.5 pr-4 font-mono text-xs font-bold">${o.otp}</td>
+          <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-800">${o.status}</span></td>
+          <td class="py-2.5 space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="togglePhoneAuth('${o.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${o.phoneApproved ? 'bg-emerald-600 text-white' : 'bg-sky-600 text-white'}">
+              ${o.phoneApproved ? 'Phone OK' : 'Approve Phone'}
+            </button>
+            ${o.status !== 'Cancelled' ? `<button type="button" onclick="adminForceCancel('${o.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">Force Cancel</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+
+      const expiryBox = document.getElementById('orderExpiryList');
+      expiryBox.innerHTML = state.orders.length
+        ? state.orders.map(o => `
+            <div class="p-3 rounded-xl border border-amber-200 bg-amber-50/40 flex items-center justify-between gap-2">
+              <div>
+                <strong class="font-mono text-slate-900">${o.id}</strong>
+                <span class="text-slate-600 ml-1.5">${o.status}</span>
+                <div class="text-[11px] text-amber-800 font-semibold">${formatOrderRemaining(o.expiresAt)}</div>
+              </div>
+              <button type="button" onclick="renewOrderTtl('${o.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 font-bold hover:bg-amber-100">
+                Renew TTL
+              </button>
+            </div>
+          `).join('')
+        : '<div class="text-slate-400 col-span-2">No active orders in retention queue.</div>';
+
+      const logBox = document.getElementById('retentionAuditLog');
+      logBox.innerHTML = (state.retentionLog || []).length
+        ? state.retentionLog.map(entry => `
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong class="text-slate-900">Orders Purged:</strong> ${(entry.orderIds || []).join(', ') || 'None'}
+                <span class="text-slate-500 ml-2">Proofs cleared: ${entry.proofsCleared || 0} • Accounts preserved</span>
+              </div>
+              <span class="text-[11px] font-mono text-amber-800">${entry.purgedAt}</span>
+            </div>
+          `).join('')
+        : '<div class="text-slate-400">No automatic order purges recorded yet.</div>';
+
+      document.getElementById('staffAccountsTable').innerHTML = state.accounts.map(acc => `
+        <tr>
+          <td class="py-2 font-semibold">${acc.name}</td>
+          <td class="py-2 font-mono text-xs">${acc.username}</td>
+          <td class="py-2"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${acc.role === 'admin' ? 'bg-slate-900 text-white' : 'bg-orange-100 text-orange-800'}">${acc.role}</span></td>
+          <td class="py-2 text-xs font-semibold text-emerald-700">Permanent (No Auto-Delete)</td>
+          <td class="py-2 text-right"><span class="text-xs text-slate-500">Active</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function ensureMap(id, center) {
+      const el = document.getElementById(id);
+      if (!el || el.offsetParent === null || typeof L === 'undefined') return null;
+      if (!maps[id]) {
+        maps[id] = L.map(id).setView(center, 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(maps[id]);
+        layers[id] = L.layerGroup().addTo(maps[id]);
+      }
+      maps[id].invalidateSize();
+      return maps[id];
+    }
+
+    function updateMaps() {
+      const order = getActiveOrder();
+      if (!order) return;
+      const c = [order.gps.customer.lat, order.gps.customer.lng];
+      const d = [order.gps.delivery.lat, order.gps.delivery.lng];
+      const rest = state.restaurants.find(r => r.id === order.restaurantId) || state.restaurants[0];
+      const rCoords = rest ? rest.coords : d;
+
+      document.getElementById('adminCustomerMapsLink').href = `https://www.google.com/maps?q=${c[0]},${c[1]}`;
+      document.getElementById('adminDeliveryMapsLink').href = `https://www.google.com/maps?q=${d[0]},${d[1]}`;
+      document.getElementById('adminCustomerTelemetry').textContent = `${c[0].toFixed(5)}, ${c[1].toFixed(5)} • ${order.deliveryAddress}`;
+      document.getElementById('adminDeliveryTelemetry').textContent = `${d[0].toFixed(5)}, ${d[1].toFixed(5)} • ${order.gps.delivery.direction || 'Active'}`;
+
+      ['customerMap', 'deliveryMap', 'adminCustomerMap', 'adminDeliveryMap'].forEach(id => {
+        const map = ensureMap(id, id === 'adminCustomerMap' ? c : d);
+        if (!map) return;
+        const grp = layers[id];
+        grp.clearLayers();
+        L.circleMarker(c, { radius: 8, color: '#1d4ed8', fillColor: '#3b82f6', fillOpacity: 0.9 }).bindPopup('Customer').addTo(grp);
+        L.circleMarker(d, { radius: 8, color: '#15803d', fillColor: '#22c55e', fillOpacity: 0.9 }).bindPopup('Delivery Boy').addTo(grp);
+        L.circleMarker(rCoords, { radius: 6, color: '#c2410c', fillColor: '#f97316', fillOpacity: 0.9 }).bindPopup('Restaurant').addTo(grp);
+        L.polyline([rCoords, d, c], { color: '#ea580c', weight: 3, dashArray: '6,6' }).addTo(grp);
+        map.fitBounds(L.latLngBounds([rCoords, d, c]).pad(0.2));
+      });
+    }
+
+    if (channel) {
+      channel.onmessage = () => {
+        state = loadState();
+        runOrderRetentionCleanup(false);
+        if (currentUser) renderAll();
+      };
+    }
+    window.addEventListener('storage', e => {
+      if (e.key === STORAGE_KEY) {
+        state = loadState();
+        runOrderRetentionCleanup(false);
+        if (currentUser) renderAll();
+      }
+    });
+    window.addEventListener('DOMContentLoaded', () => {
+      runOrderRetentionCleanup(false);
+      renderCartBadge();
+      setInterval(() => runOrderRetentionCleanup(false), 30000);
+    });
+  </script>
+</body>
+</html>
+```
