@@ -1,264 +1,1067 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NTK Portal</title>
-<style>
-  :root {
-    --swiggy-orange: #FC8019;
-    --swiggy-dark: #282C3F;
-    --bg-overlay: rgba(0, 0, 0, 0.75);
-    --card-bg: rgba(255, 255, 255, 0.9);
-  }
-  body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    color: #333;
-    background: url('krishna-orange-bg.jpg') no-repeat center center fixed;
-    background-size: cover;
-  }
-  .app-container {
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), #fff;
-    min-height: 100vh;
-    padding: 20px;
-  }
-  .header {
-    background-color: var(--swiggy-orange);
-    color: white;
-    padding: 15px;
-    text-align: center;
-    border-radius: 8px;
-  }
-  .nav {
-    display: flex;
-    justify-content: space-around;
-    background: var(--swiggy-dark);
-    padding: 10px;
-    margin-top: 10px;
-    border-radius: 4px;
-  }
-  .nav button {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  .card {
-    background: var(--card-bg);
-    padding: 20px;
-    margin-top: 15px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  }
-  form {
-    display: flex;
-    flex-direction: column;
-  }
-  input, select, button {
-    margin-top: 10px;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-  }
-  button {
-    background-color: var(--swiggy-orange);
-    color: white;
-    border: none;
-    cursor: pointer;
-  }
-  button:hover {
-    background-color: #E0690B;
-  }
-  .hidden {
-    display: none;
-  }
-  .order-item {
-    border-bottom: 1px solid #ccc;
-    padding: 10px 0;
-  }
-</style>
-</head>
-<body>
-
-<div class="app-container">
-  <div class="header">
-    <h1>NTK Portal</h1>
-  </div>
-  <div class="nav">
-    <button onclick="showSection('login-section')">Login</button>
-    <button onclick="showSection('customer-section')">Customer</button>
-    <button onclick="showSection('admin-section')">Admin</button>
-    <button onclick="showSection('delivery-section')">Delivery Boy</button>
-  </div>
-
-  <!-- Login Section -->
-  <div id="login-section" class="card">
-    <h2>Login</h2>
-    <form onsubmit="handleLogin(event)">
-      <input type="text" id="login-id" placeholder="Login ID" required>
-      <input type="password" id="login-password" placeholder="Password" required>
-      <button type="submit">Sign In</button>
-    </form>
-    <button onclick="showSection('customer-signup-section')">New Customer? Create Account</button>
-  </div>
-
-  <!-- Customer Signup -->
-  <div id="customer-signup-section" class="card hidden">
-    <h2>Customer Signup</h2>
-    <form onsubmit="handleCustomerSignup(event)">
-      <input type="text" id="signup-name" placeholder="Name" required>
-      <input type="text" id="signup-id" placeholder="Create Login ID" required>
-      <input type="password" id="signup-password" placeholder="Password" required>
-      <button type="submit">Register</button>
-    </form>
-  </div>
-
-  <!-- Customer Dashboard -->
-  <div id="customer-section" class="card hidden">
-    <h2>Customer Dashboard</h2>
-    <div id="restaurants-list"><h3>Available Restaurants</h3></div>
-    <h3>Order Food</h3>
-    <form onsubmit="placeOrder(event)">
-      <select id="order-restaurant"></select>
-      <input type="text" id="order-item" placeholder="Dish Name" required>
-      <input type="number" id="order-quantity" placeholder="Quantity" required>
-      <input type="number" id="order-price" placeholder="Price" required>
-      <select id="payment-mode">
-        <option value="Cash on Delivery">Cash on Delivery</option>
-        <option value="Credit Card">Credit Card</option>
-        <option value="PhonePe/SBI Net Banking">PhonePe/SBI Net Banking</option>
-      </select>
-      <button type="submit">Place Order</button>
-    </form>
-  </div>
-
-  <!-- Admin Dashboard -->
-  <div id="admin-section" class="card hidden">
-    <h2>Admin Dashboard</h2>
-    <h3>Add Delivery Boy Account</h3>
-    <form onsubmit="createDeliveryBoy(event)">
-      <input type="text" id="db-name" placeholder="Delivery Boy Name" required>
-      <input type="text" id="db-id" placeholder="Login ID" required>
-      <input type="password" id="db-password" placeholder="Password" required>
-      <button type="submit">Create Delivery Boy</button>
-    </form>
-    <h3>Add Restaurant</h3>
-    <form onsubmit="addRestaurant(event)">
-      <input type="text" id="rest-name" placeholder="Restaurant Name" required>
-      <button type="submit">Add Restaurant</button>
-    </form>
-  </div>
-
-  <!-- Delivery Boy Dashboard -->
-  <div id="delivery-section" class="card hidden">
-    <h2>Delivery Boy Dashboard</h2>
-    <h3>Assigned Orders</h3>
-    <div id="delivery-orders"></div>
-  </div>
-</div>
-
-<script>
-  // Simple State Management
-  let users = JSON.parse(localStorage.getItem('users')) || { '9441127084': { role: 'admin', pass: '9441127084' } };
-  let restaurants = JSON.parse(localStorage.getItem('restaurants')) || ['Paradise', 'Bawarchi'];
-  let orders = JSON.parse(localStorage.getItem('orders')) || [];
-  let loggedInUser = null;
-
-  function showSection(id) {
-    document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
-    document.getElementById(id).classList.remove('hidden');
-    if(id === 'customer-section') renderRestaurants();
-    if(id === 'delivery-section') renderDeliveryOrders();
-  }
-
-  function handleLogin(e) {
-    e.preventDefault();
-    const id = document.getElementById('login-id').value;
-    const pass = document.getElementById('login-password').value;
-    if(users[id] && users[id].pass === pass) {
-      loggedInUser = { id, role: users[id].role };
-      alert('Login Successful!');
-      showSection(users[id].role === 'admin' ? 'admin-section' : (users[id].role === 'delivery' ? 'delivery-section' : 'customer-section'));
-    } else {
-      alert('Invalid Credentials');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrangeBite — Multi-Role Food Delivery & Live GPS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-  }
-
-  function handleCustomerSignup(e) {
-    e.preventDefault();
-    const id = document.getElementById('signup-id').value;
-    users[id] = { role: 'customer', pass: document.getElementById('signup-password').value, name: document.getElementById('signup-name').value };
-    localStorage.setItem('users', JSON.stringify(users));
-    alert('Customer Registered!');
-    showSection('login-section');
-  }
-
-  function createDeliveryBoy(e) {
-    e.preventDefault();
-    const id = document.getElementById('db-id').value;
-    users[id] = { role: 'delivery', pass: document.getElementById('db-password').value, name: document.getElementById('db-name').value };
-    localStorage.setItem('users', JSON.stringify(users));
-    alert('Delivery Boy Account Created!');
-  }
-
-  function addRestaurant(e) {
-    e.preventDefault();
-    const name = document.getElementById('rest-name').value;
-    restaurants.push(name);
-    localStorage.setItem('restaurants', JSON.stringify(restaurants));
-    alert('Restaurant Added!');
-  }
-
-  function renderRestaurants() {
-    const list = document.getElementById('restaurants-list');
-    const select = document.getElementById('order-restaurant');
-    list.innerHTML = '<h3>Available Restaurants</h3>';
-    select.innerHTML = '';
-    restaurants.forEach(r => {
-      list.innerHTML += `<p>${r}</p>`;
-      select.innerHTML += `<option value="${r}">${r}</option>`;
-    });
-  }
-
-  function placeOrder(e) {
-    e.preventDefault();
-    const order = {
-      id: orders.length + 1,
-      restaurant: document.getElementById('order-restaurant').value,
-      item: document.getElementById('order-item').value,
-      quantity: document.getElementById('order-quantity').value,
-      price: document.getElementById('order-price').value,
-      paymentMode: document.getElementById('payment-mode').value,
-      status: 'Ordered'
-    };
-    orders.push(order);
-    localStorage.setItem('orders', JSON.stringify(orders));
-    alert('Order Placed!');
-  }
-
-  function renderDeliveryOrders() {
-    const container = document.getElementById('delivery-orders');
-    container.innerHTML = '';
-    orders.forEach(o => {
-      container.innerHTML += `
-        <div class="order-item">
-          <p>Order #${o.id} - ${o.item} (${o.restaurant})</p>
-          <p>Amount: $${o.price} | Payment: ${o.paymentMode}</p>
-          <button onclick="verifyPayment(${o.id})">Verify & Complete</button>
+    .ntk-wordmark {
+      letter-spacing: 0.14em;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, #ffedd5 55%, #fed7aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 12px rgba(124, 45, 18, 0.35);
+    }
+    .ntk-badge {
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45), 0 8px 20px -6px rgba(154, 52, 18, 0.55);
+    }
+    #liveMap {
+      width: 100%;
+      height: 360px;
+      border-radius: 0.75rem;
+      z-index: 1;
+    }
+    @media (min-width: 768px) {
+      #liveMap {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-orange-50 text-slate-900 min-h-screen flex flex-col">
+  <!-- Top Navigation & Session Controls -->
+  <header class="bg-gradient-to-r from-orange-700 via-orange-600 to-amber-500 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="ntk-badge w-11 h-11 rounded-xl bg-slate-950/90 flex items-center justify-center font-black text-sm tracking-widest text-orange-400">
+          NTK
         </div>
-      `;
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="ntk-wordmark text-xl sm:text-2xl leading-none">NTK</h1>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/20 text-white">Bites</span>
+          </div>
+          <p class="text-xs text-orange-100 mt-0.5">ఫుడ్ డెలివరీ • Multi-Role Login & GPS</p>
+        </div>
+      </div>
+
+      <!-- Active Session & Role Switcher (shown when logged in) -->
+      <div id="sessionBar" class="hidden flex flex-wrap items-center gap-2">
+        <nav id="roleSwitcherNav" class="flex items-center bg-orange-950/30 p-1 rounded-xl gap-1" aria-label="Role Switcher">
+          <button id="role-customer" onclick="switchRole('customer')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-orange-700 shadow">
+            Customer <span class="hidden sm:inline">/ కస్టమర్</span>
+          </button>
+          <button id="role-delivery" onclick="switchRole('delivery')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/15">
+            Delivery <span class="hidden sm:inline">/ డెలివరీ</span>
+          </button>
+          <button id="role-admin" onclick="switchRole('admin')" class="role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/15">
+            Admin <span class="hidden sm:inline">/ అడ్మిన్</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2 bg-orange-950/30 px-3 py-1.5 rounded-xl text-xs">
+          <span id="sessionUserBadge" class="font-bold text-orange-100">Guest</span>
+          <button onclick="logoutUser()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white transition">
+            Logout
+          </button>
+        </div>
+
+        <button id="headerCartBtn" onclick="openCheckoutModal()" class="relative flex items-center gap-2 bg-white text-orange-700 hover:bg-orange-50 px-3.5 py-2 rounded-xl font-bold text-sm shadow transition">
+          <span>🛒 Cart</span>
+          <span id="cartBadge" class="bg-orange-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Status Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-orange-400/40 text-sm flex items-center gap-2.5">
+    <span class="text-orange-400 text-base">🔔</span>
+    <span id="toastText">Updated</span>
+  </div>
+
+  <!-- Dedicated Login & Account Creation Portal -->
+  <section id="authPortal" class="max-w-5xl w-full mx-auto px-4 py-8 flex-1 flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <!-- NTK Brand Hero Card -->
+      <div class="bg-gradient-to-br from-slate-950 via-orange-950 to-orange-700 text-white rounded-3xl p-7 sm:p-8 shadow-xl flex flex-col justify-between border border-orange-400/30">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-200 text-xs font-bold tracking-wider uppercase">
+            <span>⚡ NTK Signature Portal</span>
+          </div>
+          <div>
+            <h2 class="ntk-wordmark text-5xl sm:text-6xl tracking-widest">NTK</h2>
+            <p class="text-lg sm:text-xl font-bold text-orange-100 mt-2">
+              Customer, Delivery Boy & Admin Portals
+            </p>
+            <p class="text-sm text-orange-200/90 mt-1">
+              లాగిన్ లేదా కొత్త అకౌంట్ క్రియేట్ చేసి లైవ్ GPS, పేమెంట్ మరియు ఫోటో-లాక్ డెలివరీని ఉపయోగించండి.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-3 gap-2.5 text-center text-xs">
+          <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
+            <div class="text-lg">🛵</div>
+            <div class="font-bold text-orange-100 mt-1">Live GPS</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
+            <div class="text-lg">🔒</div>
+            <div class="font-bold text-orange-100 mt-1">Photo Lock</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
+            <div class="text-lg">⚡</div>
+            <div class="font-bold text-orange-100 mt-1">5 Roles</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auth Card: Login & Account Creation Tabs -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-orange-200 flex flex-col justify-center">
+        <div class="flex bg-orange-100 p-1 rounded-2xl mb-6">
+          <button id="tabLoginBtn" type="button" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl text-sm font-extrabold bg-orange-600 text-white shadow transition">
+            Login / లాగిన్
+          </button>
+          <button id="tabRegisterBtn" type="button" onclick="switchAuthTab('register')" class="flex-1 py-2.5 rounded-xl text-sm font-extrabold text-orange-900 hover:bg-orange-200/70 transition">
+            Create Account / ఖాతా
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label for="loginUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Username / యూజర్ పేరు
+            </label>
+            <input id="loginUsername" type="text" required placeholder="Enter your username" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Password / పాస్‌వర్డ్
+            </label>
+            <input id="loginPassword" type="password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+          </div>
+          <p id="authErrorMsg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm shadow-lg transition">
+            Enter NTK Portal →
+          </button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4">
+          <div>
+            <label for="regFullName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Full Name / పూర్తి పేరు
+            </label>
+            <input id="regFullName" type="text" required placeholder="e.g. Ramesh Babu" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="regUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Username
+              </label>
+              <input id="regUsername" type="text" required placeholder="ramesh_ntk" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+            </div>
+            <div>
+              <label for="regRole" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Account Role / విభాగం
+              </label>
+              <select id="regRole" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm bg-white font-semibold">
+                <option value="customer">Customer Login Admin (కస్టమర్)</option>
+                <option value="delivery">Delivery Boy Portal (డెలివరీ బాయ్)</option>
+                <option value="delivery_admin">Delivery Boy Admin (డెలివరీ అడ్మిన్)</option>
+                <option value="admin">Admin Office (అడ్మిన్ ఆఫీస్)</option>
+                <option value="super_admin">SP Admin / Super Admin (ఎస్‌పి అడ్మిన్)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="regPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Password (min 4 chars)
+            </label>
+            <input id="regPassword" type="password" minlength="4" required placeholder="Create password" class="w-full px-4 py-3 rounded-xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+          </div>
+          <p id="regErrorMsg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-orange-700 text-white font-extrabold text-sm shadow-lg transition">
+            Create Account & Login
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content (Protected by Login Session) -->
+  <main id="appMain" class="hidden max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+    <!-- Order Summary & 5-Step Status Tracker -->
+    <section class="bg-white rounded-2xl shadow-sm border border-orange-200 p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Active Order • ఆర్డర్ ట్రాకింగ్</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+            Order <span id="orderIdLabel">#OB-4092</span> — <span id="orderStatusLabel" class="text-orange-600">Confirmed</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 font-semibold">
+            ETA: <strong id="etaLabel">18 mins</strong>
+          </span>
+          <span id="photoLockBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">
+            🔒 Photo Lock: Pending
+          </span>
+        </div>
+      </div>
+
+      <!-- 5-Step Progress Bar -->
+      <div id="stepsContainer" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+    </section>
+
+    <!-- Role Views -->
+    <!-- 1. CUSTOMER VIEW -->
+    <section id="view-customer" class="role-view space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Menu Catalog -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Popular Dishes <span class="text-orange-600 font-semibold text-base">/ రుచికరమైన వంటకాలు</span></h3>
+              <p class="text-sm text-slate-500">Tap items to add to your cart and test secure checkout.</p>
+            </div>
+            <div class="flex gap-1.5" id="categoryFilters">
+              <button onclick="filterMenu('all')" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white">All</button>
+              <button onclick="filterMenu('biryani')" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200">Biryani</button>
+              <button onclick="filterMenu('snacks')" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200">Snacks</button>
+              <button onclick="filterMenu('drinks')" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200">Drinks</button>
+            </div>
+          </div>
+
+          <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Live GPS & Mutual Tracking Panel -->
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900">Live GPS Map <span class="text-xs text-orange-600">/ లైవ్ మ్యాప్</span></h3>
+              <button id="simToggleBtn" onclick="toggleSimulation()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-600 text-white hover:bg-orange-700">
+                Pause Sim
+              </button>
+            </div>
+
+            <div id="liveMap"></div>
+
+            <div class="grid grid-cols-3 gap-2 text-center bg-orange-50 p-2.5 rounded-xl border border-orange-100">
+              <div>
+                <div class="text-[11px] text-slate-500">Customer</div>
+                <div id="custCoordText" class="text-xs font-bold text-emerald-700">17.785, 83.145</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500">Rider</div>
+                <div id="riderCoordText" class="text-xs font-bold text-sky-700">17.805, 83.168</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500">Distance</div>
+                <div id="distanceText" class="text-xs font-bold text-orange-700">-- km</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="useBrowserGPS('customer')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                📍 My GPS (Customer)
+              </button>
+              <button onclick="fitMapBounds()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                🎯 Center Both
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo-Lock Verification Preview -->
+          <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-4 space-y-2">
+            <h4 class="font-bold text-sm text-slate-900">Delivery Photo-Lock Proof <span class="text-orange-600">/ ఫోటో లాక్</span></h4>
+            <div id="customerPhotoProof" class="rounded-xl bg-orange-50 border border-dashed border-orange-300 p-4 text-center text-xs text-slate-600">
+              No delivery photo uploaded yet. Switch to <strong>Delivery</strong> role to capture & lock proof.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DELIVERY BOY VIEW -->
+    <section id="view-delivery" class="role-view hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-orange-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Delivery Partner Console <span class="text-orange-600 text-base">/ డెలివరీ బాయ్</span></h3>
+              <p class="text-sm text-slate-500">Share live GPS, advance order steps, and complete Photo-Lock verification.</p>
+            </div>
+            <button onclick="useBrowserGPS('rider')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold">
+              📡 Sync My Live GPS
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="advanceOrderStep()" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold">
+              ⏭️ Advance Order Stage
+            </button>
+            <button onclick="resetDemoOrder()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold">
+              ↺ Reset Demo Order
+            </button>
+          </div>
+
+          <!-- Photo-Lock Upload & Verification -->
+          <div class="border border-orange-200 rounded-2xl p-4 bg-orange-50/60 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900">🔒 Photo-Lock Delivery Verification</h4>
+              <span class="text-xs font-mono bg-white px-2.5 py-1 rounded-lg border border-orange-200">
+                OTP Lock: <strong id="lockCodeDisplay">7842</strong>
+              </span>
+            </div>
+            <p class="text-xs text-slate-600">Upload a parcel drop-off photo (or use quick sample proof) and enter the 4-digit lock code to mark Delivered.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="photoLockInput" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:font-semibold file:bg-orange-600 file:text-white hover:file:bg-orange-700" />
+              <div class="flex gap-2">
+                <input id="lockOtpInput" type="text" maxlength="4" placeholder="Enter 4-digit code (7842)" class="flex-1 px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm font-mono" />
+                <button onclick="verifyPhotoLock()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">
+                  Unlock & Deliver
+                </button>
+              </div>
+            </div>
+            <div id="riderPhotoPreview" class="hidden mt-2">
+              <img id="riderProofImg" src="" alt="Delivery proof" class="w-full max-h-52 object-cover rounded-xl border border-orange-200" onerror="this.src='https://placehold.co/600x240/ffedd5/9a3412?text=Delivery+Proof'" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-5 space-y-3">
+          <h4 class="font-bold text-slate-900">Active Trip Telemetry</h4>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between py-1.5 border-b border-orange-100">
+              <span class="text-slate-500">Rider Status</span>
+              <span class="font-bold text-emerald-600">Online • Active</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-orange-100">
+              <span class="text-slate-500">Remaining Distance</span>
+              <span id="riderTripDist" class="font-bold text-orange-600">-- km</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-orange-100">
+              <span class="text-slate-500">Payout</span>
+              <span class="font-bold text-slate-900">₹65 + ₹15 Tip</span>
+            </div>
+          </div>
+          <button onclick="switchRole('customer')" class="w-full py-2.5 rounded-xl bg-orange-100 hover:bg-orange-200 text-orange-900 font-bold text-sm">
+            View Customer Live Map →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ADMIN VIEW -->
+    <section id="view-admin" class="role-view hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
+          <div class="text-xs text-slate-500">Today's Orders</div>
+          <div id="adminOrderCount" class="text-2xl font-extrabold text-orange-600 mt-1">128</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
+          <div class="text-xs text-slate-500">Gross Revenue</div>
+          <div id="adminRevenue" class="text-2xl font-extrabold text-slate-900 mt-1">₹48,920</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
+          <div class="text-xs text-slate-500">Active Riders</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">14 / 18</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-orange-200 shadow-sm">
+          <div class="text-xs text-slate-500">Photo-Lock Rate</div>
+          <div class="text-2xl font-extrabold text-sky-600 mt-1">99.2%</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900">Live Dispatch & Menu Control <span class="text-orange-600 text-sm">/ అడ్మిన్ కంట్రోల్</span></h3>
+          <div class="flex gap-2">
+            <button onclick="addCustomDish()" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">
+              + Add Special Dish
+            </button>
+            <button onclick="exportOrdersJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+              Copy Order Log
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-orange-100 text-slate-500 text-xs uppercase">
+                <th class="py-2.5 pr-4">Order ID</th>
+                <th class="py-2.5 pr-4">Customer</th>
+                <th class="py-2.5 pr-4">Rider</th>
+                <th class="py-2.5 pr-4">Payment</th>
+                <th class="py-2.5 pr-4">Status</th>
+                <th class="py-2.5">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTable" class="divide-y divide-orange-50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Registered Accounts Directory (Admin) -->
+      <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-3">
+        <h3 class="text-lg font-bold text-slate-900">Registered Accounts & Role Admin <span class="text-orange-600 text-sm">/ నమోదైన ఖాతాలు</span></h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-orange-100 text-slate-500 text-xs uppercase">
+                <th class="py-2 pr-4">Name</th>
+                <th class="py-2 pr-4">Username</th>
+                <th class="py-2 pr-4">Portal Role</th>
+              </tr>
+            </thead>
+            <tbody id="adminAccountsTable" class="divide-y divide-orange-50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secure Payment Checkout Modal -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-orange-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Secure Checkout <span class="text-orange-600 text-sm">/ పేమెంట్</span></h3>
+        <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <div id="cartItemsList" class="max-h-48 overflow-y-auto divide-y divide-orange-100 text-sm"></div>
+
+      <div class="bg-orange-50 rounded-xl p-3 space-y-1 text-sm">
+        <div class="flex justify-between"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="flex justify-between"><span>Delivery Fee</span><span>₹30</span></div>
+        <div class="flex justify-between font-extrabold text-orange-700 text-base pt-1 border-t border-orange-200">
+          <span>Total Payable</span><span id="cartTotal">₹30</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-slate-600 uppercase">Payment Method</label>
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+          <button type="button" onclick="selectPayMethod('UPI')" class="pay-opt py-2 rounded-xl border-2 border-orange-600 bg-orange-50 text-orange-700">UPI</button>
+          <button type="button" onclick="selectPayMethod('Card')" class="pay-opt py-2 rounded-xl border border-slate-200 text-slate-700">Card</button>
+          <button type="button" onclick="selectPayMethod('COD')" class="pay-opt py-2 rounded-xl border border-slate-200 text-slate-700">COD</button>
+        </div>
+      </div>
+
+      <button onclick="completePayment()" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-lg transition">
+        🔒 Pay & Place Order
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Application State
+    const ORDER_STEPS = [
+      { key: 'Confirmed', te: 'నిర్ధారించబడింది', icon: '✅' },
+      { key: 'Preparing', te: 'సిద్ధమవుతోంది', icon: '👨‍🍳' },
+      { key: 'Picked Up', te: 'తీసుకున్నారు', icon: '📦' },
+      { key: 'On the Way', te: 'దారిలో ఉంది', icon: '🛵' },
+      { key: 'Delivered', te: 'డెలివరీ అయింది', icon: '🏠' }
+    ];
+
+    const ROLE_META = {
+      customer: { label: 'Customer Login Admin', portal: 'customer', canSwitch: false, showCart: true },
+      delivery: { label: 'Delivery Boy Portal', portal: 'delivery', canSwitch: false, showCart: false },
+      delivery_admin: { label: 'Delivery Boy Admin', portal: 'delivery', canSwitch: 'delivery_only', showCart: true },
+      admin: { label: 'Admin Office', portal: 'admin', canSwitch: 'all', showCart: true },
+      super_admin: { label: 'SP Admin (Super Admin)', portal: 'admin', canSwitch: 'all', showCart: true }
+    };
+
+    let menuItems = [
+      { id: 1, name: 'Hyderabadi Chicken Biryani', te: 'హైదరాబాద్ చికెన్ బిర్యానీ', cat: 'biryani', price: 280, emoji: '🍗' },
+      { id: 2, name: 'Paneer Tikka Dum Biryani', te: 'పనీర్ టిక్కా బిర్యానీ', cat: 'biryani', price: 240, emoji: '🍛' },
+      { id: 3, name: 'Crispy Masala Samosa (2 pcs)', te: 'క్రిస్పీ మసాలా సమోసా', cat: 'snacks', price: 70, emoji: '🥟' },
+      { id: 4, name: 'Mango Lassi Chilled', te: 'మామిడి లస్సీ', cat: 'drinks', price: 90, emoji: '🥭' }
+    ];
+
+    let activeCategory = 'all';
+    let cart = [{ ...menuItems[0], qty: 1 }];
+    let currentStepIndex = 1;
+    let selectedPayment = 'UPI';
+    let photoProofDataUrl = '';
+    let photoLockVerified = false;
+    let lockCode = '7842';
+    let revenueTotal = 48920;
+    let orderCount = 128;
+
+    let ordersLog = [
+      { id: '#OB-4092', customer: 'Ravi Kumar', rider: 'Suresh', payment: 'UPI • Paid', status: 'Preparing' },
+      { id: '#OB-4091', customer: 'Ananya Rao', rider: 'Kiran', payment: 'Card • Paid', status: 'On the Way' },
+      { id: '#OB-4090', customer: 'Meena Devi', rider: 'Suresh', payment: 'COD', status: 'Delivered' }
+    ];
+
+    // Auth & Accounts (localStorage persisted)
+    const ACCOUNTS_KEY = 'ntk_food_accounts_v1';
+    const SESSION_KEY = 'ntk_food_session_v1';
+
+    let accounts = [];
+    let currentUser = null;
+
+    function loadAccounts() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        accounts = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        accounts = [];
+      }
+    }
+
+    function saveAccounts() {
+      try {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      } catch (e) {
+        console.error('Failed to save accounts:', e);
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+      document.getElementById('tabLoginBtn').className = isLogin
+        ? 'flex-1 py-2.5 rounded-xl text-sm font-extrabold bg-orange-600 text-white shadow transition'
+        : 'flex-1 py-2.5 rounded-xl text-sm font-extrabold text-orange-900 hover:bg-orange-200/70 transition';
+      document.getElementById('tabRegisterBtn').className = !isLogin
+        ? 'flex-1 py-2.5 rounded-xl text-sm font-extrabold bg-orange-600 text-white shadow transition'
+        : 'flex-1 py-2.5 rounded-xl text-sm font-extrabold text-orange-900 hover:bg-orange-200/70 transition';
+      document.getElementById('authErrorMsg').classList.add('hidden');
+      document.getElementById('regErrorMsg').classList.add('hidden');
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const errEl = document.getElementById('authErrorMsg');
+
+      const found = accounts.find(a => a.username.toLowerCase() === username && a.password === password);
+      if (!found) {
+        errEl.textContent = 'Invalid username or password. Please create an account first.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      activateSession(found);
+    }
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('regFullName').value.trim();
+      const username = document.getElementById('regUsername').value.trim().toLowerCase();
+      const role = document.getElementById('regRole').value;
+      const password = document.getElementById('regPassword').value;
+      const errEl = document.getElementById('regErrorMsg');
+
+      if (accounts.some(a => a.username.toLowerCase() === username)) {
+        errEl.textContent = 'Username already exists. Please choose another.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const newAccount = { name, username, password, role };
+      accounts.push(newAccount);
+      saveAccounts();
+      errEl.classList.add('hidden');
+      const meta = ROLE_META[role] || ROLE_META.customer;
+      showToast(`Account created for ${name} (${meta.label})`);
+      activateSession(newAccount);
+    }
+
+    function activateSession(account) {
+      const role = ROLE_META[account.role] ? account.role : 'customer';
+      const meta = ROLE_META[role];
+      currentUser = { name: account.name, username: account.username, role };
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+      } catch (e) {
+        console.error('Session save error:', e);
+      }
+
+      document.getElementById('authPortal').classList.add('hidden');
+      document.getElementById('appMain').classList.remove('hidden');
+      document.getElementById('sessionBar').classList.remove('hidden');
+
+      document.getElementById('sessionUserBadge').textContent = `${account.name} • ${meta.label}`;
+
+      const switcher = document.getElementById('roleSwitcherNav');
+      const btnCustomer = document.getElementById('role-customer');
+      const btnDelivery = document.getElementById('role-delivery');
+      const btnAdmin = document.getElementById('role-admin');
+
+      if (meta.canSwitch === 'all') {
+        switcher.classList.remove('hidden');
+        btnCustomer.classList.remove('hidden');
+        btnDelivery.classList.remove('hidden');
+        btnAdmin.classList.remove('hidden');
+      } else if (meta.canSwitch === 'delivery_only') {
+        switcher.classList.remove('hidden');
+        btnCustomer.classList.remove('hidden');
+        btnDelivery.classList.remove('hidden');
+        btnAdmin.classList.add('hidden');
+      } else {
+        switcher.classList.add('hidden');
+      }
+
+      document.getElementById('headerCartBtn').classList.toggle('hidden', !meta.showCart);
+
+      switchRole(meta.portal);
+      if (!map) initMap();
+      else setTimeout(() => map.invalidateSize(), 150);
+      showToast(`Welcome to ${meta.label}!`);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      try {
+        localStorage.removeItem(SESSION_KEY);
+      } catch (e) {}
+      document.getElementById('sessionBar').classList.add('hidden');
+      document.getElementById('appMain').classList.add('hidden');
+      document.getElementById('authPortal').classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
+      showToast('Logged out of NTK Portal');
+    }
+
+    // GPS Coordinates (Srungavarapu Kota area default)
+    let customerPos = [17.785, 83.145];
+    let riderPos = [17.805, 83.168];
+    let simRunning = true;
+    let simTimer = null;
+
+    let map, customerMarker, riderMarker, routeLine;
+
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function switchRole(role) {
+      document.querySelectorAll('.role-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + role).classList.remove('hidden');
+
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.className = 'role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/15';
+      });
+      const activeBtn = document.getElementById('role-' + role);
+      activeBtn.className = 'role-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-orange-700 shadow';
+
+      if (role === 'customer' && map) {
+        setTimeout(() => map.invalidateSize(), 120);
+      }
+      if (role === 'admin') {
+        renderAdminTable();
+      }
+    }
+
+    function filterMenu(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const match = btn.textContent.toLowerCase() === cat || (cat === 'all' && btn.textContent === 'All');
+        btn.className = match
+          ? 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white'
+          : 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200';
+      });
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const items = activeCategory === 'all' ? menuItems : menuItems.filter(m => m.cat === activeCategory);
+      grid.innerHTML = items.map(item => `
+        <div class="bg-white rounded-2xl border border-orange-200 p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+          <div class="flex items-start gap-3">
+            <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-2xl shrink-0">${item.emoji}</div>
+            <div>
+              <h4 class="font-bold text-slate-900">${item.name}</h4>
+              <p class="text-xs text-orange-700 font-medium">${item.te}</p>
+              <p class="text-sm font-extrabold text-slate-900 mt-1">₹${item.price}</p>
+            </div>
+          </div>
+          <button onclick="addToCart(${item.id})" class="mt-4 w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">
+            + Add to Cart
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const dish = menuItems.find(m => m.id === id);
+      if (!dish) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...dish, qty: 1 });
+      updateCartBadge();
+      showToast(`Added ${dish.name} to cart`);
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+    }
+
+    function openCheckoutModal() {
+      const list = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        list.innerHTML = '<p class="py-4 text-center text-slate-500">Your cart is empty.</p>';
+      } else {
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="py-2 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900">${item.name}</div>
+              <div class="text-xs text-slate-500">₹${item.price} × ${item.qty}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded bg-orange-100 text-orange-800 font-bold">-</button>
+              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded bg-orange-100 text-orange-800 font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+      document.getElementById('cartTotal').textContent = `₹${subtotal > 0 ? subtotal + 30 : 0}`;
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartBadge();
+      openCheckoutModal();
+    }
+
+    function selectPayMethod(method) {
+      selectedPayment = method;
+      document.querySelectorAll('.pay-opt').forEach(btn => {
+        const active = btn.textContent === method;
+        btn.className = active
+          ? 'pay-opt py-2 rounded-xl border-2 border-orange-600 bg-orange-50 text-orange-700'
+          : 'pay-opt py-2 rounded-xl border border-slate-200 text-slate-700';
+      });
+    }
+
+    function completePayment() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const total = subtotal > 0 ? subtotal + 30 : 30;
+      revenueTotal += total;
+      orderCount += 1;
+      currentStepIndex = 0;
+      const newId = '#OB-' + Math.floor(4100 + Math.random() * 899);
+      document.getElementById('orderIdLabel').textContent = newId;
+      ordersLog.unshift({
+        id: newId,
+        customer: currentUser ? currentUser.name : 'Guest Customer',
+        rider: 'Suresh',
+        payment: `${selectedPayment} • Paid`,
+        status: ORDER_STEPS[0].key
+      });
+      cart = [];
+      updateCartBadge();
+      renderSteps();
+      renderAdminStats();
+      closeCheckoutModal();
+      showToast(`Payment via ${selectedPayment} successful! Order ${newId} placed.`);
+    }
+
+    function renderSteps() {
+      const container = document.getElementById('stepsContainer');
+      const current = ORDER_STEPS[currentStepIndex];
+      document.getElementById('orderStatusLabel').textContent = `${current.key} (${current.te})`;
+      document.getElementById('etaLabel').textContent = currentStepIndex === 4 ? 'Arrived' : `${Math.max(4, (4 - currentStepIndex) * 6)} mins`;
+
+      container.innerHTML = ORDER_STEPS.map((step, i) => {
+        const done = i <= currentStepIndex;
+        return `
+          <div class="rounded-xl p-3 border text-center transition ${done ? 'bg-orange-600 text-white border-orange-600 shadow-sm' : 'bg-orange-50 text-slate-500 border-orange-200'}">
+            <div class="text-lg">${step.icon}</div>
+            <div class="text-xs font-bold mt-1">${step.key}</div>
+            <div class="text-[11px] opacity-90">${step.te}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function advanceOrderStep() {
+      if (currentStepIndex < ORDER_STEPS.length - 1) {
+        currentStepIndex += 1;
+        renderSteps();
+        showToast(`Order moved to: ${ORDER_STEPS[currentStepIndex].key}`);
+      } else {
+        showToast('Order is already Delivered!');
+      }
+    }
+
+    function resetDemoOrder() {
+      currentStepIndex = 0;
+      photoLockVerified = false;
+      riderPos = [customerPos[0] + 0.022, customerPos[1] + 0.024];
+      document.getElementById('photoLockBadge').className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold';
+      document.getElementById('photoLockBadge').textContent = '🔒 Photo Lock: Pending';
+      renderSteps();
+      updateMapTelemetry(true);
+      showToast('Demo order reset.');
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        photoProofDataUrl = reader.result;
+        document.getElementById('riderProofImg').src = photoProofDataUrl;
+        document.getElementById('riderPhotoPreview').classList.remove('hidden');
+        document.getElementById('customerPhotoProof').innerHTML = `
+          <img src="${photoProofDataUrl}" alt="Proof" class="w-full h-36 object-cover rounded-lg mb-2" />
+          <div class="font-semibold text-orange-800">Photo uploaded — waiting for OTP lock verification.</div>
+        `;
+        showToast('Delivery proof photo attached.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function verifyPhotoLock() {
+      const entered = document.getElementById('lockOtpInput').value.trim();
+      if (entered !== lockCode) {
+        showToast(`Invalid lock code. Use ${lockCode} to verify.`);
+        return;
+      }
+      photoLockVerified = true;
+      currentStepIndex = ORDER_STEPS.length - 1;
+      renderSteps();
+      const badge = document.getElementById('photoLockBadge');
+      badge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold';
+      badge.textContent = '🔓 Photo Lock: Verified';
+      if (photoProofDataUrl) {
+        document.getElementById('customerPhotoProof').innerHTML = `
+          <img src="${photoProofDataUrl}" alt="Verified Proof" class="w-full h-36 object-cover rounded-lg mb-2" />
+          <div class="font-bold text-emerald-700">✅ Photo-Lock Verified & Delivered</div>
+        `;
+      }
+      showToast('Photo-Lock verified! Order marked Delivered.');
+    }
+
+    // Haversine Distance in km
+    function haversineKm(a, b) {
+      const R = 6371;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(b[0] - a[0]);
+      const dLon = toRad(b[1] - a[1]);
+      const h = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+      return (2 * R * Math.asin(Math.sqrt(h))).toFixed(2);
+    }
+
+    function initMap() {
+      try {
+        map = L.map('liveMap').setView(customerPos, 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        customerMarker = L.circleMarker(customerPos, {
+          radius: 10, color: '#ffffff', weight: 2.5, fillColor: '#16a34a', fillOpacity: 1
+        }).addTo(map).bindPopup('Customer / కస్టమర్');
+
+        riderMarker = L.circleMarker(riderPos, {
+          radius: 10, color: '#ffffff', weight: 2.5, fillColor: '#ea580c', fillOpacity: 1
+        }).addTo(map).bindPopup('Delivery Boy / డెలివరీ బాయ్');
+
+        routeLine = L.polyline([customerPos, riderPos], {
+          color: '#f97316', weight: 4, dashArray: '8, 8'
+        }).addTo(map);
+
+        updateMapTelemetry(true);
+      } catch (err) {
+        console.error('Map init error:', err);
+      }
+    }
+
+    function updateMapTelemetry(fit = false) {
+      const dist = haversineKm(customerPos, riderPos);
+      document.getElementById('custCoordText').textContent = `${customerPos[0].toFixed(3)}, ${customerPos[1].toFixed(3)}`;
+      document.getElementById('riderCoordText').textContent = `${riderPos[0].toFixed(3)}, ${riderPos[1].toFixed(3)}`;
+      document.getElementById('distanceText').textContent = `${dist} km`;
+      document.getElementById('riderTripDist').textContent = `${dist} km`;
+
+      if (map && customerMarker && riderMarker && routeLine) {
+        customerMarker.setLatLng(customerPos);
+        riderMarker.setLatLng(riderPos);
+        routeLine.setLatLngs([customerPos, riderPos]);
+        if (fit) fitMapBounds();
+      }
+    }
+
+    function fitMapBounds() {
+      if (!map) return;
+      map.fitBounds(L.latLngBounds([customerPos, riderPos]), { padding: [50, 50] });
+    }
+
+    function toggleSimulation() {
+      simRunning = !simRunning;
+      document.getElementById('simToggleBtn').textContent = simRunning ? 'Pause Sim' : 'Resume Sim';
+      showToast(simRunning ? 'Live GPS simulation resumed' : 'Live GPS simulation paused');
+    }
+
+    function useBrowserGPS(role) {
+      if (!navigator.geolocation) {
+        showToast('Geolocation not supported in this browser.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const coords = [pos.coords.latitude, pos.coords.longitude];
+          if (role === 'customer') customerPos = coords;
+          else riderPos = coords;
+          updateMapTelemetry(true);
+          showToast(`Updated ${role} GPS location.`);
+        },
+        err => showToast(`GPS error (HTTPS/permission required): ${err.message}`)
+      );
+    }
+
+    function renderAdminStats() {
+      document.getElementById('adminOrderCount').textContent = orderCount;
+      document.getElementById('adminRevenue').textContent = '₹' + revenueTotal.toLocaleString('en-IN');
+    }
+
+    function updateAccountRole(idx, newRole) {
+      if (!accounts[idx]) return;
+      accounts[idx].role = newRole;
+      saveAccounts();
+      if (currentUser && currentUser.username === accounts[idx].username) {
+        activateSession(accounts[idx]);
+      } else {
+        renderAdminTable();
+      }
+      showToast(`Updated ${accounts[idx].username} → ${ROLE_META[newRole].label}`);
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminOrdersTable');
+      tbody.innerHTML = ordersLog.map((o, i) => `
+        <tr>
+          <td class="py-2.5 pr-4 font-mono font-bold text-orange-700">${o.id}</td>
+          <td class="py-2.5 pr-4">${o.customer}</td>
+          <td class="py-2.5 pr-4">${o.rider}</td>
+          <td class="py-2.5 pr-4">${o.payment}</td>
+          <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">${o.status}</span></td>
+          <td class="py-2.5">
+            <button onclick="cycleLogStatus(${i})" class="text-xs font-bold text-orange-600 hover:underline">Next Stage</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const accBody = document.getElementById('adminAccountsTable');
+      if (accBody) {
+        accBody.innerHTML = accounts.map((a, idx) => `
+          <tr>
+            <td class="py-2 pr-4 font-semibold text-slate-900">${a.name}</td>
+            <td class="py-2 pr-4 font-mono text-xs text-orange-700">${a.username}</td>
+            <td class="py-2 pr-4">
+              <select onchange="updateAccountRole(${idx}, this.value)" class="px-2.5 py-1 rounded-lg border border-orange-200 bg-orange-50 text-xs font-bold text-orange-900">
+                ${Object.entries(ROLE_META).map(([key, meta]) => `
+                  <option value="${key}" ${a.role === key ? 'selected' : ''}>${meta.label}</option>
+                `).join('')}
+              </select>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function cycleLogStatus(i) {
+      const currIdx = ORDER_STEPS.findIndex(s => s.key === ordersLog[i].status);
+      const nextIdx = (currIdx + 1) % ORDER_STEPS.length;
+      ordersLog[i].status = ORDER_STEPS[nextIdx].key;
+      renderAdminTable();
+      showToast(`${ordersLog[i].id} → ${ordersLog[i].status}`);
+    }
+
+    function addCustomDish() {
+      const id = menuItems.length + 1;
+      menuItems.push({
+        id,
+        name: `Chef Special Combo #${id}`,
+        te: 'చెఫ్ స్పెషల్ కాంబో',
+        cat: 'biryani',
+        price: 320,
+        emoji: '🍲'
+      });
+      renderMenu();
+      showToast('Added new special dish to Customer menu.');
+    }
+
+    function exportOrdersJSON() {
+      const json = JSON.stringify(ordersLog, null, 2);
+      const ta = document.createElement('textarea');
+      ta.value = json;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Order log copied to clipboard.');
+      } catch (e) {
+        showToast('Copy failed.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAccounts();
+      renderMenu();
+      renderSteps();
+      renderAdminStats();
+      updateCartBadge();
+
+      try {
+        const savedSession = localStorage.getItem(SESSION_KEY);
+        if (savedSession) {
+          const parsed = JSON.parse(savedSession);
+          const valid = accounts.find(a => a.username === parsed.username && a.role === parsed.role);
+          if (valid) {
+            activateSession(valid);
+          }
+        }
+      } catch (e) {}
+
+      simTimer = setInterval(() => {
+        if (!simRunning || currentStepIndex === ORDER_STEPS.length - 1) return;
+        const dLat = customerPos[0] - riderPos[0];
+        const dLng = customerPos[1] - riderPos[1];
+        if (Math.hypot(dLat, dLng) > 0.0012) {
+          riderPos = [riderPos[0] + dLat * 0.06, riderPos[1] + dLng * 0.06];
+          updateMapTelemetry(false);
+        }
+      }, 2000);
     });
-  }
-
-  function verifyPayment(orderId) {
-    orders = orders.map(o => o.id === orderId ? {...o, status: 'Completed'} : o);
-    localStorage.setItem('orders', JSON.stringify(orders));
-    alert('Order Completed & Synced!');
-    renderDeliveryOrders();
-  }
-</script>
-
+  </script>
 </body>
 </html>
