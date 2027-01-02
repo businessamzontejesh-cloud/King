@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .leaflet-map-box { height: 270px; width: 100%; border-radius: 0.75rem; z-index: 1; }
+    .leaflet-map-box { height: 290px; width: 100%; border-radius: 0.75rem; z-index: 1; }
     .ntk-wordmark {
       letter-spacing: 0.14em;
       font-weight: 900;
@@ -21,6 +21,41 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: 0 2px 12px rgba(124, 45, 18, 0.35);
+    }
+    .ntk-bike-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #0f172a 0%, #ea580c 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.38);
+      transition: transform 0.25s ease;
+    }
+    .ntk-bike-pulse {
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid rgba(234, 88, 12, 0.65);
+      animation: ntkPulse 1.8s infinite;
+      pointer-events: none;
+    }
+    @keyframes ntkPulse {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .ntk-poi-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      font-size: 16px;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #fff7ed; }
@@ -41,7 +76,7 @@
             <h1 class="ntk-wordmark text-xl sm:text-2xl leading-none">NTK</h1>
             <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/20 text-white">Bites</span>
           </div>
-          <p class="text-[11px] sm:text-xs text-orange-100 mt-0.5">Srungavarapu Kota • Live GPS, Mutual OTP & Admin Portal</p>
+          <p class="text-[11px] sm:text-xs text-orange-100 mt-0.5">Srungavarapu Kota • Linked GPS, Step Flow, Bike Map & Admin Portal</p>
         </div>
       </div>
 
@@ -100,19 +135,19 @@
               Customer, Delivery Boy & Admin Office Portals
             </p>
             <p class="text-sm text-orange-200/90 mt-2 leading-relaxed">
-              Live Leaflet GPS tracking, doorstep GPS pin checkout, mutual OTP verification, live camera pickup & delivery proofs, order cancellations, and 24-hour order-only auto-retention.
+              Location-linked restaurants, 6-step general map delivery flow, animated bike-rider GPS markers, mutual OTP verification, live camera proofs, and 24-hour order-only retention.
             </p>
           </div>
         </div>
 
         <div class="mt-8 grid grid-cols-3 gap-2.5 text-center text-xs">
           <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
-            <div class="text-lg">🗺️</div>
-            <div class="font-bold text-orange-100 mt-1">Live GPS</div>
+            <div class="text-lg">🏍️</div>
+            <div class="font-bold text-orange-100 mt-1">Bike GPS Map</div>
           </div>
           <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
-            <div class="text-lg">📷</div>
-            <div class="font-bold text-orange-100 mt-1">Camera Proof</div>
+            <div class="text-lg">📍</div>
+            <div class="font-bold text-orange-100 mt-1">Linked Places</div>
           </div>
           <div class="bg-white/10 backdrop-blur rounded-2xl p-3 border border-white/15">
             <div class="text-lg">⏳</div>
@@ -182,11 +217,11 @@
 
   <!-- Main Workspace -->
   <main id="appMain" class="hidden max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-    <!-- Active Order Tracker Bar -->
-    <section class="bg-white rounded-2xl shadow-sm border border-orange-200 p-4 sm:p-6">
+    <!-- Active Order Tracker Bar + 6-Step General Flow -->
+    <section class="bg-white rounded-2xl shadow-sm border border-orange-200 p-4 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Active Order Tracker</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Active Order Tracker & Linked Route</span>
           <div class="flex flex-wrap items-center gap-3 mt-1">
             <select id="activeOrderSelect" onchange="selectActiveOrder(this.value)" class="px-3 py-1.5 rounded-xl border border-orange-300 bg-orange-50 font-bold text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900">
@@ -194,6 +229,8 @@
             </h2>
           </div>
           <p id="orderDistanceInfo" class="text-xs text-slate-600 mt-1">Distance & route telemetry ready.</p>
+          <div id="orderLinkedPlacesBar" class="flex flex-wrap items-center gap-2 mt-2 text-[11px]"></div>
+          <div id="sharedWorkflowSummary" class="flex flex-wrap items-center gap-2 mt-2 text-[11px] font-semibold text-slate-700"></div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
@@ -206,8 +243,14 @@
           <span id="deliveryOtpBadge" class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">
             🔒 Mutual OTP: Pending
           </span>
+          <button type="button" onclick="syncFromStorageAndRender(true)" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white transition">
+            🔄 Sync Live
+          </button>
         </div>
       </div>
+
+      <!-- 6-Step Delivery Flow Bar -->
+      <div id="workflowStepperBar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-2 border-t border-orange-100"></div>
     </section>
 
     <!-- CUSTOMER VIEW -->
@@ -219,6 +262,7 @@
               <h3 class="text-xl font-bold text-slate-900">Restaurants & Menu</h3>
               <select id="restaurantFilter" onchange="renderMenuCatalog()" class="px-3 py-1.5 rounded-xl border border-orange-200 bg-white text-sm font-semibold"></select>
             </div>
+            <div id="customerRestaurantCards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
           </div>
 
@@ -236,16 +280,25 @@
 
         <div class="space-y-4">
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-slate-900 text-sm">🧭 Live Delivery Workflow & Bike GPS</h4>
+              <span id="customerLiveSyncPill" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">● LIVE SYNC</span>
+            </div>
+            <div id="customerWorkflowCard" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-200 space-y-3">
             <h4 class="font-bold text-slate-900">Delivery Details & Mutual OTP</h4>
             <div id="customerProofBox" class="space-y-3 p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-xs"></div>
           </div>
 
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-orange-200 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h4 class="font-bold text-slate-900 text-sm">Live GPS Map</h4>
-              <div class="flex gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-slate-900 text-sm">🏍️ General GPS Bike Map</h4>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="toggleBikeSimulation()" class="bike-sim-btn px-2.5 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">▶ Live Bike Sim</button>
+                <button type="button" onclick="stepSimulation('delivery')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">Next Step</button>
                 <button type="button" onclick="startLiveGps('customer')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Share GPS</button>
-                <button type="button" onclick="stepSimulation('customer')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">Simulate Move</button>
               </div>
             </div>
             <div id="customerMap" class="leaflet-map-box border border-orange-200"></div>
@@ -260,14 +313,16 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-lg font-bold text-slate-900">Delivery Boy Live Route Map</h3>
-            <p id="deliveryDirectionSummary" class="text-xs text-slate-600">Pickup → Customer route tracking active.</p>
+            <h3 class="text-lg font-bold text-slate-900">🏍️ Delivery Boy General GPS Route Map</h3>
+            <p id="deliveryDirectionSummary" class="text-xs text-slate-600">Restaurant → Bike Rider → Customer route tracking active.</p>
           </div>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleBikeSimulation()" class="bike-sim-btn px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">▶ Live Bike Sim</button>
             <button type="button" onclick="startLiveGps('delivery')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Share GPS</button>
             <button type="button" onclick="stepSimulation('delivery')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Next Turn</button>
           </div>
         </div>
+        <div id="deliveryWorkflowQuickBar" class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2"></div>
         <div id="deliveryMap" class="leaflet-map-box border border-emerald-200"></div>
       </div>
       <div id="deliveryOrdersContainer" class="space-y-4"></div>
@@ -350,15 +405,16 @@
       <!-- Side-by-Side Live GPS -->
       <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-lg font-bold text-slate-900">Side-by-Side GPS Monitoring</h3>
-          <button type="button" onclick="stepSimulation('delivery')" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">
-            Advance Route Simulation
-          </button>
+          <h3 class="text-lg font-bold text-slate-900">🏍️ Side-by-Side GPS & Bike Route Monitoring</h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleBikeSimulation()" class="bike-sim-btn px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">▶ Live Bike Sim</button>
+            <button type="button" onclick="stepSimulation('delivery')" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">Advance Route Simulation</button>
+          </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="border border-blue-200 bg-blue-50/40 rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between text-xs font-bold text-blue-900">
-              <span>Customer GPS</span>
+              <span>Customer & Linked Route GPS</span>
               <a id="adminCustomerMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="underline text-blue-700">Google Maps</a>
             </div>
             <div id="adminCustomerMap" class="leaflet-map-box"></div>
@@ -366,7 +422,7 @@
           </div>
           <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between text-xs font-bold text-emerald-900">
-              <span>Delivery Boy GPS</span>
+              <span>Bike Rider & Restaurant GPS</span>
               <a id="adminDeliveryMapsLink" href="#" target="_blank" rel="noopener noreferrer" class="underline text-emerald-700">Google Maps Route</a>
             </div>
             <div id="adminDeliveryMap" class="leaflet-map-box"></div>
@@ -375,15 +431,34 @@
         </div>
       </div>
 
-      <!-- Restaurant & Menu Creation -->
+      <!-- Restaurant Location Linker & Menu Management -->
       <div class="bg-white rounded-2xl border border-orange-200 shadow-sm p-5 space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Restaurants & Menu Management</h3>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Restaurants, Linked GPS Locations & Menu</h3>
+            <p class="text-xs text-slate-500">Link restaurant GPS coordinates and copy location details directly into the restaurant name for order dispatch.</p>
+          </div>
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <form onsubmit="handleAddRestaurant(event)" class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
-            <div class="text-xs font-bold uppercase text-orange-800">Add Restaurant</div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase text-orange-800">Add Restaurant & Link GPS</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="useCurrentGpsForNewRestaurant()" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">📍 Use GPS</button>
+                <button type="button" onclick="copyLocationToNewRestaurantName()" class="px-2 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">📋 Copy Loc → Name</button>
+              </div>
+            </div>
             <input id="newRestName" type="text" required placeholder="Restaurant Name" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white text-sm" />
-            <input id="newRestArea" type="text" required placeholder="Area / Pickup Address" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white text-sm" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">+ Add Restaurant</button>
+            <input id="newRestArea" type="text" required placeholder="Area / Pickup Address (e.g. Main Road, S. Kota)" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newRestLat" type="number" step="0.000001" value="18.116500" placeholder="Latitude" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white font-mono text-xs" />
+              <input id="newRestLng" type="number" step="0.000001" value="83.140800" placeholder="Longitude" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white font-mono text-xs" />
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="newRestLinkNameToggle" type="checkbox" checked class="rounded accent-orange-600" />
+              <span>Auto-link location details to restaurant display name</span>
+            </label>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">+ Add Linked Restaurant</button>
           </form>
 
           <form onsubmit="handleAddMenuItem(event)" class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-3">
@@ -447,7 +522,7 @@
             <thead>
               <tr class="border-b border-orange-100 text-slate-500 text-xs uppercase">
                 <th class="py-2.5 pr-4">Order</th>
-                <th class="py-2.5 pr-4">Customer</th>
+                <th class="py-2.5 pr-4">Customer & Linked Restaurant</th>
                 <th class="py-2.5 pr-4">Delivery Boy</th>
                 <th class="py-2.5 pr-4">OTP</th>
                 <th class="py-2.5 pr-4">Status</th>
@@ -629,6 +704,15 @@
     const PROTECTED_ACCOUNTS = new Set(['admin', '9441127084']);
     const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('ntk_bites_portal_channel_v1') : null;
 
+    const WORKFLOW_STEPS = [
+      { key: 'go_to_restaurant', label: '1. Go to Restaurant', short: 'To Restaurant', icon: '🏍️' },
+      { key: 'pickup_item', label: '2. Pickup Item', short: 'Pickup Item', icon: '📦' },
+      { key: 'pickup_photo_uploaded', label: '3. Photo Upload', short: 'Pickup Photo', icon: '📷' },
+      { key: 'go_to_customer', label: '4. Go to Location', short: 'To Customer', icon: '🗺️' },
+      { key: 'delivery_photo_uploaded', label: '5. Delivery Photo', short: 'Delivery Photo', icon: '🤝' },
+      { key: 'delivered', label: '6. Successfully', short: 'Delivered', icon: '✅' }
+    ];
+
     function deepClone(obj) {
       if (typeof structuredClone === 'function') return structuredClone(obj);
       return JSON.parse(JSON.stringify(obj));
@@ -647,6 +731,21 @@
       return String(orderId ?? '').replace(/[^A-Za-z0-9_-]/g, '_');
     }
 
+    function formatRestaurantLinkedName(rest) {
+      const base = rest.baseName || rest.name || 'Restaurant';
+      const area = rest.area || 'S. Kota';
+      const lat = Number(rest.coords?.[0] ?? 18.1165).toFixed(4);
+      const lng = Number(rest.coords?.[1] ?? 83.1408).toFixed(4);
+      if (rest.linkLocationToName) {
+        return `${base} — ${area} (${lat}, ${lng})`;
+      }
+      return base;
+    }
+
+    function buildMapsLink(lat, lng) {
+      return `https://www.google.com/maps?q=${Number(lat).toFixed(6)},${Number(lng).toFixed(6)}`;
+    }
+
     const nowInit = Date.now();
     const defaultState = {
       settings: {
@@ -658,9 +757,11 @@
       restaurants: [
         {
           id: 'r1',
+          baseName: 'Deccan Spice Kitchen',
           name: 'Deccan Spice Kitchen',
           area: 'Main Road, S. Kota',
           coords: [18.1165, 83.1408],
+          linkLocationToName: false,
           items: [
             { id: 'm1', name: 'Chicken Dum Biryani', price: 240, desc: 'Spiced basmati rice with tender chicken' },
             { id: 'm2', name: 'Paneer 65 Bowl', price: 190, desc: 'Crispy paneer tossed with herbs' }
@@ -668,9 +769,11 @@
         },
         {
           id: 'r2',
+          baseName: 'Coastal Tiffin & Grill',
           name: 'Coastal Tiffin & Grill',
           area: 'RTC Complex Road',
           coords: [18.1192, 83.1442],
+          linkLocationToName: false,
           items: [
             { id: 'm3', name: 'Ghee Karam Dosa', price: 110, desc: 'Crisp dosa with spicy karam podi' }
           ]
@@ -694,6 +797,11 @@
           phoneApproved: false,
           deliveryBoy: 'suresh_db',
           restaurantId: 'r1',
+          restaurantName: 'Deccan Spice Kitchen',
+          restaurantArea: 'Main Road, S. Kota',
+          restaurantCoords: [18.1165, 83.1408],
+          restaurantLocationLink: 'https://www.google.com/maps?q=18.116500,83.140800',
+          workflowStage: 'pickup_item',
           payment: 'UPI • Paid',
           status: 'Picked Up',
           otp: '5192',
@@ -737,6 +845,26 @@
           settings: { ...deepClone(defaultState.settings), ...(parsed.settings || {}) }
         };
         merged.accounts = ensureSeededAccounts(merged.accounts);
+        merged.restaurants = (merged.restaurants || []).map(r => ({
+          ...r,
+          baseName: r.baseName || r.name,
+          coords: Array.isArray(r.coords) && r.coords.length === 2 ? r.coords : [18.1165, 83.1408],
+          linkLocationToName: Boolean(r.linkLocationToName)
+        }));
+        merged.orders = (merged.orders || []).map(o => {
+          const rest = merged.restaurants.find(r => r.id === o.restaurantId) || merged.restaurants[0];
+          const rCoords = Array.isArray(o.restaurantCoords) && o.restaurantCoords.length === 2
+            ? o.restaurantCoords
+            : (rest?.coords || [18.1165, 83.1408]);
+          return {
+            ...o,
+            restaurantName: o.restaurantName || (rest ? formatRestaurantLinkedName(rest) : 'Deccan Spice Kitchen'),
+            restaurantArea: o.restaurantArea || rest?.area || 'Main Road, S. Kota',
+            restaurantCoords: rCoords,
+            restaurantLocationLink: o.restaurantLocationLink || buildMapsLink(rCoords[0], rCoords[1]),
+            workflowStage: o.workflowStage || (o.status === 'Delivered' ? 'delivered' : o.status === 'Picked Up' ? 'pickup_item' : 'go_to_restaurant')
+          };
+        });
         return merged;
       } catch {
         return deepClone(defaultState);
@@ -748,6 +876,7 @@
     let activeRoleView = 'customer';
     let selectedPayment = 'UPI';
     let pendingCancelOrderId = null;
+    let bikeSimTimer = null;
     const revealedPasswords = new Set();
     const gpsWatchers = { customer: null, delivery: null };
     const maps = {};
@@ -849,9 +978,23 @@
     function saveState(broadcast = true) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        if (broadcast && channel) channel.postMessage({ type: 'SYNC' });
+        if (broadcast) {
+          try {
+            localStorage.setItem('ntk_bites_sync_ping', String(Date.now()));
+          } catch {}
+          if (channel) channel.postMessage({ type: 'SYNC', ts: Date.now() });
+        }
       } catch (err) {
         showToast('Storage warning: ' + (err?.message || 'Unable to persist data'));
+      }
+    }
+
+    function syncFromStorageAndRender(notify = false) {
+      state = loadState();
+      runOrderRetentionCleanup(false);
+      if (currentUser) {
+        renderAll();
+        if (notify) showToast('Synced live workflow, GPS & linked order state.');
       }
     }
 
@@ -863,6 +1006,23 @@
       banner.classList.remove('hidden');
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function copyTextToClipboard(text, label = 'Location') {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${label}: ${text}`);
+      } catch {
+        showToast(`${label}: ${text}`);
+      }
+      document.body.removeChild(temp);
     }
 
     function switchAuthTab(tab) {
@@ -942,21 +1102,7 @@
     }
 
     function copyAccountCredentials(username, password) {
-      const text = `${username} / ${password}`;
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      temp.setAttribute('readonly', '');
-      temp.style.position = 'absolute';
-      temp.style.left = '-9999px';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast(`Copied credentials for ${username}.`);
-      } catch {
-        showToast(`Credentials: ${text}`);
-      }
-      document.body.removeChild(temp);
+      copyTextToClipboard(`${username} / ${password}`, `credentials for ${username}`);
     }
 
     function deleteAccount(username) {
@@ -975,16 +1121,110 @@
       showToast(`Deleted account: ${username}`);
     }
 
-    function handleAddRestaurant(e) {
-      e.preventDefault();
-      const name = document.getElementById('newRestName').value.trim();
-      const area = document.getElementById('newRestArea').value.trim();
-      if (!name || !area) return;
-      state.restaurants.push({ id: 'r' + Date.now(), name, area, coords: [18.1175, 83.1425], items: [] });
-      e.target.reset();
+    function useCurrentGpsForNewRestaurant() {
+      if (!navigator.geolocation) {
+        showToast('Geolocation unavailable; using default S. Kota coordinates.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          document.getElementById('newRestLat').value = pos.coords.latitude.toFixed(6);
+          document.getElementById('newRestLng').value = pos.coords.longitude.toFixed(6);
+          showToast('Captured current GPS for new restaurant.');
+        },
+        () => showToast('GPS permission denied; using manual coordinates.')
+      );
+    }
+
+    function copyLocationToNewRestaurantName() {
+      const nameEl = document.getElementById('newRestName');
+      const area = document.getElementById('newRestArea').value.trim() || 'Main Road, S. Kota';
+      const lat = Number(document.getElementById('newRestLat').value || 18.1165).toFixed(4);
+      const lng = Number(document.getElementById('newRestLng').value || 83.1408).toFixed(4);
+      const base = (nameEl.value || 'NTK Kitchen').replace(/\s+—\s+.*$/, '').trim();
+      nameEl.value = `${base} — ${area} (${lat}, ${lng})`;
+      document.getElementById('newRestLinkNameToggle').checked = true;
+      showToast('Copied location details into restaurant name.');
+    }
+
+    function copyRestaurantLocationToName(restId) {
+      const rest = state.restaurants.find(r => r.id === restId);
+      if (!rest) return;
+      rest.linkLocationToName = true;
+      rest.name = formatRestaurantLinkedName(rest);
+      // Sync active orders linked to this restaurant
+      state.orders.forEach(o => {
+        if (o.restaurantId === rest.id) {
+          o.restaurantName = rest.name;
+          o.restaurantArea = rest.area;
+          o.restaurantCoords = [...rest.coords];
+          o.restaurantLocationLink = buildMapsLink(rest.coords[0], rest.coords[1]);
+        }
+      });
       saveState();
       renderAll();
-      showToast(`Added restaurant: ${name}`);
+      copyTextToClipboard(`${rest.name} | ${buildMapsLink(rest.coords[0], rest.coords[1])}`, 'linked restaurant location');
+    }
+
+    function toggleRestaurantNameLink(restId) {
+      const rest = state.restaurants.find(r => r.id === restId);
+      if (!rest) return;
+      rest.linkLocationToName = !rest.linkLocationToName;
+      rest.name = formatRestaurantLinkedName(rest);
+      state.orders.forEach(o => {
+        if (o.restaurantId === rest.id) o.restaurantName = rest.name;
+      });
+      saveState();
+      renderAll();
+      showToast(`${rest.linkLocationToName ? 'Linked' : 'Unlinked'} location in restaurant name.`);
+    }
+
+    function updateRestaurantCoords(restId, latVal, lngVal) {
+      const rest = state.restaurants.find(r => r.id === restId);
+      const lat = parseFloat(latVal);
+      const lng = parseFloat(lngVal);
+      if (!rest || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
+      rest.coords = [Number(lat.toFixed(6)), Number(lng.toFixed(6))];
+      rest.name = formatRestaurantLinkedName(rest);
+      state.orders.forEach(o => {
+        if (o.restaurantId === rest.id) {
+          o.restaurantCoords = [...rest.coords];
+          o.restaurantLocationLink = buildMapsLink(rest.coords[0], rest.coords[1]);
+          o.restaurantName = rest.name;
+        }
+      });
+      saveState();
+      renderAll();
+      showToast(`Updated GPS for ${rest.baseName || rest.name}.`);
+    }
+
+    function handleAddRestaurant(e) {
+      e.preventDefault();
+      const rawName = document.getElementById('newRestName').value.trim();
+      const area = document.getElementById('newRestArea').value.trim();
+      const lat = parseFloat(document.getElementById('newRestLat').value);
+      const lng = parseFloat(document.getElementById('newRestLng').value);
+      const linkToName = document.getElementById('newRestLinkNameToggle').checked;
+      if (!rawName || !area) return;
+      const coords = [Number.isFinite(lat) ? lat : 18.1175, Number.isFinite(lng) ? lng : 83.1425];
+      const baseName = rawName.split(' — ')[0].trim() || rawName;
+      const rest = {
+        id: 'r' + Date.now(),
+        baseName,
+        name: baseName,
+        area,
+        coords,
+        linkLocationToName: linkToName,
+        items: []
+      };
+      rest.name = formatRestaurantLinkedName(rest);
+      state.restaurants.push(rest);
+      e.target.reset();
+      document.getElementById('newRestLat').value = '18.116500';
+      document.getElementById('newRestLng').value = '83.140800';
+      saveState();
+      renderAll();
+      showToast(`Added linked restaurant: ${rest.name}`);
     }
 
     function handleAddMenuItem(e) {
@@ -994,11 +1234,11 @@
       const price = Number(document.getElementById('newItemPrice').value);
       const rest = state.restaurants.find(r => r.id === restId);
       if (!rest || !name || !Number.isFinite(price) || price <= 0) return;
-      rest.items.push({ id: 'm' + Date.now(), name, price, desc: 'Freshly prepared at ' + rest.name });
+      rest.items.push({ id: 'm' + Date.now(), name, price, desc: 'Freshly prepared at ' + (rest.baseName || rest.name) });
       e.target.reset();
       saveState();
       renderAll();
-      showToast(`Added ${name} to ${rest.name}`);
+      showToast(`Added ${name} to ${rest.baseName || rest.name}`);
     }
 
     function togglePhoneAuth(orderId) {
@@ -1038,6 +1278,7 @@
       const order = state.orders.find(o => o.id === orderId);
       if (!order) return;
       order.status = 'Confirmed';
+      order.workflowStage = 'go_to_restaurant';
       if (!order.deliveryBoy || order.deliveryBoy === 'Unassigned') {
         order.deliveryBoy = state.accounts.find(a => a.role === 'delivery')?.username || 'suresh_db';
       }
@@ -1061,6 +1302,63 @@
       saveState();
       renderAll();
       showToast(`Force cancelled ${orderId}`);
+    }
+
+    function setOrderWorkflowStage(orderId, stageKey) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const rCoords = order.restaurantCoords || [18.1165, 83.1408];
+      const cCoords = [order.gps.customer.lat, order.gps.customer.lng];
+      order.workflowStage = stageKey;
+      order.stageTimestamps = order.stageTimestamps || {};
+      order.stageTimestamps[stageKey] = new Date().toLocaleTimeString('en-IN');
+
+      if (stageKey === 'go_to_restaurant') {
+        order.status = 'Heading to Restaurant';
+        order.gps.delivery.lat = Number((rCoords[0] + 0.0006).toFixed(6));
+        order.gps.delivery.lng = Number((rCoords[1] - 0.0006).toFixed(6));
+        order.gps.delivery.direction = `🏍️ Going to ${order.restaurantName || 'Restaurant'}`;
+      } else if (stageKey === 'pickup_item') {
+        order.status = 'At Restaurant • Pickup Item';
+        order.gps.delivery.lat = rCoords[0];
+        order.gps.delivery.lng = rCoords[1];
+        order.gps.delivery.direction = `📦 Picking up items at ${order.restaurantName || 'Restaurant'}`;
+      } else if (stageKey === 'pickup_photo_uploaded') {
+        if (!order.pickupPhoto && state.settings.requirePickupProofBeforePickup) {
+          showToast('Capture or upload Pickup Proof photo first.');
+          openCameraModal(orderId, 'pickup');
+          return;
+        }
+        order.status = 'Picked Up • Photo Verified';
+        order.gps.delivery.lat = rCoords[0];
+        order.gps.delivery.lng = rCoords[1];
+        order.gps.delivery.direction = '📷 Pickup photo attached • Ready for customer route';
+      } else if (stageKey === 'go_to_customer') {
+        order.status = 'Out for Delivery';
+        order.gps.delivery.lat = Number(((rCoords[0] + cCoords[0]) / 2).toFixed(6));
+        order.gps.delivery.lng = Number(((rCoords[1] + cCoords[1]) / 2).toFixed(6));
+        order.gps.delivery.direction = '🗺️ Riding to Customer GPS Location';
+      } else if (stageKey === 'delivery_photo_uploaded') {
+        order.status = 'Arrived • Delivery Photo';
+        order.gps.delivery.lat = cCoords[0];
+        order.gps.delivery.lng = cCoords[1];
+        order.gps.delivery.direction = '🤝 At Customer doorstep • Delivery photo captured';
+      } else if (stageKey === 'delivered') {
+        if (!order.deliveryPhoto && !(order.riderVerified && order.customerVerified)) {
+          showToast('Upload delivery photo or verify mutual OTP before marking Delivered.');
+          return;
+        }
+        order.status = 'Delivered';
+        order.gps.delivery.lat = cCoords[0];
+        order.gps.delivery.lng = cCoords[1];
+        order.gps.delivery.direction = '✅ Successfully Delivered to Customer';
+      }
+
+      order.gps.delivery.step = WORKFLOW_STEPS.findIndex(s => s.key === stageKey);
+      order.gps.delivery.updatedAt = new Date().toLocaleTimeString('en-IN');
+      saveState(true);
+      renderAll();
+      showToast(`Flow updated: ${order.status}`);
     }
 
     function activateSession(user) {
@@ -1091,6 +1389,7 @@
     }
 
     function logoutUser() {
+      stopBikeSimulation();
       currentUser = null;
       document.getElementById('sessionBar').classList.add('hidden');
       document.getElementById('appMain').classList.add('hidden');
@@ -1152,7 +1451,7 @@
             ...(order.gps[role] || {}),
             lat: pos.coords.latitude,
             lng: pos.coords.longitude,
-            direction: role === 'delivery' ? 'Live GPS Active' : undefined,
+            direction: role === 'delivery' ? '🏍️ Live GPS Active' : undefined,
             updatedAt: new Date().toLocaleTimeString('en-IN')
           };
           saveState();
@@ -1167,33 +1466,72 @@
     function stepSimulation(role) {
       const order = getActiveOrder();
       if (!order) return;
-      const turns = [
-        { dLat: -0.0008, dLng: 0.0014, dir: 'Heading East from Restaurant' },
-        { dLat: -0.0010, dLng: 0.0015, dir: 'Turned Right at Junction' },
-        { dLat: -0.0006, dLng: 0.0017, dir: 'Approaching Customer Colony' }
-      ];
+      const rest = state.restaurants.find(r => r.id === order.restaurantId) || state.restaurants[0];
+      const rCoords = order.restaurantCoords || rest?.coords || [18.1165, 83.1408];
+      const cCoords = [order.gps.customer.lat, order.gps.customer.lng];
+
       if (role === 'delivery') {
         const cur = order.gps.delivery;
-        const step = ((cur.step || 0) + 1) % turns.length;
-        const t = turns[step];
+        const step = ((cur.step || 0) + 1) % 5;
+        const waypoints = [
+          { lat: rCoords[0], lng: rCoords[1], dir: `📦 At ${order.restaurantName || 'Restaurant'}` },
+          { lat: (rCoords[0] * 0.65 + cCoords[0] * 0.35), lng: (rCoords[1] * 0.65 + cCoords[1] * 0.35), dir: '🏍️ Riding East (Leg 1/3)' },
+          { lat: (rCoords[0] * 0.35 + cCoords[0] * 0.65), lng: (rCoords[1] * 0.35 + cCoords[1] * 0.65), dir: '🏍️ Near Junction (Leg 2/3)' },
+          { lat: cCoords[0], lng: cCoords[1], dir: '🏠 Arrived at Customer Location' },
+          { lat: (rCoords[0] + cCoords[0]) / 2, lng: (rCoords[1] + cCoords[1]) / 2, dir: '🏍️ En Route Patrol' }
+        ];
+        const wp = waypoints[step];
         order.gps.delivery = {
-          lat: Number((cur.lat + t.dLat).toFixed(6)),
-          lng: Number((cur.lng + t.dLng).toFixed(6)),
-          direction: t.dir,
+          lat: Number(wp.lat.toFixed(6)),
+          lng: Number(wp.lng.toFixed(6)),
+          direction: wp.dir,
           step,
           updatedAt: new Date().toLocaleTimeString('en-IN')
         };
       } else {
         const cur = order.gps.customer;
         order.gps.customer = {
-          lat: Number((cur.lat + 0.0002).toFixed(6)),
-          lng: Number((cur.lng - 0.0002).toFixed(6)),
+          lat: Number((cur.lat + 0.00018).toFixed(6)),
+          lng: Number((cur.lng - 0.00018).toFixed(6)),
           updatedAt: new Date().toLocaleTimeString('en-IN')
         };
       }
       saveState();
       renderAll();
-      showToast(`Simulated ${role} movement.`);
+    }
+
+    function updateBikeSimButtons() {
+      const running = Boolean(bikeSimTimer);
+      document.querySelectorAll('.bike-sim-btn').forEach(btn => {
+        btn.textContent = running ? '⏸ Stop Bike Sim' : '▶ Live Bike Sim';
+      });
+    }
+
+    function startBikeSimulation() {
+      if (bikeSimTimer) return;
+      bikeSimTimer = setInterval(() => {
+        if (!currentUser || !getActiveOrder()) return;
+        stepSimulation('delivery');
+      }, 1800);
+      updateBikeSimButtons();
+      showToast('Live Bike GPS simulation started.');
+    }
+
+    function stopBikeSimulation() {
+      if (bikeSimTimer) {
+        clearInterval(bikeSimTimer);
+        bikeSimTimer = null;
+      }
+      updateBikeSimButtons();
+    }
+
+    function toggleBikeSimulation() {
+      if (bikeSimTimer) {
+        stopBikeSimulation();
+        showToast('Live Bike GPS simulation paused.');
+      } else {
+        startBikeSimulation();
+      }
     }
 
     function addToCart(restaurantId, itemId) {
@@ -1389,6 +1727,11 @@
       const otp = Math.floor(1000 + Math.random() * 9000).toString();
       const ttl = Number(state.settings?.orderTtlMs) || ONE_DAY_MS;
       const now = Date.now();
+
+      const cartRestId = state.cart[0]?.restaurantId || state.restaurants[0]?.id || 'r1';
+      const rest = state.restaurants.find(r => r.id === cartRestId) || state.restaurants[0];
+      const rCoords = rest?.coords || [18.1165, 83.1408];
+
       const newOrder = {
         id: '#OB-' + Math.floor(4100 + Math.random() * 899),
         customer: currentUser ? currentUser.name : 'Ravi Kumar',
@@ -1396,9 +1739,14 @@
         customerPhone: phone,
         phoneApproved: false,
         deliveryBoy: state.accounts.find(a => a.role === 'delivery')?.username || 'suresh_db',
-        restaurantId: state.restaurants[0]?.id || 'r1',
+        restaurantId: rest?.id || 'r1',
+        restaurantName: rest ? formatRestaurantLinkedName(rest) : 'Deccan Spice Kitchen',
+        restaurantArea: rest?.area || 'Main Road, S. Kota',
+        restaurantCoords: [...rCoords],
+        restaurantLocationLink: buildMapsLink(rCoords[0], rCoords[1]),
+        workflowStage: 'go_to_restaurant',
         payment: `${selectedPayment} • Paid`,
-        status: 'Confirmed',
+        status: 'Heading to Restaurant',
         otp,
         createdAt: now,
         expiresAt: now + ttl,
@@ -1412,7 +1760,7 @@
         cancellation: null,
         gps: {
           customer: { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)), updatedAt: 'Checkout GPS Pin' },
-          delivery: { lat: 18.1168, lng: 83.1415, direction: 'Heading to Restaurant', step: 0, updatedAt: 'Just now' }
+          delivery: { lat: Number((rCoords[0] + 0.0005).toFixed(6)), lng: Number((rCoords[1] - 0.0005).toFixed(6)), direction: '🏍️ Going to Restaurant', step: 0, updatedAt: 'Just now' }
         }
       };
       state.orders.unshift(newOrder);
@@ -1421,7 +1769,7 @@
       saveState();
       closeCheckoutModal();
       renderAll();
-      showToast(`Order ${newOrder.id} placed with GPS (${lat.toFixed(4)}, ${lng.toFixed(4)})! OTP: ${otp}`);
+      showToast(`Order ${newOrder.id} linked to ${newOrder.restaurantName}! OTP: ${otp}`);
     }
 
     function openCancelOrderModal(orderId) {
@@ -1478,19 +1826,6 @@
       showToast(checked ? 'Pickup proof now required before Picked Up.' : 'Pickup proof warning mode enabled.');
     }
 
-    function markOrderPickedUp(orderId) {
-      const order = state.orders.find(o => o.id === orderId);
-      if (!order) return;
-      if (!order.pickupPhoto && state.settings.requirePickupProofBeforePickup) {
-        showToast('Upload or capture Pickup Proof photo first (or disable strict requirement).');
-        return;
-      }
-      if (!order.pickupPhoto) showToast('Marking Picked Up without Pickup Proof photo (warning).');
-      order.status = 'Picked Up';
-      saveState();
-      renderAll();
-    }
-
     function compressImageFile(file, maxWidth = 1024, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1531,8 +1866,17 @@
         const { dataUrl, meta } = await compressImageFile(file);
         const order = state.orders.find(o => o.id === orderId);
         if (!order) return;
-        if (kind === 'pickup') { order.pickupPhoto = dataUrl; order.pickupMeta = { ...meta, source: 'camera/file' }; }
-        else { order.deliveryPhoto = dataUrl; order.deliveryMeta = { ...meta, source: 'camera/file' }; }
+        if (kind === 'pickup') {
+          order.pickupPhoto = dataUrl;
+          order.pickupMeta = { ...meta, source: 'camera/file' };
+          order.workflowStage = 'pickup_photo_uploaded';
+          order.status = 'Picked Up • Photo Verified';
+        } else {
+          order.deliveryPhoto = dataUrl;
+          order.deliveryMeta = { ...meta, source: 'camera/file' };
+          order.workflowStage = 'delivery_photo_uploaded';
+          order.status = 'Arrived • Delivery Photo';
+        }
         saveState();
         renderAll();
         showToast(`${kind === 'pickup' ? 'Pickup' : 'Delivery'} proof uploaded (${meta.sizeKb} KB).`);
@@ -1556,8 +1900,8 @@
       capturedDataUrl = null;
       capturedMeta = null;
       cameraFacingMode = 'environment';
-      document.getElementById('cameraModalTitle').textContent = kind === 'pickup' ? `Pickup Proof Camera — ${orderId}` : `Delivery Proof Camera — ${orderId}`;
-      document.getElementById('cameraModalSubtitle').textContent = 'Capture a clear photo of the sealed bag / handover.';
+      document.getElementById('cameraModalTitle').textContent = kind === 'pickup' ? `Pickup Proof Camera — ${orderId}` : `Delivery Proof with Customer — ${orderId}`;
+      document.getElementById('cameraModalSubtitle').textContent = 'Capture a clear photo of the sealed bag / handover with customer.';
       document.getElementById('cameraPreviewImg').classList.add('hidden');
       document.getElementById('cameraVideoEl').classList.remove('hidden');
       document.getElementById('capturePhotoBtn').classList.remove('hidden');
@@ -1637,8 +1981,17 @@
       if (!capturedDataUrl || !cameraTargetOrderId) return;
       const order = state.orders.find(o => o.id === cameraTargetOrderId);
       if (!order) return;
-      if (cameraTargetKind === 'pickup') { order.pickupPhoto = capturedDataUrl; order.pickupMeta = capturedMeta; }
-      else { order.deliveryPhoto = capturedDataUrl; order.deliveryMeta = capturedMeta; }
+      if (cameraTargetKind === 'pickup') {
+        order.pickupPhoto = capturedDataUrl;
+        order.pickupMeta = capturedMeta;
+        order.workflowStage = 'pickup_photo_uploaded';
+        order.status = 'Picked Up • Photo Verified';
+      } else {
+        order.deliveryPhoto = capturedDataUrl;
+        order.deliveryMeta = capturedMeta;
+        order.workflowStage = 'delivery_photo_uploaded';
+        order.status = 'Arrived • Delivery Photo';
+      }
       saveState();
       closeCameraModal();
       renderAll();
@@ -1680,7 +2033,8 @@
       if (order.riderVerified && order.customerVerified) {
         if (order.deliveryPhoto) {
           order.status = 'Delivered';
-          showToast(`Mutual OTP verified! ${orderId} marked Delivered.`);
+          order.workflowStage = 'delivered';
+          showToast(`Mutual OTP verified! ${orderId} marked Successfully Delivered.`);
         } else {
           showToast('Mutual OTP matched! Upload delivery photo to complete.');
         }
@@ -1691,17 +2045,45 @@
       renderAll();
     }
 
+    function renderWorkflowStepper(order) {
+      const bar = document.getElementById('workflowStepperBar');
+      if (!bar) return;
+      if (!order) {
+        bar.innerHTML = '';
+        return;
+      }
+      const activeIdx = Math.max(0, WORKFLOW_STEPS.findIndex(s => s.key === order.workflowStage));
+      bar.innerHTML = WORKFLOW_STEPS.map((step, idx) => {
+        const isDone = idx < activeIdx || order.status === 'Delivered';
+        const isCurrent = idx === activeIdx && order.status !== 'Delivered';
+        const cls = isDone
+          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+          : isCurrent
+          ? 'bg-orange-600 border-orange-700 text-white shadow'
+          : 'bg-slate-50 border-slate-200 text-slate-500';
+        return `
+          <div class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 ${cls}">
+            <span class="text-sm">${isDone ? '✓' : step.icon}</span>
+            <span class="truncate">${escapeHtml(step.label)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       renderCartBadge();
       const order = getActiveOrder();
       const select = document.getElementById('activeOrderSelect');
       const ttlBadge = document.getElementById('orderTtlBadge');
+      const linkedBar = document.getElementById('orderLinkedPlacesBar');
 
       if (!order) {
         select.innerHTML = '<option value="">No Active Orders</option>';
         document.getElementById('orderStatusLabel').textContent = 'Idle';
         document.getElementById('orderOtpLabel').textContent = '----';
         if (ttlBadge) ttlBadge.textContent = '⏳ TTL: --';
+        if (linkedBar) linkedBar.innerHTML = '';
+        renderWorkflowStepper(null);
         document.getElementById('orderDistanceInfo').textContent = 'All expired order records have been purged. Accounts remain intact.';
         document.getElementById('customerOrdersList').innerHTML = '<div class="text-xs text-slate-400">No active orders. Add items from the menu above to place an order.</div>';
         document.getElementById('customerProofBox').innerHTML = '<div class="text-xs text-slate-400">Place an order to view delivery details and Mutual OTP verification.</div>';
@@ -1715,6 +2097,23 @@
       document.getElementById('orderStatusLabel').textContent = order.status;
       document.getElementById('orderOtpLabel').textContent = order.otp;
       if (ttlBadge) ttlBadge.textContent = `⏳ TTL: ${formatOrderRemaining(order.expiresAt)}`;
+      renderWorkflowStepper(order);
+
+      const rCoords = order.restaurantCoords || [18.1165, 83.1408];
+      const cCoords = [order.gps.customer.lat, order.gps.customer.lng];
+      if (linkedBar) {
+        linkedBar.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200 text-orange-900 font-semibold">
+            🍽️ Linked Restaurant: <strong>${escapeHtml(order.restaurantName || 'Deccan Spice Kitchen')}</strong>
+          </span>
+          <a href="${escapeHtml(buildMapsLink(rCoords[0], rCoords[1]))}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 font-bold underline">
+            Restaurant GPS
+          </a>
+          <a href="${escapeHtml(buildMapsLink(cCoords[0], cCoords[1]))}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold underline">
+            Customer GPS
+          </a>
+        `;
+      }
 
       const badge = document.getElementById('deliveryOtpBadge');
       if (order.riderVerified && order.customerVerified) {
@@ -1726,6 +2125,20 @@
       }
 
       const dist = haversineKm(order.gps.delivery, order.gps.customer);
+      const activeStepObj = WORKFLOW_STEPS.find(s => s.key === order.workflowStage) || WORKFLOW_STEPS[0];
+      const leg1Active = ['go_to_restaurant', 'pickup_item', 'pickup_photo_uploaded'].includes(order.workflowStage);
+      const summaryEl = document.getElementById('sharedWorkflowSummary');
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white">Active Step: ${escapeHtml(activeStepObj.label)}</span>
+          <span class="px-2.5 py-0.5 rounded-full ${leg1Active ? 'bg-orange-100 text-orange-900' : 'bg-emerald-100 text-emerald-900'}">
+            Leg: ${leg1Active ? 'Restaurant → Bike Rider' : 'Bike Rider → Customer'}
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-orange-200 text-slate-700 font-mono">
+            🏍️ ${order.gps.delivery.lat.toFixed(4)}, ${order.gps.delivery.lng.toFixed(4)} • ETA ~${Math.max(2, Math.round(Number(dist) * 4 + 3))} min
+          </span>
+        `;
+      }
       document.getElementById('orderDistanceInfo').textContent =
         `Distance: ${dist} km • ${order.gps.delivery.direction || 'Active'} • Address: ${order.deliveryAddress}`;
 
@@ -1740,27 +2153,48 @@
       const filter = document.getElementById('restaurantFilter');
       const prev = filter.value;
       filter.innerHTML = `<option value="all">All Restaurants</option>` +
-        state.restaurants.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}</option>`).join('');
+        state.restaurants.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(formatRestaurantLinkedName(r))}</option>`).join('');
       if (prev && [...filter.options].some(o => o.value === prev)) filter.value = prev;
       const chosen = filter.value || 'all';
-      const cards = [];
-      state.restaurants
-        .filter(r => chosen === 'all' || r.id === chosen)
-        .forEach(r => r.items.forEach(item => {
-          cards.push(`
-            <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
-              <div>
-                <div class="text-[11px] font-bold uppercase text-orange-600">${escapeHtml(r.name)} • ${escapeHtml(r.area)}</div>
-                <h4 class="text-base font-bold text-slate-900 mt-0.5">${escapeHtml(item.name)}</h4>
-                <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.desc)}</p>
-              </div>
-              <div class="flex items-center justify-between pt-2 border-t border-orange-50">
-                <span class="font-extrabold text-slate-900">₹${Number(item.price)}</span>
-                <button type="button" onclick="addToCart('${escapeHtml(r.id)}','${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">+ Add</button>
-              </div>
+
+      const visibleRests = state.restaurants.filter(r => chosen === 'all' || r.id === chosen);
+      document.getElementById('customerRestaurantCards').innerHTML = visibleRests.map(r => {
+        const displayName = formatRestaurantLinkedName(r);
+        const link = buildMapsLink(r.coords[0], r.coords[1]);
+        return `
+          <div class="bg-white rounded-2xl border border-orange-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-extrabold text-slate-900">🍽️ ${escapeHtml(displayName)}</div>
+              <div class="text-slate-500 mt-0.5">GPS: ${Number(r.coords[0]).toFixed(4)}, ${Number(r.coords[1]).toFixed(4)}</div>
             </div>
-          `);
-        }));
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyRestaurantLocationToName('${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200 text-orange-800 font-bold hover:bg-orange-100">
+                📋 Copy Loc
+              </button>
+              <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold">
+                Map
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const cards = [];
+      visibleRests.forEach(r => r.items.forEach(item => {
+        cards.push(`
+          <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase text-orange-600">${escapeHtml(formatRestaurantLinkedName(r))}</div>
+              <h4 class="text-base font-bold text-slate-900 mt-0.5">${escapeHtml(item.name)}</h4>
+              <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.desc)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-orange-50">
+              <span class="font-extrabold text-slate-900">₹${Number(item.price)}</span>
+              <button type="button" onclick="addToCart('${escapeHtml(r.id)}','${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">+ Add</button>
+            </div>
+          </div>
+        `);
+      }));
       document.getElementById('menuGrid').innerHTML = cards.join('');
     }
 
@@ -1770,6 +2204,43 @@
         ? 'Admin approval is required before cancellation completes.'
         : 'You can cancel active orders before delivery.';
       document.getElementById('customerCancelBadge').textContent = needsApproval ? 'Approval Required' : 'Instant Cancel';
+
+      const activeIdx = Math.max(0, WORKFLOW_STEPS.findIndex(s => s.key === order.workflowStage));
+      const leg1Active = activeIdx < 3;
+      const wfCard = document.getElementById('customerWorkflowCard');
+      if (wfCard) {
+        wfCard.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-orange-50 border border-orange-200">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-orange-700">Linked Restaurant</div>
+              <div class="font-bold text-slate-900">${escapeHtml(order.restaurantName || 'Restaurant')}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${leg1Active ? 'bg-orange-600 text-white' : 'bg-emerald-600 text-white'}">
+              ${leg1Active ? 'Leg 1: Rest → Rider' : 'Leg 2: Rider → You'}
+            </span>
+          </div>
+          <div class="space-y-1.5">
+            ${WORKFLOW_STEPS.map((step, idx) => {
+              const done = idx < activeIdx || order.status === 'Delivered';
+              const current = idx === activeIdx && order.status !== 'Delivered';
+              const ts = order.stageTimestamps?.[step.key] || '';
+              return `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border ${done ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900' : current ? 'bg-orange-50 border-orange-300 text-orange-950 font-bold' : 'bg-slate-50 border-slate-200 text-slate-500'}">
+                  <span class="flex items-center gap-1.5">
+                    <span>${done ? '✓' : step.icon}</span>
+                    <span>${escapeHtml(step.label)}</span>
+                  </span>
+                  <span class="font-mono text-[10px]">${done ? (ts || 'Done') : current ? 'Active' : 'Pending'}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="text-[11px] text-slate-600 font-mono flex items-center justify-between pt-1">
+            <span>🏍️ ${order.gps.delivery.lat.toFixed(5)}, ${order.gps.delivery.lng.toFixed(5)}</span>
+            <span>Updated: ${escapeHtml(order.gps.delivery.updatedAt || 'Live')}</span>
+          </div>
+        `;
+      }
 
       document.getElementById('customerOrdersList').innerHTML = state.orders.map(o => {
         const canCancel = o.status !== 'Delivered' && o.status !== 'Cancelled';
@@ -1785,6 +2256,7 @@
                 <span class="px-2 py-0.5 rounded-full font-bold ${tone}">${escapeHtml(o.status)}</span>
                 <span class="text-slate-500">${escapeHtml(o.payment)}</span>
               </div>
+              <div class="text-slate-700 font-medium">🍽️ ${escapeHtml(o.restaurantName || 'Restaurant')}</div>
               <div class="text-slate-600">Address: ${escapeHtml(o.deliveryAddress)} • Rider: ${escapeHtml(o.deliveryBoy)}</div>
               ${o.cancellation ? `<div class="text-rose-700 font-semibold">Reason: ${escapeHtml(o.cancellation.reason)} (${escapeHtml(o.cancellation.updatedAt)})</div>` : ''}
             </div>
@@ -1798,6 +2270,7 @@
 
       const safeId = sanitizeOrderIdForDom(order.id);
       document.getElementById('customerProofBox').innerHTML = `
+        <div><strong>Linked Restaurant:</strong> ${escapeHtml(order.restaurantName || 'Restaurant')}</div>
         <div><strong>Address:</strong> ${escapeHtml(order.deliveryAddress)}</div>
         <div><strong>Phone:</strong> ${escapeHtml(order.customerPhone)} (${order.phoneApproved ? 'Approved for Rider' : 'Hidden until Admin approves'})</div>
         <div>
@@ -1815,22 +2288,42 @@
         ` : ''}
         ${order.deliveryPhoto ? `
           <div>
-            <div class="text-[11px] font-bold text-slate-600 mb-1">Delivery Proof Photo (Tap to Enlarge):</div>
+            <div class="text-[11px] font-bold text-slate-600 mb-1">Delivery Proof Photo with Customer (Tap to Enlarge):</div>
             <img src="${order.deliveryPhoto}" onclick="openPhotoLightbox('${escapeHtml(order.id)}','delivery')" alt="Delivery Proof" class="w-full h-28 object-cover rounded-xl border border-emerald-200 cursor-pointer" />
           </div>
         ` : ''}
       `;
 
       document.getElementById('customerGpsTelemetry').innerHTML = `
-        <div><strong>Customer:</strong> ${order.gps.customer.lat.toFixed(5)}, ${order.gps.customer.lng.toFixed(5)}</div>
-        <div><strong>Delivery Boy:</strong> ${order.gps.delivery.lat.toFixed(5)}, ${order.gps.delivery.lng.toFixed(5)}</div>
-        <div><strong>Direction:</strong> ${escapeHtml(order.gps.delivery.direction || 'Active')}</div>
+        <div><strong>🍽️ Restaurant:</strong> ${escapeHtml(order.restaurantName || 'Restaurant')}</div>
+        <div><strong>🏍️ Bike Rider:</strong> ${order.gps.delivery.lat.toFixed(5)}, ${order.gps.delivery.lng.toFixed(5)}</div>
+        <div><strong>🏠 Customer:</strong> ${order.gps.customer.lat.toFixed(5)}, ${order.gps.customer.lng.toFixed(5)}</div>
+        <div><strong>Status:</strong> ${escapeHtml(order.gps.delivery.direction || 'Active')}</div>
       `;
     }
 
     function renderDeliveryPanel(order) {
       document.getElementById('deliveryDirectionSummary').textContent =
-        `${order.gps.delivery.direction || 'En route'} • Distance: ${haversineKm(order.gps.delivery, order.gps.customer)} km`;
+        `${order.gps.delivery.direction || 'En route'} • Distance to Customer: ${haversineKm(order.gps.delivery, order.gps.customer)} km`;
+
+      const quickBar = document.getElementById('deliveryWorkflowQuickBar');
+      if (quickBar) {
+        const activeIdx = Math.max(0, WORKFLOW_STEPS.findIndex(s => s.key === order.workflowStage));
+        quickBar.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-emerald-950">6-Step Linked Workflow (${escapeHtml(order.id)})</span>
+            <span class="font-mono text-[11px] text-emerald-800">🍽️ ${escapeHtml(order.restaurantName || 'Restaurant')}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 text-[11px]">
+            <button type="button" onclick="setOrderWorkflowStage('${escapeHtml(order.id)}','go_to_restaurant')" class="px-2.5 py-2 rounded-xl font-bold transition ${activeIdx === 0 ? 'bg-slate-900 text-white shadow' : 'bg-white border border-emerald-200 text-slate-800 hover:bg-emerald-100'}">1. Go to Rest</button>
+            <button type="button" onclick="setOrderWorkflowStage('${escapeHtml(order.id)}','pickup_item')" class="px-2.5 py-2 rounded-xl font-bold transition ${activeIdx === 1 ? 'bg-orange-600 text-white shadow' : 'bg-white border border-emerald-200 text-slate-800 hover:bg-emerald-100'}">2. Pickup Item</button>
+            <button type="button" onclick="openCameraModal('${escapeHtml(order.id)}','pickup')" class="px-2.5 py-2 rounded-xl font-bold transition ${activeIdx === 2 ? 'bg-amber-600 text-white shadow' : 'bg-white border border-emerald-200 text-slate-800 hover:bg-emerald-100'}">3. Pickup Photo</button>
+            <button type="button" onclick="setOrderWorkflowStage('${escapeHtml(order.id)}','go_to_customer')" class="px-2.5 py-2 rounded-xl font-bold transition ${activeIdx === 3 ? 'bg-blue-600 text-white shadow' : 'bg-white border border-emerald-200 text-slate-800 hover:bg-emerald-100'}">4. Go to Cust</button>
+            <button type="button" onclick="openCameraModal('${escapeHtml(order.id)}','delivery')" class="px-2.5 py-2 rounded-xl font-bold transition ${activeIdx === 4 ? 'bg-indigo-600 text-white shadow' : 'bg-white border border-emerald-200 text-slate-800 hover:bg-emerald-100'}">5. Del Photo</button>
+            <button type="button" onclick="setOrderWorkflowStage('${escapeHtml(order.id)}','delivered')" class="px-2.5 py-2 rounded-xl font-bold transition ${order.status === 'Delivered' ? 'bg-emerald-600 text-white shadow' : 'bg-white border border-emerald-200 text-slate-800 hover:bg-emerald-100'}">6. Delivered</button>
+          </div>
+        `;
+      }
 
       const cancelBanner = (order.status === 'Cancelled' || order.status === 'Cancel Requested')
         ? `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-semibold">Order ${escapeHtml(order.status)}: ${escapeHtml(order.cancellation?.reason || '')}</div>`
@@ -1841,14 +2334,19 @@
         : 'No pickup proof attached yet';
 
       const safeId = sanitizeOrderIdForDom(order.id);
+      const rCoords = order.restaurantCoords || [18.1165, 83.1408];
 
       document.getElementById('deliveryOrdersContainer').innerHTML = `
         <div class="bg-white rounded-2xl border border-orange-200 p-5 space-y-4 shadow-sm">
           ${cancelBanner}
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-100 pb-3">
             <div>
-              <div class="text-xs font-bold uppercase text-orange-600">Assigned Order</div>
+              <div class="text-xs font-bold uppercase text-orange-600">Assigned Linked Order</div>
               <h4 class="text-lg font-bold">${escapeHtml(order.id)} — ${escapeHtml(order.customer)}</h4>
+              <div class="text-xs text-slate-600 mt-0.5">
+                🍽️ <strong>${escapeHtml(order.restaurantName || 'Restaurant')}</strong>
+                <a href="${escapeHtml(buildMapsLink(rCoords[0], rCoords[1]))}" target="_blank" rel="noopener noreferrer" class="ml-2 text-orange-700 underline font-bold">Pickup GPS</a>
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-full text-xs font-bold ${order.pickupPhoto ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
@@ -1857,6 +2355,20 @@
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800">${escapeHtml(order.status)}</span>
             </div>
           </div>
+
+          <!-- One-Click Step-by-Step Delivery Flow Actions -->
+          <div class="p-3.5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-orange-900">Step-by-Step Flow Controls</div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" onclick="setOrderWorkflowStage('${escapeHtml(order.id)}','go_to_restaurant')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">1. Go to Restaurant</button>
+              <button type="button" onclick="setOrderWorkflowStage('${escapeHtml(order.id)}','pickup_item')" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold">2. Pickup Item</button>
+              <button type="button" onclick="openCameraModal('${escapeHtml(order.id)}','pickup')" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold">3. Upload Pickup Photo</button>
+              <button type="button" onclick="setOrderWorkflowStage('${escapeHtml(order.id)}','go_to_customer')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">4. Go to Customer GPS</button>
+              <button type="button" onclick="openCameraModal('${escapeHtml(order.id)}','delivery')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">5. Delivery Photo w/ Customer</button>
+              <button type="button" onclick="setOrderWorkflowStage('${escapeHtml(order.id)}','delivered')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">6. Successfully Delivered</button>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div><span class="text-xs font-bold text-slate-500 block">Address</span><span class="font-semibold">${escapeHtml(order.deliveryAddress)}</span></div>
             <div>
@@ -1880,14 +2392,11 @@
               ${order.pickupPhoto
                 ? `<img src="${order.pickupPhoto}" onclick="openPhotoLightbox('${escapeHtml(order.id)}','pickup')" alt="Pickup Proof Thumbnail" class="w-full h-24 object-cover rounded-lg border border-orange-300 cursor-pointer" />`
                 : ''}
-              <button type="button" onclick="markOrderPickedUp('${escapeHtml(order.id)}')" class="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold">
-                Mark Picked Up
-              </button>
             </div>
 
             <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
               <div class="flex items-center justify-between">
-                <label for="deliveryFile_${safeId}" class="font-bold text-slate-800">Delivery Proof</label>
+                <label for="deliveryFile_${safeId}" class="font-bold text-slate-800">Delivery Photo w/ Customer</label>
                 <button type="button" onclick="openCameraModal('${escapeHtml(order.id)}','delivery')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold">
                   📷 Camera
                 </button>
@@ -1895,7 +2404,7 @@
               <input id="deliveryFile_${safeId}" type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload('${escapeHtml(order.id)}','delivery',event)" class="w-full text-[11px]" />
               ${order.deliveryPhoto
                 ? `<img src="${order.deliveryPhoto}" onclick="openPhotoLightbox('${escapeHtml(order.id)}','delivery')" alt="Delivery Proof Thumbnail" class="w-full h-24 object-cover rounded-lg border cursor-pointer" />`
-                : '<div class="text-[11px] text-slate-400">Handover photo required to finalize delivery</div>'}
+                : '<div class="text-[11px] text-slate-400">Handover photo with customer</div>'}
             </div>
 
             <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
@@ -1963,15 +2472,33 @@
 
       const itemRestSelect = document.getElementById('newItemRestId');
       const prevRest = itemRestSelect.value;
-      itemRestSelect.innerHTML = state.restaurants.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}</option>`).join('');
+      itemRestSelect.innerHTML = state.restaurants.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(formatRestaurantLinkedName(r))}</option>`).join('');
       if (prevRest && [...itemRestSelect.options].some(o => o.value === prevRest)) itemRestSelect.value = prevRest;
 
-      document.getElementById('adminRestaurantsList').innerHTML = state.restaurants.map(r => `
-        <div class="p-3 rounded-xl border border-orange-200 bg-orange-50/40">
-          <div class="font-bold text-slate-900">${escapeHtml(r.name)} <span class="text-slate-500 font-normal">(${escapeHtml(r.area)})</span></div>
-          <div class="text-slate-600 mt-1">${r.items.map(i => `${escapeHtml(i.name)} — ₹${Number(i.price)}`).join(' • ') || 'No items yet'}</div>
-        </div>
-      `).join('');
+      document.getElementById('adminRestaurantsList').innerHTML = state.restaurants.map(r => {
+        const lat = Number(r.coords?.[0] ?? 18.1165).toFixed(4);
+        const lng = Number(r.coords?.[1] ?? 83.1408).toFixed(4);
+        return `
+          <div class="p-3.5 rounded-xl border border-orange-200 bg-orange-50/40 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-slate-900">${escapeHtml(formatRestaurantLinkedName(r))}</div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="copyRestaurantLocationToName('${escapeHtml(r.id)}')" class="px-2 py-1 rounded-lg bg-orange-600 text-white font-bold text-[11px]">
+                  📋 Copy Loc → Name
+                </button>
+                <button type="button" onclick="toggleRestaurantNameLink('${escapeHtml(r.id)}')" class="px-2 py-1 rounded-lg bg-white border border-orange-300 text-orange-900 font-bold text-[11px]">
+                  ${r.linkLocationToName ? 'Unlink' : 'Link'}
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="number" step="0.000001" value="${lat}" onchange="updateRestaurantCoords('${escapeHtml(r.id)}', this.value, ${lng})" class="px-2 py-1 rounded-lg border border-orange-200 bg-white font-mono text-[11px]" />
+              <input type="number" step="0.000001" value="${lng}" onchange="updateRestaurantCoords('${escapeHtml(r.id)}', ${lat}, this.value)" class="px-2 py-1 rounded-lg border border-orange-200 bg-white font-mono text-[11px]" />
+            </div>
+            <div class="text-slate-600">${r.items.map(i => `${escapeHtml(i.name)} — ₹${Number(i.price)}`).join(' • ') || 'No items yet'}</div>
+          </div>
+        `;
+      }).join('');
 
       const riders = state.accounts.filter(a => a.role === 'delivery');
       document.getElementById('adminOrdersTable').innerHTML = state.orders.length
@@ -1980,6 +2507,7 @@
               <td class="py-2.5 pr-4 font-mono font-bold">${escapeHtml(o.id)}</td>
               <td class="py-2.5 pr-4">
                 <div class="font-semibold">${escapeHtml(o.customer)}</div>
+                <div class="text-[11px] text-orange-700 font-medium">🍽️ ${escapeHtml(o.restaurantName || 'Restaurant')}</div>
                 <div class="text-xs text-slate-500">${escapeHtml(o.deliveryAddress)}</div>
               </td>
               <td class="py-2.5 pr-4">
@@ -2052,6 +2580,29 @@
       }).join('');
     }
 
+    function createBikeRiderDivIcon() {
+      return L.divIcon({
+        className: '',
+        iconSize: [44, 44],
+        iconAnchor: [22, 22],
+        html: `
+          <div class="relative ntk-bike-icon" title="Delivery Bike Rider">
+            <span class="ntk-bike-pulse"></span>
+            <span style="font-size:21px;line-height:1;">🏍️</span>
+          </div>
+        `
+      });
+    }
+
+    function createPoiDivIcon(emoji, bgColor) {
+      return L.divIcon({
+        className: '',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+        html: `<div class="ntk-poi-icon" style="background:${bgColor};">${emoji}</div>`
+      });
+    }
+
     function ensureMap(id, center) {
       const el = document.getElementById(id);
       if (!el || el.offsetParent === null || typeof L === 'undefined') return null;
@@ -2070,38 +2621,50 @@
       const c = [order.gps.customer.lat, order.gps.customer.lng];
       const d = [order.gps.delivery.lat, order.gps.delivery.lng];
       const rest = state.restaurants.find(r => r.id === order.restaurantId) || state.restaurants[0];
-      const rCoords = rest ? rest.coords : d;
+      const rCoords = order.restaurantCoords || rest?.coords || [18.1165, 83.1408];
 
-      document.getElementById('adminCustomerMapsLink').href = `https://www.google.com/maps?q=${c[0]},${c[1]}`;
-      document.getElementById('adminDeliveryMapsLink').href = `https://www.google.com/maps?q=${d[0]},${d[1]}`;
+      document.getElementById('adminCustomerMapsLink').href = buildMapsLink(c[0], c[1]);
+      document.getElementById('adminDeliveryMapsLink').href = buildMapsLink(d[0], d[1]);
       document.getElementById('adminCustomerTelemetry').textContent = `${c[0].toFixed(5)}, ${c[1].toFixed(5)} • ${order.deliveryAddress}`;
       document.getElementById('adminDeliveryTelemetry').textContent = `${d[0].toFixed(5)}, ${d[1].toFixed(5)} • ${order.gps.delivery.direction || 'Active'}`;
+
+      const leg1Active = ['go_to_restaurant', 'pickup_item', 'pickup_photo_uploaded'].includes(order.workflowStage);
+      const leg1Color = leg1Active ? '#ea580c' : '#94a3b8';
+      const leg2Color = leg1Active ? '#64748b' : '#16a34a';
 
       ['customerMap', 'deliveryMap', 'adminCustomerMap', 'adminDeliveryMap'].forEach(id => {
         const map = ensureMap(id, id === 'adminCustomerMap' ? c : d);
         if (!map) return;
         const grp = layers[id];
         grp.clearLayers();
-        L.circleMarker(c, { radius: 8, color: '#1d4ed8', fillColor: '#3b82f6', fillOpacity: 0.9 }).bindPopup('Customer').addTo(grp);
-        L.circleMarker(d, { radius: 8, color: '#15803d', fillColor: '#22c55e', fillOpacity: 0.9 }).bindPopup('Delivery Boy').addTo(grp);
-        L.circleMarker(rCoords, { radius: 6, color: '#c2410c', fillColor: '#f97316', fillOpacity: 0.9 }).bindPopup('Restaurant').addTo(grp);
-        L.polyline([rCoords, d, c], { color: '#ea580c', weight: 3, dashArray: '6,6' }).addTo(grp);
-        map.fitBounds(L.latLngBounds([rCoords, d, c]).pad(0.2));
+
+        // Leg 1: Restaurant -> Bike Rider
+        L.polyline([rCoords, d], { color: leg1Color, weight: leg1Active ? 5 : 3, dashArray: leg1Active ? undefined : '6,6' }).addTo(grp);
+        // Leg 2: Bike Rider -> Customer
+        L.polyline([d, c], { color: leg2Color, weight: leg1Active ? 3 : 5, dashArray: leg1Active ? '6,6' : undefined }).addTo(grp);
+
+        L.marker(rCoords, { icon: createPoiDivIcon('🍽️', '#ea580c') })
+          .bindPopup(`<strong>Restaurant</strong><br/>${escapeHtml(order.restaurantName || 'Restaurant')}`)
+          .addTo(grp);
+
+        L.marker(d, { icon: createBikeRiderDivIcon(), zIndexOffset: 500 })
+          .bindPopup(`<strong>🏍️ Bike Rider (${escapeHtml(order.deliveryBoy)})</strong><br/>${escapeHtml(order.gps.delivery.direction || order.status)}`)
+          .addTo(grp);
+
+        L.marker(c, { icon: createPoiDivIcon('🏠', '#2563eb') })
+          .bindPopup(`<strong>Customer</strong><br/>${escapeHtml(order.deliveryAddress)}`)
+          .addTo(grp);
+
+        map.fitBounds(L.latLngBounds([rCoords, d, c]).pad(0.22));
       });
     }
 
     if (channel) {
-      channel.onmessage = () => {
-        state = loadState();
-        runOrderRetentionCleanup(false);
-        if (currentUser) renderAll();
-      };
+      channel.onmessage = () => syncFromStorageAndRender(false);
     }
     window.addEventListener('storage', e => {
-      if (e.key === STORAGE_KEY) {
-        state = loadState();
-        runOrderRetentionCleanup(false);
-        if (currentUser) renderAll();
+      if (e.key === STORAGE_KEY || e.key === 'ntk_bites_sync_ping') {
+        syncFromStorageAndRender(false);
       }
     });
     window.addEventListener('DOMContentLoaded', () => {
