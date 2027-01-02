@@ -1,127 +1,264 @@
-// ... existing code ... const STORAGE_KEYS = { USERS: 'ntk_portal_users_v5', DELETED: 'ntk_portal_deleted_v5', ORDERS: 'ntk_portal_orders_v5', SESSION: 'ntk_portal_session_v5', RESTAURANTS: 'ntk_restaurants_v1', CUSTOMER_HIDDEN: 'ntk_customer_hidden_restaurants_v1', EVENING_SYNC: 'ntk_evening_sync_day_v1', }; // ... existing code ... const DEFAULT_RESTAURANTS = [ { id: 'rest-1', name: 'S.Kota Spice Kitchen', cuisine: 'Biryani, Andhra Meals, Starters', zone: 'S.Kota Main Road', rating: '4.6', eta: '25-35 mins', badge: '50% OFF up to ₹100', accent: 'from-orange-500 to-amber-500', assignedDeliveryIds: [], items: [ { id: 'i-101', name: 'Chicken Dum Biryani', price: 240, category: 'Biryani', desc: 'Aromatic basmati rice slow-cooked with spices & raita.' }, { id: 'i-102', name: 'Paneer 65 Bowl', price: 180, category: 'Starters', desc: 'Crispy spiced cottage cheese cubes with curry leaf glaze.' }, { id: 'i-103', name: 'Gongura Mutton Pulao', price: 320, category: 'Biryani', desc: 'Tangy sorrel leaf rice paired with tender mutton.' } ] }, { id: 'rest-2', name: 'Orange Orchard Cafe', cuisine: 'Juices, Bowls, Wood-Fired Pizza', zone: 'Clock Tower Circle', rating: '4.8', eta: '15-25 mins', badge: 'Fresh Citrus Pick', accent: 'from-amber-500 to-orange-600', assignedDeliveryIds: [], items: [ { id: 'i-201', name: 'Fresh Nagpur Orange Juice', price: 95, category: 'Beverages', desc: 'Cold-pressed orchard oranges, zero added sugar.' }, { id: 'i-202', name: 'Margherita Sourdough Pizza', price: 260, category: 'Mains', desc: 'San Marzano tomato sauce, basil, mozzarella.' }, { id: 'i-203', name: 'Citrus Berry Smoothie', price: 130, category: 'Beverages', desc: 'Orange, strawberry, yogurt & chia seeds.' } ] }, { id: 'rest-3', name: 'Krishna Tiffin House', cuisine: 'South Indian, Dosa, Filter Coffee', zone: 'Temple Street', rating: '4.7', eta: '20-30 mins', badge: 'Top Rated', accent: 'from-orange-600 to-red-500', assignedDeliveryIds: [], items: [ { id: 'i-301', name: 'Ghee Karam Podi Dosa', price: 110, category: 'Tiffins', desc: 'Crisp dosa with homemade podi, chutneys & sambar.' }, { id: 'i-302', name: 'Idli Vada Combo (4 pcs)', price: 85, category: 'Tiffins', desc: 'Steamed fluffy idlis & crispy medu vadas.' }, { id: 'i-303', name: 'Kumbakonam Filter Coffee', price: 55, category: 'Beverages', desc: 'Frothy decoction brewed in brass davara.' } ] } ]; // UI Runtime State let uiState = { authMode: 'login', // 'login' | 'signup' loginPortal: 'Admin', // 'Admin' | 'Customer' | 'Delivery' adminTab: 'users', // 'users' | 'restaurants' | 'orders' | 'deleted' customerRestaurantId: null, customerTab: 'menu', // 'menu' | 'orders' cart: {}, // itemId -> { item, restaurantId, restaurantName, qty } showPasswordInHeader: false }; // ... existing code ... function getSession() { return readStorage(STORAGE_KEYS.SESSION, null); } function setSession(user) { writeStorage(STORAGE_KEYS.SESSION, user); } function clearSession() { localStorage.removeItem(STORAGE_KEYS.SESSION); } // Shared Restaurant Catalog Helpers (synced across all Customer accounts) function getRestaurants() { let list = readStorage(STORAGE_KEYS.RESTAURANTS, null); if (!Array.isArray(list)) { list = DEFAULT_RESTAURANTS; writeStorage(STORAGE_KEYS.RESTAURANTS, list); } return list; } function saveRestaurants(list) { writeStorage(STORAGE_KEYS.RESTAURANTS, list); } function getDeliveryBoys() { return getUsers().filter(u => u.role === 'Delivery'); } // Per-Customer Hidden Restaurants + Automatic Evening Restoration (17:00+ IST) function getEveningSyncKey() { const now = new Date(); const yyyy = now.getFullYear(); const mm = String(now.getMonth() + 1).padStart(2, '0'); const dd = String(now.getDate()).padStart(2, '0'); return `${yyyy}-${mm}-${dd}-evening`; } function checkAndApplyEveningReset(force = false) { const now = new Date(); const isEvening = now.getHours() >= 17; const syncKey = getEveningSyncKey(); const lastSync = readStorage(STORAGE_KEYS.EVENING_SYNC, null); if (force || (isEvening && lastSync !== syncKey)) { writeStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, {}); writeStorage(STORAGE_KEYS.EVENING_SYNC, syncKey); return true; } return false; } function getHiddenRestaurantIds(customerId) { checkAndApplyEveningReset(false); const map = readStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, {}); return Array.isArray(map[customerId]) ? map[customerId] : []; } function setHiddenRestaurantIds(customerId, ids) { const map = readStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, {}); map[customerId] = Array.from(new Set(ids)); writeStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, map); } function hideRestaurantForCustomer(customerId, restaurantId) { const current = getHiddenRestaurantIds(customerId); current.push(restaurantId); setHiddenRestaurantIds(customerId, current); } function restoreAllRestaurantsForCustomer(customerId, simulateEvening = false) { if (simulateEvening) { writeStorage(STORAGE_KEYS.CUSTOMER_HIDDEN, {}); writeStorage(STORAGE_KEYS.EVENING_SYNC, getEveningSyncKey()); showToast('Evening Reset applied: All Admin-published restaurants are now visible to all customers!', 'success'); } else { setHiddenRestaurantIds(customerId, []); showToast('All restaurants restored to your view.', 'success'); } renderApp(); } // ... existing code ... // Admin Dashboard function renderAdminDashboard(session) { const users = getUsers(); const deleted = getDeletedAccounts(); const orders = getOrders(); const restaurants = getRestaurants(); const revenue = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0); return ` ${renderTopBar(session)}
-Active Accounts
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTK Portal</title>
+<style>
+  :root {
+    --swiggy-orange: #FC8019;
+    --swiggy-dark: #282C3F;
+    --bg-overlay: rgba(0, 0, 0, 0.75);
+    --card-bg: rgba(255, 255, 255, 0.9);
+  }
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background: url('krishna-orange-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+  }
+  .app-container {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), #fff;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .header {
+    background-color: var(--swiggy-orange);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-around;
+    background: var(--swiggy-dark);
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 4px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .card {
+    background: var(--card-bg);
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  input, select, button {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  button {
+    background-color: var(--swiggy-orange);
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #E0690B;
+  }
+  .hidden {
+    display: none;
+  }
+  .order-item {
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+  }
+</style>
+</head>
+<body>
 
-${users.length}
+<div class="app-container">
+  <div class="header">
+    <h1>NTK Portal</h1>
+  </div>
+  <div class="nav">
+    <button onclick="showSection('login-section')">Login</button>
+    <button onclick="showSection('customer-section')">Customer</button>
+    <button onclick="showSection('admin-section')">Admin</button>
+    <button onclick="showSection('delivery-section')">Delivery Boy</button>
+  </div>
 
-Restaurants
+  <!-- Login Section -->
+  <div id="login-section" class="card">
+    <h2>Login</h2>
+    <form onsubmit="handleLogin(event)">
+      <input type="text" id="login-id" placeholder="Login ID" required>
+      <input type="password" id="login-password" placeholder="Password" required>
+      <button type="submit">Sign In</button>
+    </form>
+    <button onclick="showSection('customer-signup-section')">New Customer? Create Account</button>
+  </div>
 
-${restaurants.length}
+  <!-- Customer Signup -->
+  <div id="customer-signup-section" class="card hidden">
+    <h2>Customer Signup</h2>
+    <form onsubmit="handleCustomerSignup(event)">
+      <input type="text" id="signup-name" placeholder="Name" required>
+      <input type="text" id="signup-id" placeholder="Create Login ID" required>
+      <input type="password" id="signup-password" placeholder="Password" required>
+      <button type="submit">Register</button>
+    </form>
+  </div>
 
-Delivery Riders
+  <!-- Customer Dashboard -->
+  <div id="customer-section" class="card hidden">
+    <h2>Customer Dashboard</h2>
+    <div id="restaurants-list"><h3>Available Restaurants</h3></div>
+    <h3>Order Food</h3>
+    <form onsubmit="placeOrder(event)">
+      <select id="order-restaurant"></select>
+      <input type="text" id="order-item" placeholder="Dish Name" required>
+      <input type="number" id="order-quantity" placeholder="Quantity" required>
+      <input type="number" id="order-price" placeholder="Price" required>
+      <select id="payment-mode">
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="PhonePe/SBI Net Banking">PhonePe/SBI Net Banking</option>
+      </select>
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
 
-${users.filter(u => u.role === 'Delivery').length}
+  <!-- Admin Dashboard -->
+  <div id="admin-section" class="card hidden">
+    <h2>Admin Dashboard</h2>
+    <h3>Add Delivery Boy Account</h3>
+    <form onsubmit="createDeliveryBoy(event)">
+      <input type="text" id="db-name" placeholder="Delivery Boy Name" required>
+      <input type="text" id="db-id" placeholder="Login ID" required>
+      <input type="password" id="db-password" placeholder="Password" required>
+      <button type="submit">Create Delivery Boy</button>
+    </form>
+    <h3>Add Restaurant</h3>
+    <form onsubmit="addRestaurant(event)">
+      <input type="text" id="rest-name" placeholder="Restaurant Name" required>
+      <button type="submit">Add Restaurant</button>
+    </form>
+  </div>
 
-Live Orders
+  <!-- Delivery Boy Dashboard -->
+  <div id="delivery-section" class="card hidden">
+    <h2>Delivery Boy Dashboard</h2>
+    <h3>Assigned Orders</h3>
+    <div id="delivery-orders"></div>
+  </div>
+</div>
 
-${orders.length}
+<script>
+  // Simple State Management
+  let users = JSON.parse(localStorage.getItem('users')) || { '9441127084': { role: 'admin', pass: '9441127084' } };
+  let restaurants = JSON.parse(localStorage.getItem('restaurants')) || ['Paradise', 'Bawarchi'];
+  let orders = JSON.parse(localStorage.getItem('orders')) || [];
+  let loggedInUser = null;
 
-Order Volume
+  function showSection(id) {
+    document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    if(id === 'customer-section') renderRestaurants();
+    if(id === 'delivery-section') renderDeliveryOrders();
+  }
 
-₹${revenue}
+  function handleLogin(e) {
+    e.preventDefault();
+    const id = document.getElementById('login-id').value;
+    const pass = document.getElementById('login-password').value;
+    if(users[id] && users[id].pass === pass) {
+      loggedInUser = { id, role: users[id].role };
+      alert('Login Successful!');
+      showSection(users[id].role === 'admin' ? 'admin-section' : (users[id].role === 'delivery' ? 'delivery-section' : 'customer-section'));
+    } else {
+      alert('Invalid Credentials');
+    }
+  }
 
-Accounts Directory (${users.length}) Restaurants & Menus (${restaurants.length}) Live Orders Monitor (${orders.length}) Deleted Log (${deleted.length})
-Evening Reset All Add Restaurant Create Account
-${uiState.adminTab === 'users' ? renderAdminUsersTab(users, session) : ''} ${uiState.adminTab === 'restaurants' ? renderAdminRestaurantsTab(restaurants) : ''} ${uiState.adminTab === 'orders' ? renderAdminOrdersTab(orders) : ''} ${uiState.adminTab === 'deleted' ? renderAdminDeletedTab(deleted) : ''}
-`; } // ... existing code ... function renderAdminRestaurantsTab(restaurants) { const riders = getDeliveryBoys(); const riderMap = Object.fromEntries(riders.map(r => [r.id, r.name])); return `
-${restaurants.length === 0 ? `
-No restaurants published yet. Click "Add Restaurant" to sync with all Customer accounts.
-` : restaurants.map(rest => { const assignedNames = (rest.assignedDeliveryIds || []).map(id => riderMap[id] || id); return `
-${escapeHtml(rest.name)}
-★ ${escapeHtml(rest.rating)} ${escapeHtml(rest.eta)} • ${escapeHtml(rest.zone || 'All Zones')}
-${escapeHtml(rest.cuisine)}
+  function handleCustomerSignup(e) {
+    e.preventDefault();
+    const id = document.getElementById('signup-id').value;
+    users[id] = { role: 'customer', pass: document.getElementById('signup-password').value, name: document.getElementById('signup-name').value };
+    localStorage.setItem('users', JSON.stringify(users));
+    alert('Customer Registered!');
+    showSection('login-section');
+  }
 
-Linked Delivery Boys: ${assignedNames.length ? escapeHtml(assignedNames.join(', ')) : 'All Delivery Boys (Open Queue)'}
+  function createDeliveryBoy(e) {
+    e.preventDefault();
+    const id = document.getElementById('db-id').value;
+    users[id] = { role: 'delivery', pass: document.getElementById('db-password').value, name: document.getElementById('db-name').value };
+    localStorage.setItem('users', JSON.stringify(users));
+    alert('Delivery Boy Account Created!');
+  }
 
-Add Dish Edit Restaurant Delete Restaurant
-${(rest.items || []).map(item => `
-${escapeHtml(item.name)}
-₹${escapeHtml(item.price)} • ${escapeHtml(item.category || 'Dish')}
-${escapeHtml(item.desc || '')}
+  function addRestaurant(e) {
+    e.preventDefault();
+    const name = document.getElementById('rest-name').value;
+    restaurants.push(name);
+    localStorage.setItem('restaurants', JSON.stringify(restaurants));
+    alert('Restaurant Added!');
+  }
 
-Edit Del
-`).join('')}
-`; })}
-`; } function openAdminRestaurantModal(restaurantId = null) { const restaurants = getRestaurants(); const existing = restaurantId ? restaurants.find(r => r.id === restaurantId) : null; const riders = getDeliveryBoys(); const selectedRiders = new Set(existing?.assignedDeliveryIds || []); openModal(existing ? 'Edit Restaurant' : 'Add Restaurant (Syncs to All Customers)', `
-Restaurant Name 
-${escapeHtml(existing?.name || '')}
-Cuisine 
-${escapeHtml(existing?.cuisine || '')}
-Area / Zone 
-${escapeHtml(existing?.zone || 'S.Kota')}
-Rating 
-${escapeHtml(existing?.rating || '4.5')}
-Delivery Time 
-${escapeHtml(existing?.eta || '25-35 mins')}
-Assign Delivery Boys (Optional — leave unchecked for all riders) ${riders.length === 0 ? `
-No Delivery Boy accounts yet. Create them via "Create Account" in Admin.
+  function renderRestaurants() {
+    const list = document.getElementById('restaurants-list');
+    const select = document.getElementById('order-restaurant');
+    list.innerHTML = '<h3>Available Restaurants</h3>';
+    select.innerHTML = '';
+    restaurants.forEach(r => {
+      list.innerHTML += `<p>${r}</p>`;
+      select.innerHTML += `<option value="${r}">${r}</option>`;
+    });
+  }
 
-` : `
-${riders.map(r => `  ${escapeHtml(r.name)} (${escapeHtml(r.id)}) `).join('')}
-`}
-${existing ? 'Update Restaurant' : 'Publish to All Customer Accounts'}
-`); } function submitAdminRestaurant(e, existingId) { e.preventDefault(); const name = document.getElementById('ar-name').value.trim(); const cuisine = document.getElementById('ar-cuisine').value.trim(); const zone = document.getElementById('ar-zone').value.trim(); const rating = document.getElementById('ar-rating').value.trim(); const eta = document.getElementById('ar-eta').value.trim(); const assignedDeliveryIds = Array.from(document.querySelectorAll('input[name="ar-riders"]:checked')).map(el => el.value); const restaurants = getRestaurants(); if (existingId) { const idx = restaurants.findIndex(r => r.id === existingId); if (idx !== -1) { restaurants[idx] = { ...restaurants[idx], name, cuisine, zone, rating, eta, assignedDeliveryIds }; } showToast(`Restaurant "${name}" updated across all Customer accounts.`, 'success'); } else { restaurants.unshift({ id: 'rest-' + Date.now(), name, cuisine, zone, rating, eta, badge: 'New on NTK', accent: 'from-swiggyOrange to-amber-500', assignedDeliveryIds, items: [] }); showToast(`Restaurant "${name}" added and synced to all Customer accounts!`, 'success'); } saveRestaurants(restaurants); closeModal(); renderApp(); } function confirmDeleteRestaurant(restaurantId) { const rest = getRestaurants().find(r => r.id === restaurantId); if (!rest) return; openModal('Delete Restaurant From All Accounts?', `
-Are you sure you want to permanently remove ${escapeHtml(rest.name)} and its menu from every Customer account?
+  function placeOrder(e) {
+    e.preventDefault();
+    const order = {
+      id: orders.length + 1,
+      restaurant: document.getElementById('order-restaurant').value,
+      item: document.getElementById('order-item').value,
+      quantity: document.getElementById('order-quantity').value,
+      price: document.getElementById('order-price').value,
+      paymentMode: document.getElementById('payment-mode').value,
+      status: 'Ordered'
+    };
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    alert('Order Placed!');
+  }
 
-Cancel Delete Now
-`); } function deleteAdminRestaurant(restaurantId) { const restaurants = getRestaurants().filter(r => r.id !== restaurantId); saveRestaurants(restaurants); closeModal(); showToast('Restaurant deleted from all Customer accounts.', 'info'); renderApp(); } function openAdminDishModal(restaurantId, itemId = null) { const restaurants = getRestaurants(); const rest = restaurants.find(r => r.id === restaurantId); if (!rest) return; const existing = itemId ? (rest.items || []).find(i => i.id === itemId) : null; openModal(existing ? `Edit Dish (${rest.name})` : `Add Dish to ${rest.name}`, `
-Dish Name 
-${escapeHtml(existing?.name || '')}
-Rate / Price (₹) 
-Category 
-${escapeHtml(existing?.category || 'Mains')}
-Description 
-${escapeHtml(existing?.desc || '')}
-${existing ? 'Save Dish' : 'Add Dish to Menu'}
-`); } function submitAdminDish(e, restaurantId, existingItemId) { e.preventDefault(); const name = document.getElementById('ad-name').value.trim(); const price = Math.max(1, Number(document.getElementById('ad-price').value) || 0); const category = document.getElementById('ad-category').value.trim(); const desc = document.getElementById('ad-desc').value.trim(); const restaurants = getRestaurants(); const rIdx = restaurants.findIndex(r => r.id === restaurantId); if (rIdx === -1) return; restaurants[rIdx].items = restaurants[rIdx].items || []; if (existingItemId) { const iIdx = restaurants[rIdx].items.findIndex(i => i.id === existingItemId); if (iIdx !== -1) { restaurants[rIdx].items[iIdx] = { ...restaurants[rIdx].items[iIdx], name, price, category, desc }; } } else { restaurants[rIdx].items.push({ id: 'i-' + Date.now(), name, price, category, desc }); } saveRestaurants(restaurants); closeModal(); showToast('Menu synced to all Customer accounts.', 'success'); renderApp(); } function deleteAdminDish(restaurantId, itemId) { const restaurants = getRestaurants(); const rIdx = restaurants.findIndex(r => r.id === restaurantId); if (rIdx === -1) return; restaurants[rIdx].items = (restaurants[rIdx].items || []).filter(i => i.id !== itemId); saveRestaurants(restaurants); showToast('Dish removed from menu.', 'info'); renderApp(); } // ... existing code ... // Customer Dashboard function renderCustomerDashboard(session) { checkAndApplyEveningReset(false); const orders = getOrders().filter(o => o.customerId === session.id); const allRestaurants = getRestaurants(); const hiddenIds = getHiddenRestaurantIds(session.id); const visibleRestaurants = allRestaurants.filter(r => !hiddenIds.includes(r.id)); const activeRestaurant = visibleRestaurants.find(r => r.id === uiState.customerRestaurantId) || visibleRestaurants[0] || null; const cartItems = Object.values(uiState.cart); const cartTotal = cartItems.reduce((sum, entry) => sum + entry.item.price * entry.qty, 0); return ` ${renderTopBar(session)}
-Restaurants & Menu (${visibleRestaurants.length}) My Orders (${orders.length}) ${hiddenIds.length > 0 ? ` Restore Hidden (${hiddenIds.length}) ` : ''} Evening Reset
-${escapeHtml(session.address || 'Address not set')}
+  function renderDeliveryOrders() {
+    const container = document.getElementById('delivery-orders');
+    container.innerHTML = '';
+    orders.forEach(o => {
+      container.innerHTML += `
+        <div class="order-item">
+          <p>Order #${o.id} - ${o.item} (${o.restaurant})</p>
+          <p>Amount: $${o.price} | Payment: ${o.paymentMode}</p>
+          <button onclick="verifyPayment(${o.id})">Verify & Complete</button>
+        </div>
+      `;
+    });
+  }
 
-${uiState.customerTab === 'menu' ? ` ${visibleRestaurants.length === 0 ? `
-All restaurants are hidden from your current view.
+  function verifyPayment(orderId) {
+    orders = orders.map(o => o.id === orderId ? {...o, status: 'Completed'} : o);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    alert('Order Completed & Synced!');
+    renderDeliveryOrders();
+  }
+</script>
 
-They also return automatically for all customers every evening (5:00 PM+).
-
-Restore All Restaurants
-` : `
-${visibleRestaurants.map(r => `
- ${escapeHtml(r.badge || 'NTK Pick')}
-${escapeHtml(r.name)}
-${escapeHtml(r.eta)} • ★ ${escapeHtml(r.rating)}
-`).join('')}
-${activeRestaurant ? `
-${escapeHtml(activeRestaurant.name)}
-${escapeHtml(activeRestaurant.cuisine)} • ${escapeHtml(activeRestaurant.zone || '')}
-
-${(activeRestaurant.items || []).map(item => { const inCart = uiState.cart[item.id]?.qty || 0; return `
-${escapeHtml(item.name)}
-₹${item.price}
-${escapeHtml(item.desc || '')}
-
-${inCart === 0 ? ` ADD ` : `
-- ${inCart} +
-`}
-`; }).join('')}
-` : ''}
-Your Cart ${cartItems.reduce((s, e) => s + e.qty, 0)} items
-${cartItems.length === 0 ? `
-Add dishes from a restaurant to route an order directly to Delivery Boys.
-
-` : `
-${cartItems.map(entry => `
-${escapeHtml(entry.item.name)}
-${entry.qty} × ₹${entry.item.price}
-₹${entry.qty * entry.item.price}
-`).join('')}
-Total ₹${cartTotal}
-Place Order → Delivery Queue `}
-`} ` : `
-${orders.length === 0 ? `
-You haven't placed any orders yet.
-` : orders.map(o => `
-#${escapeHtml(o.id)} ${escapeHtml(o.status)}
-${escapeHtml(o.restaurantName)} • ₹${o.total}
-${o.items.map(i => `${escapeHtml(i.name)} ×${i.qty}`).join(', ')}
-Rider: ${escapeHtml(o.assignedRiderName || 'Waiting for acceptance')}
-`).join('')}
-`}
-`; } function addToCart(restaurantId, itemId) { const rest = getRestaurants().find(r => r.id === restaurantId); const item = rest?.items?.find(i => i.id === itemId); if (!rest || !item) return; // ... existing code ... window.addEventListener('DOMContentLoaded', () => { getUsers(); getRestaurants(); checkAndApplyEveningReset(false); renderApp(); });
+</body>
+</html>
